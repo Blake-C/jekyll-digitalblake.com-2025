@@ -1,0 +1,131 @@
+@use '../helpers/functions' as fn;
+@use '../helpers/variables' as v;
+
+// Decorative motion. Every animation needs data-motion on <html>, which only
+// the inline script in _includes/head.html sets, so nothing moves without
+// JavaScript and the footer's pause button always works. data-motion="paused"
+// freezes each one where it is.
+
+// A cloud drifts from past the right edge of the window to past the left edge.
+// The 15rem margin is wider than the largest cloud, so it is fully out of view
+// at both ends and the jump back is never seen. The negative delay of half the
+// duration starts it at translateX(0), its place in the mockup.
+
+$cloud-overshoot: 15rem;
+
+@keyframes cloud-drift {
+	from {
+		transform: translateX(calc(100vw + #{$cloud-overshoot}));
+	}
+
+	to {
+		transform: translateX(calc(-100vw - #{$cloud-overshoot}));
+	}
+}
+
+@keyframes orb-bob {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(fn.rem-calc(-8));
+	}
+}
+
+@mixin drift($seconds) {
+	animation: cloud-drift #{$seconds}s linear #{-0.5 * $seconds}s infinite;
+}
+
+@mixin bob($seconds, $delay) {
+	animation: orb-bob #{$seconds}s ease-in-out #{$delay}s infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-motion] {
+		.sky__cloud--large,
+		.portrait__cloud {
+			@include drift(240);
+		}
+
+		.sky__cloud--medium {
+			@include drift(300);
+		}
+
+		.sky__cloud--small {
+			@include drift(360);
+		}
+
+		.orb--aqua {
+			@include bob(7, 0);
+		}
+
+		.orb--pink {
+			@include bob(6, -2);
+		}
+
+		.orb--lilac {
+			@include bob(8, -5);
+		}
+	}
+
+	[data-motion='paused'] {
+		.sky__cloud,
+		.portrait__cloud,
+		.orb {
+			animation-play-state: paused;
+		}
+	}
+}
+
+.motion-toggle {
+	align-items: center;
+	background: transparent;
+	border: 1px solid v.$glass-night-button-border;
+	border-radius: v.$radius-pill;
+	color: v.$night-text;
+	cursor: pointer;
+	display: inline-flex;
+	font-family: inherit;
+	font-size: fn.rem-calc(13);
+	font-weight: 600;
+	gap: fn.rem-calc(8);
+	line-height: 1.5385;
+	padding: fn.rem-calc(6) fn.rem-calc(14);
+
+	@media (prefers-reduced-motion: reduce) {
+		display: none;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+
+	&:hover {
+		background-color: v.$glass-night-chip;
+	}
+
+	&:focus-visible {
+		outline: 2px solid v.$accent-cyan;
+		outline-offset: 3px;
+	}
+
+	// A pause icon of two bars while the animations run, and a play triangle
+	// once they are paused. Drawn with borders, since text in `content` is read
+	// aloud by some screen readers.
+	&::before {
+		border-inline: fn.rem-calc(3) solid currentColor;
+		content: '';
+		height: fn.rem-calc(10);
+		width: fn.rem-calc(9);
+	}
+
+	&[aria-pressed='true']::before {
+		border-block: fn.rem-calc(5) solid transparent;
+		border-inline: fn.rem-calc(8) solid currentColor;
+		border-right-width: 0;
+		height: 0;
+		width: 0;
+	}
+}

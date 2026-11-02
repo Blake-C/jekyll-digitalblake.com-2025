@@ -58,6 +58,20 @@
 		content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; object-src 'none'"
 	>
 
+	{%- comment -%}
+		The decorative animations only run once this sets data-motion, so without
+		JavaScript, and with it the footer's pause button, nothing moves. It runs
+		before first paint so a visitor who paused never sees a frame of motion.
+		localStorage throws when storage is blocked, which leaves them running.
+	{%- endcomment -%}
+	<script>
+		var motion = 'running'
+		try {
+			if (localStorage.getItem('motion') === 'paused') motion = 'paused'
+		} catch (e) {}
+		document.documentElement.dataset.motion = motion
+	</script>
+
 	<!-- Page Title & SEO -->
 	{%- if page.title -%}
 		<title>

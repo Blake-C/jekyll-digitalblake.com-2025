@@ -173,6 +173,7 @@
 
 	&__credits {
 		@include mx.content-frame;
+		align-items: center;
 
 		display: flex;
 		flex-direction: column;
@@ -185,6 +186,7 @@
 		width: 100%;
 
 		@include bp.breakpoint(medium) {
+			align-items: center;
 			flex-direction: row;
 			justify-content: space-between;
 			padding-bottom: fn.rem-calc(40);

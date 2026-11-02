@@ -76,6 +76,14 @@
 	<div class="site-footer__bottom hills hills--footer">
 		<div class="site-footer__credits">
 			<p>Designed &amp; Developed by Blake Cerecero</p>
+			{%- comment -%}
+				Pauses the drifting clouds and bobbing orbs, which WCAG 2.2.2 requires
+				for motion that runs longer than five seconds. theme_components/js/
+				modules/_motion-toggle.js shows it. It stays hidden without JavaScript
+				and when the system asks for reduced motion, since nothing moves in
+				either case.
+			{%- endcomment -%}
+			<button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause animations</button>
 			<p>Copyright &copy; 2012 to {{ site.time | date: '%Y' }} All Rights Reserved</p>
 		</div>
 	</div>
