@@ -3,12 +3,6 @@
 @use '../helpers/helpers';
 @use '../helpers/variables' as v;
 
-.coding-projects-page {
-	.top-header {
-		border-bottom: 2px solid v.$white;
-	}
-}
-
 .coding-projects {
 	@extend %cover;
 

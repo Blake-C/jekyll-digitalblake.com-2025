@@ -1,4 +1,7 @@
-<ul id="menu-main-menu" class="main-menu">
+{%- comment -%}
+	include.variant is "header" or "modal".
+{%- endcomment -%}
+<ul class="nav-menu nav-menu--{{ include.variant }}">
 	{%- for nav in site.nav_pages -%}
 		{%- if nav.use_resume_url -%}
 			{%- assign nav_href = site.resume_url -%}
@@ -20,8 +23,9 @@
 				{%- endif -%}
 			{%- endunless -%}
 		{%- endunless -%}
-		<li class="menu-item{% if is_active %} menu-item--active{% endif %}">
+		<li class="nav-menu__item{% if nav.button %} nav-menu__item--button{% endif %}">
 			<a
+				class="nav-menu__link{% if is_active %} nav-menu__link--active{% endif %}"
 				href="{{ nav_href }}"
 				{%- if is_active %}
 					aria-current="page"

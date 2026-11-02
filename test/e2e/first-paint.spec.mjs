@@ -17,8 +17,9 @@ import { test, expect } from '@playwright/test'
 const TOLERANCE_PX = 2
 
 const SELECTORS = [
-	'header.top-header',
-	'.logo-name',
+	'header.site-header',
+	'.brand',
+	'.hills--mountains',
 	'.nav-hamburger',
 	'main#content',
 	'.entry-header',

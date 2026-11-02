@@ -1,18 +1,17 @@
+@use '../helpers/functions' as fn;
 @use '../helpers/variables' as v;
 
 .reading-progress {
-	bottom: 0;
-	height: 10px;
+	height: fn.rem-calc(4);
 	left: 0;
-	overflow: hidden;
-	position: absolute;
-	// `bottom: 0` lands on the inside of the header's bottom border, so the bar
-	// has to clear its own height and the border to sit flush underneath.
-	transform: translateY(calc(100% + #{v.$header-border-width}));
+	pointer-events: none;
+	position: fixed;
+	top: 0;
 	width: 100%;
+	z-index: 1000;
 
 	&__bar {
-		background-color: v.$sky-blue;
+		background: linear-gradient(90deg, v.$accent-cyan 0%, v.$accent-pink 100%);
 		display: block;
 		height: 100%;
 		transform: scaleX(var(--reading-progress, 0));

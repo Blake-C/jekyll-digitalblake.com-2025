@@ -1,9 +1,8 @@
 /**
- * Fills the bar under the sticky header as the article body is read.
+ * Fills the bar fixed to the top of the window as the article body is read.
  *
- * The bar lives inside the header, so its position tracks the scroll-shrink
- * with no measuring here. Progress runs against .entry-content alone, so it
- * reads full at the end of the article rather than the end of the page.
+ * Progress runs against .entry-content alone, so it reads full at the end of
+ * the article rather than the end of the page.
  */
 
 export default function initReadingProgress() {

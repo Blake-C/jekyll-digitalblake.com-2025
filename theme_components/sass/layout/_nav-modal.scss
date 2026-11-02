@@ -1,5 +1,5 @@
-@use '../helpers/breakpoints' as bp;
 @use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
 /**************************\
@@ -16,9 +16,9 @@
 \**************************/
 
 .nav-modal {
-	background: rgba(v.$primary, 0.97);
+	background: url('../images/2027/stars-a.svg'), url('../images/2027/stars-b.svg'), v.$night-gradient;
 	border: none;
-	color: inherit;
+	color: v.$night-text;
 	height: 100%;
 	inset: 0;
 	margin: 0;
@@ -31,7 +31,7 @@
 	z-index: 2000;
 
 	&::backdrop {
-		background: rgba(v.$primary, 0.6);
+		background: rgba(v.$day-ink, 0.6);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -53,80 +53,83 @@
 	}
 
 	&__container {
-		align-items: center;
+		@include mx.content-frame;
+
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
 		min-height: 100%;
-		padding: fn.rem-calc(64) fn.rem-calc(24) fn.rem-calc(40);
-		position: relative;
+		padding-block: fn.rem-calc(30);
+	}
 
-		.main-menu {
-			align-items: center;
-			display: flex;
-			flex-direction: column;
-			gap: fn.rem-calc(8);
-			list-style: none;
-			margin: 0;
-			padding: 0;
-			text-align: center;
-
-			li {
-				display: block;
-			}
-
-			a {
-				color: v.$white;
-				display: block;
-				font-size: fn.rem-calc(22);
-				font-weight: 700;
-				padding: fn.rem-calc(10) fn.rem-calc(24);
-				text-transform: uppercase;
-
-				&:hover,
-				&:focus {
-					color: v.$accent-5;
-				}
-			}
-
-			.menu-item--active a {
-				border-bottom: 2px solid v.$accent-5;
-				color: v.$accent-5;
-				padding-bottom: calc(#{fn.rem-calc(10)} - 2px);
-			}
-		}
+	&__bar {
+		align-items: center;
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: fn.rem-calc(40);
 	}
 
 	&__close {
-		align-items: center;
-		background: rgba(v.$pure-white, 0.12);
-		border: 2px solid rgba(v.$pure-white, 0.35);
+		background: transparent;
+		border: 1.5px solid v.$pure-white;
 		border-radius: 50%;
-		color: v.$white;
 		cursor: pointer;
-		display: flex;
+		flex: none;
 		height: fn.rem-calc(44);
-		justify-content: center;
-		position: absolute;
-		right: fn.rem-calc(20);
-		top: fn.rem-calc(20);
-		transition: background 0.2s;
+		position: relative;
+		transition: background-color 0.2s;
 		width: fn.rem-calc(44);
 
+		&::before,
+		&::after {
+			background: v.$pure-white;
+			border-radius: 1px;
+			content: '';
+			height: 2px;
+			left: 50%;
+			position: absolute;
+			top: 50%;
+			width: fn.rem-calc(18);
+		}
+
 		&::before {
-			content: '\2715';
-			font-size: fn.rem-calc(18);
-			line-height: 1;
+			transform: translate(-50%, -50%) rotate(45deg);
+		}
+
+		&::after {
+			transform: translate(-50%, -50%) rotate(-45deg);
 		}
 
 		&:hover {
-			background: rgba(v.$pure-white, 0.25);
+			background-color: v.$glass-night-chip;
 		}
 
 		&:focus-visible {
-			outline: 2px solid v.$accent-2;
-			outline-offset: 2px;
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: 3px;
 		}
+	}
+
+	&__decor {
+		height: fn.rem-calc(110);
+		margin-top: auto;
+		position: relative;
+	}
+
+	&__moon {
+		height: fn.rem-calc(55);
+		position: absolute;
+		right: fn.rem-calc(20);
+		top: fn.rem-calc(20);
+		width: fn.rem-calc(55);
+	}
+
+	&__sparkle {
+		height: fn.rem-calc(22);
+		left: fn.rem-calc(20);
+		opacity: 0.9;
+		position: absolute;
+		top: fn.rem-calc(60);
+		width: fn.rem-calc(22);
 	}
 }
 

@@ -1,107 +1,196 @@
 @use '../helpers/breakpoints' as bp;
 @use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
-footer {
-	&.main {
-		background:
-			url('../images/footer-background.svg') bottom right no-repeat,
-			linear-gradient(to top, rgb(42, 42, 80), v.$primary);
-		color: v.$white;
-		padding: 60px 0;
+// isolation makes the footer a stacking context, so the glow's z-index of -1
+// keeps it above the night background behind the footer.
+.site-footer {
+	color: v.$night-text;
+	isolation: isolate;
+	overflow: clip;
+	padding-top: fn.rem-calc(60);
+	position: relative;
+
+	&__inner {
+		@include mx.content-frame;
+
+		padding-top: fn.rem-calc(88);
+		position: relative;
+
+		@include bp.breakpoint(medium) {
+			padding-top: 0;
+		}
+	}
+
+	&__decor {
+		inset: 0;
+		pointer-events: none;
+		position: absolute;
+	}
+
+	&__moon {
+		height: fn.rem-calc(56);
+		position: absolute;
+		right: fn.rem-calc(34);
+		top: 0;
+		width: fn.rem-calc(56);
+
+		@include bp.breakpoint(medium) {
+			height: fn.rem-calc(80);
+			right: fn.rem-calc(40);
+			width: fn.rem-calc(80);
+		}
+	}
+
+	&__sparkle {
+		position: absolute;
+
+		&--large {
+			height: fn.rem-calc(26);
+			left: fn.rem-calc(24);
+			opacity: 0.9;
+			top: fn.rem-calc(30);
+			width: fn.rem-calc(26);
+
+			@include bp.breakpoint(medium) {
+				left: fn.rem-calc(110);
+				top: 0;
+			}
+		}
+
+		&--small {
+			height: fn.rem-calc(18);
+			opacity: 0.7;
+			right: fn.rem-calc(22);
+			top: fn.rem-calc(260);
+			width: fn.rem-calc(18);
+
+			@include bp.breakpoint(medium) {
+				left: fn.rem-calc(950);
+				right: auto;
+				top: fn.rem-calc(240);
+			}
+		}
+	}
+
+	&__title {
+		@include mx.type(footer-cta);
+
+		color: v.$pure-white;
+		margin: 0;
+		position: relative;
+		text-align: center;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(16);
+		justify-content: center;
+		margin-top: fn.rem-calc(32);
+	}
+
+	&__columns {
+		display: grid;
+		gap: fn.rem-calc(36) fn.rem-calc(20);
+		grid-template-columns: 1fr 1fr;
+		margin-top: fn.rem-calc(60);
+		position: relative;
+
+		@include bp.breakpoint(large) {
+			grid-template-columns: fn.rem-calc(240) fn.rem-calc(240) fn.rem-calc(400);
+			margin-top: fn.rem-calc(90);
+		}
+
+		// The horizon glow from the mockup: an oval lit from its top edge.
+		&::before {
+			background: v.$horizon-glow;
+			border-radius: 50%;
+			content: '';
+			height: fn.rem-calc(700);
+			left: 50%;
+			position: absolute;
+			top: fn.rem-calc(-30);
+			transform: translateX(-50%);
+			width: fn.rem-calc(1640);
+			z-index: -1;
+		}
+	}
+
+	&__column--wide {
+		grid-column: 1 / -1;
+
+		@include bp.breakpoint(large) {
+			grid-column: auto;
+		}
+	}
+
+	&__heading {
+		@include mx.type(label);
+
+		color: v.$accent-cyan;
+		margin: 0 0 fn.rem-calc(18);
+	}
+
+	&__list {
+		font-size: fn.rem-calc(14);
+		font-weight: 500;
+		line-height: 2;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+
+		a {
+			color: v.$night-text;
+
+			&:hover,
+			&:focus {
+				color: v.$accent-cyan;
+			}
+
+			&:focus-visible {
+				outline: 2px solid v.$accent-cyan;
+				outline-offset: 2px;
+			}
+		}
+
+		&--split {
+			@include bp.breakpoint(medium) {
+				column-count: 2;
+				column-gap: fn.rem-calc(20);
+			}
+		}
+	}
+
+	&__bottom {
+		align-items: flex-end;
+		display: flex;
+		margin-top: fn.rem-calc(30);
+	}
+
+	&__credits {
+		@include mx.content-frame;
+
+		display: flex;
+		flex-direction: column;
+		font-size: fn.rem-calc(13);
+		font-weight: 600;
+		gap: fn.rem-calc(4);
+		line-height: 1.5385;
+		padding-bottom: fn.rem-calc(36);
+		text-align: center;
 		width: 100%;
 
-		h2 {
-			border-bottom: 2px solid rgba(v.$accent-4, 0.4);
-			color: v.$accent-4;
-			font-size: fn.rem-calc(15);
-			font-weight: 700;
-			line-height: 1.8;
-			margin-bottom: 10px;
-			padding-bottom: 3px;
-			text-transform: uppercase;
+		@include bp.breakpoint(medium) {
+			flex-direction: row;
+			justify-content: space-between;
+			padding-bottom: fn.rem-calc(40);
+			text-align: left;
 		}
 
 		p {
-			font-size: fn.rem-calc(13);
-			font-weight: 700;
-			line-height: 24px;
 			margin: 0;
-		}
-
-		a {
-			color: v.$white;
-		}
-
-		ul {
-			font-size: fn.rem-calc(13);
-			font-weight: 700;
-			line-height: 24px;
-			margin: 0;
-			padding: 0;
-		}
-
-		li {
-			font-size: fn.rem-calc(13);
-			font-weight: 700;
-			line-height: 24px;
-			list-style-type: none;
-			margin-bottom: 10px;
-		}
-
-		// The services list runs to 11 items. Two CSS columns keep it from
-		// making the footer taller than the other two widgets. It stays a
-		// single <ul>, so screen readers still announce one list of 11.
-		// Column-fill defaults to balance, which puts the extra item in the
-		// first column. Below medium the widget is too narrow to split.
-		.footer-services {
-			@include bp.breakpoint(medium) {
-				column-gap: fn.rem-calc(24);
-				columns: 2;
-			}
-
-			li {
-				break-inside: avoid;
-			}
-		}
-
-		strong {
-			font-family: v.$montserrat;
-		}
-
-		hr {
-			margin: 20px 0;
-			max-width: 100%;
-		}
-
-		.copyright {
-			text-align: right;
-		}
-	}
-
-	.sub-footer {
-		color: v.$accent-4;
-		padding-top: fn.rem-calc(65);
-	}
-
-	// Centered once the footer is wide enough for the artwork to read as a
-	// backdrop rather than crowd the last column. Below large it stays right.
-	@include bp.breakpoint(large) {
-		&.main {
-			background:
-				url('../images/footer-background.svg') bottom center no-repeat,
-				linear-gradient(to top, rgb(42, 42, 80), v.$primary);
-		}
-	}
-
-	@include bp.breakpoint(small only) {
-		&.main {
-			padding: 25px 0;
-
-			.sub-footer,
-			.copyright {
-				text-align: center;
-			}
 		}
 	}
 }

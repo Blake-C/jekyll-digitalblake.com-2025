@@ -28,10 +28,6 @@ $accent-2: rgb(56 45 142);
 $accent-4: rgb(211 212 255);
 $accent-5: rgb(255 247 0);
 
-// Reading progress fill. It sits on the seam between the dark header and the
-// light page, so it has to hold up against both.
-$sky-blue: rgb(56 189 248);
-
 // Cycled across the date blocks in the post archive, six deep before repeating.
 $archive-teal: rgb(0 128 142);
 $archive-blue: rgb(30 88 210);
@@ -55,10 +51,6 @@ $global-lineheight: 1.8;
 $global-weight-normal: normal;
 $global-margin: 1rem;
 $global-width: 72.5rem; /* 1160px at 16px base */
-
-// The header's bottom rule. Shared so the reading progress bar can clear it and
-// sit flush underneath.
-$header-border-width: 3px;
 
 /* Code */
 
@@ -111,7 +103,7 @@ $glass-night-button-border: rgb(255 255 255 / 25%);
 
 $sky-gradient: linear-gradient(180deg, #ffdce4 0%, #f6c8e4 30%, #dcc0f4 60%, #b4a6f0 100%);
 $night-gradient: linear-gradient(180deg, #2b2477 0%, #1c1952 55%, #2a2470 100%);
-$horizon-glow: radial-gradient(50% 50% at 50% 50%, rgb(122 91 214 / 63%) 0%, rgb(122 91 214 / 0%) 100%);
+$horizon-glow: radial-gradient(100% 100% at 50% 0%, rgb(122 91 214 / 35%) 0%, rgb(122 91 214 / 0%) 100%);
 $sun-gradient: linear-gradient(180deg, #ffedb0 0%, #ffb8b0 55%, #f48fc0 100%);
 $sun-halo: radial-gradient(100% 100% at 50% 0%, rgb(255 241 194 / 80%) 0%, rgb(255 241 194 / 0%) 100%);
 $accent-gradient: linear-gradient(180deg, $accent-cyan 0%, $accent-pink 100%);

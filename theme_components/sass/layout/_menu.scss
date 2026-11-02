@@ -1,49 +1,119 @@
-@use 'sass:color';
-
 @use '../helpers/breakpoints' as bp;
 @use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
-.main-menu {
+.nav-menu {
+	list-style: none;
 	margin: 0;
-	padding: 8px 0;
-	text-align: right;
+	padding: 0;
 
-	li {
-		display: inline;
-		font-size: fn.rem-calc(16);
-	}
-
-	a {
-		color: v.$white;
-		display: inline-block;
-		font-size: fn.rem-calc(12);
-		font-weight: 700;
-		margin: 3px 8px;
+	&__link {
+		display: block;
+		position: relative;
 		text-decoration: none;
-		text-transform: uppercase;
-		transition: all 0.3s;
-
-		@include bp.breakpoint(large) {
-			font-size: fn.rem-calc(13);
-			margin: 3px 13px;
-		}
 
 		&:hover,
 		&:focus {
-			color: color.adjust(v.$accent-5, $lightness: -6%);
 			text-decoration: none;
+		}
+
+		&::before {
+			border-radius: fn.rem-calc(2);
+			content: '';
+			position: absolute;
 		}
 	}
 
-	.menu-item--active a {
-		border-bottom: 2px solid v.$accent-5;
-		color: v.$accent-5;
-		padding-bottom: 1px;
+	&--header {
+		align-items: center;
+		display: flex;
+		gap: fn.rem-calc(36);
+
+		@include bp.nav-collapsed {
+			display: none;
+		}
+
+		.nav-menu__link {
+			@include mx.type(nav);
+
+			color: v.$day-ink;
+			padding-block: fn.rem-calc(10);
+
+			&:hover {
+				color: v.$day-violet;
+			}
+
+			&:focus-visible {
+				outline: 2px solid v.$day-ink;
+				outline-offset: 3px;
+			}
+		}
+
+		.nav-menu__link--active::before {
+			background: v.$nav-active-gradient;
+			bottom: fn.rem-calc(2);
+			height: fn.rem-calc(3);
+			left: 0;
+			width: fn.rem-calc(24);
+		}
+
+		.nav-menu__item--button {
+			margin-left: fn.rem-calc(10);
+
+			.nav-menu__link {
+				background-color: v.$glass-day-button;
+				border: 1.5px solid v.$day-ink;
+				border-radius: v.$radius-pill;
+				padding-inline: fn.rem-calc(24);
+
+				&:hover {
+					background-color: v.$pure-white;
+					color: v.$day-ink;
+				}
+			}
+		}
 	}
 
-	@include bp.nav-collapsed {
-		display: none;
+	&--modal {
+		.nav-menu__item {
+			border-bottom: 1px solid v.$glass-night-divider;
+
+			&:last-child {
+				border-bottom: 0;
+			}
+		}
+
+		.nav-menu__link {
+			color: v.$pure-white;
+			font-size: fn.rem-calc(30);
+			font-weight: 800;
+			line-height: 1.3333;
+			padding-block: fn.rem-calc(24);
+
+			&:hover {
+				color: v.$accent-cyan;
+			}
+
+			&:focus-visible {
+				outline: 2px solid v.$accent-cyan;
+				outline-offset: 2px;
+			}
+		}
+
+		.nav-menu__link--active {
+			color: v.$accent-cyan;
+			padding-left: fn.rem-calc(16);
+
+			&::before {
+				background: v.$accent-gradient;
+				height: fn.rem-calc(32);
+				left: 0;
+				top: 50%;
+				transform: translateY(-50%);
+				width: fn.rem-calc(3);
+			}
+		}
 	}
 }
 
@@ -53,30 +123,36 @@
 // unstyled bars until the deferred stylesheet lands.
 .nav-hamburger {
 	align-items: center;
-	background: none;
-	border: none;
+	background-color: v.$glass-day-button;
+	border: 1.5px solid v.$day-ink;
+	border-radius: 50%;
 	cursor: pointer;
 	display: none;
 	flex-direction: column;
-	gap: 5px;
+	gap: fn.rem-calc(4);
+	height: fn.rem-calc(44);
 	justify-content: center;
-	padding: 8px;
+	padding: 0;
+	width: fn.rem-calc(44);
 
 	@include bp.nav-collapsed {
 		display: flex;
 	}
 
+	&:hover {
+		background-color: v.$pure-white;
+	}
+
 	&:focus-visible {
-		outline: 2px solid v.$accent-2;
-		outline-offset: 2px;
+		outline: 2px solid v.$day-ink;
+		outline-offset: 3px;
 	}
 
 	&__bar {
-		background: v.$white;
-		border-radius: 2px;
+		background: v.$day-ink;
+		border-radius: 1px;
 		display: block;
-		height: 3px;
-		transition: background 0.2s;
-		width: 24px;
+		height: 2px;
+		width: fn.rem-calc(18);
 	}
 }

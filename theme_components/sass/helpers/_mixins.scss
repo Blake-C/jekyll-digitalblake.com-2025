@@ -61,3 +61,13 @@
 		}
 	}
 }
+
+// The centered content column: 1120px of content with a 20px gutter that grows
+// to clear a phone's notch or rounded corners in landscape. The viewport meta
+// sets viewport-fit=cover, so without the env() values content sits under them.
+@mixin content-frame {
+	margin-inline: auto;
+	max-width: calc(#{v.$content-width} + #{fn.rem-calc(40)});
+	padding-inline: max(#{fn.rem-calc(20)}, env(safe-area-inset-left))
+		max(#{fn.rem-calc(20)}, env(safe-area-inset-right));
+}

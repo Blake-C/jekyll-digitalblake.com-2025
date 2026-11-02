@@ -1,5 +1,4 @@
 import './modules/_skip-link-focus-fix.js'
-import './modules/_animate-header'
 import './modules/_animate-timeline'
 import './modules/_smooth-scroll'
 import './modules/_table-wrapper'

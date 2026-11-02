@@ -1,93 +1,82 @@
-<footer class="main">
-	<p class="show-for-sr">Site Footer</p>
-
-	<div class="row">
-		<div class="large-2 medium-3 small-6 columns">
-			<aside class="widget widget_text">
-				<h2 class="widget-title">Navigate</h2>
-				<div class="textwidget">
-					<ul>
-						<li><a href="{{ '/case-studies/' | relative_url }}">Case Studies</a></li>
-						<li><a href="{{ '/recommendations/' | relative_url }}">Recommendations</a></li>
-						<li><a href="{{ '/coding-projects/' | relative_url }}">Coding Projects</a></li>
-						<li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>
-						<li><a href="{{ '/resume/' | relative_url }}">Resume</a></li>
-						<li><a href="{{ '/about/' | relative_url }}">About</a></li>
-						<li><a href="{{ '/uses/' | relative_url }}">Uses</a></li>
-						<li><a href="{{ '/guides/' | relative_url }}">Guides</a></li>
-					</ul>
-				</div>
-			</aside>
+<footer class="site-footer">
+	<div class="site-footer__inner">
+		<div class="site-footer__decor" aria-hidden="true">
+			{%- include night-decor.html item="sparkle" class="site-footer__sparkle site-footer__sparkle--large" -%}
+			{%- include night-decor.html item="sparkle" class="site-footer__sparkle site-footer__sparkle--small" -%}
+			{%- include night-decor.html item="moon" class="site-footer__moon" -%}
 		</div>
 
-		<div class="large-2 medium-3 small-6 columns">
-			<div class="connect">
-				<aside class="widget widget_text">
-					<h2 class="widget-title">Connect</h2>
-					<div class="textwidget">
-						<ul>
-							<li>
-								<a
-									href="https://www.linkedin.com/in/blakecerecero"
-									target="_blank"
-									rel="noreferrer noopener"
-									>LinkedIn<span class="show-for-sr"> (opens in a new tab)</span></a
-								>
-							</li>
-							<li>
-								{%- include email-link.html label="Email Me" -%}
-							</li>
-							<li>
-								<a
-									href="https://github.com/Blake-C"
-									target="_blank"
-									rel="noreferrer noopener"
-									>GitHub<span class="show-for-sr"> (opens in a new tab)</span></a
-								>
-							</li>
-							<li>
-								<a
-									href="https://codepen.io/Blake-C/"
-									target="_blank"
-									rel="noreferrer noopener"
-									>CodePen<span class="show-for-sr"> (opens in a new tab)</span></a
-								>
-							</li>
-						</ul>
-					</div>
-				</aside>
-			</div>
+		<h2 class="site-footer__title">Let's work together</h2>
+		<div class="site-footer__actions">
+			{%- include email-link.html label="Email me" class="pill pill--light" -%}
+			<a
+				class="pill pill--outline-light"
+				href="https://www.linkedin.com/in/blakecerecero"
+				target="_blank"
+				rel="noreferrer noopener"
+				>LinkedIn<span class="show-for-sr"> (opens in a new tab)</span></a
+			>
 		</div>
 
-		<div class="large-4 medium-6 small-12 columns">
-			<aside class="widget widget_text">
-				<h2 class="widget-title">Services</h2>
-				<div class="textwidget">
-					<ul class="footer-services">
-						<li>WordPress</li>
-						<li>JavaScript</li>
-						<li>Next.js</li>
-						<li>PHP</li>
-						<li>SCSS / CSS3</li>
-						<li>Jekyll / Static Sites</li>
-						<li>Headless CMS / Sanity</li>
-						<li>API Integrations</li>
-						<li>Accessibility Audits</li>
-						<li>CI &amp; Build Tooling</li>
-					</ul>
-				</div>
-			</aside>
+		<div class="site-footer__columns">
+			<section class="site-footer__column" aria-labelledby="footer-navigate">
+				<h2 class="site-footer__heading" id="footer-navigate">Navigate</h2>
+				<ul class="site-footer__list">
+					<li><a href="{{ '/case-studies/' | relative_url }}">Case Studies</a></li>
+					<li><a href="{{ '/recommendations/' | relative_url }}">Recommendations</a></li>
+					<li><a href="{{ '/coding-projects/' | relative_url }}">Coding Projects</a></li>
+					<li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>
+					<li><a href="{{ '/resume/' | relative_url }}">Resume</a></li>
+					<li><a href="{{ '/about/' | relative_url }}">About</a></li>
+					<li><a href="{{ '/uses/' | relative_url }}">Uses</a></li>
+					<li><a href="{{ '/guides/' | relative_url }}">Guides</a></li>
+				</ul>
+			</section>
+
+			<section class="site-footer__column" aria-labelledby="footer-connect">
+				<h2 class="site-footer__heading" id="footer-connect">Connect</h2>
+				<ul class="site-footer__list">
+					<li>
+						<a href="https://www.linkedin.com/in/blakecerecero" target="_blank" rel="noreferrer noopener"
+							>LinkedIn<span class="show-for-sr"> (opens in a new tab)</span></a
+						>
+					</li>
+					<li>{%- include email-link.html label="Email Me" -%}</li>
+					<li>
+						<a href="https://github.com/Blake-C" target="_blank" rel="noreferrer noopener"
+							>GitHub<span class="show-for-sr"> (opens in a new tab)</span></a
+						>
+					</li>
+					<li>
+						<a href="https://codepen.io/Blake-C/" target="_blank" rel="noreferrer noopener"
+							>CodePen<span class="show-for-sr"> (opens in a new tab)</span></a
+						>
+					</li>
+				</ul>
+			</section>
+
+			<section class="site-footer__column site-footer__column--wide" aria-labelledby="footer-services">
+				<h2 class="site-footer__heading" id="footer-services">Services</h2>
+				<ul class="site-footer__list site-footer__list--split">
+					<li>WordPress</li>
+					<li>JavaScript</li>
+					<li>Next.js</li>
+					<li>PHP</li>
+					<li>SCSS / CSS3</li>
+					<li>Jekyll / Static Sites</li>
+					<li>Headless CMS / Sanity</li>
+					<li>API Integrations</li>
+					<li>Accessibility Audits</li>
+					<li>CI &amp; Build Tooling</li>
+				</ul>
+			</section>
 		</div>
 	</div>
 
-	<div class="sub-footer">
-		<div class="row">
-			<div class="medium-6 small-12 columns">
-				<p>Designed &amp; Developed by <strong>Blake Cerecero</strong></p>
-			</div>
-			<div class="medium-6 small-12 columns">
-				<p class="copyright">Copyright &copy; 2012 - 2026 All Rights Reserved</p>
-			</div>
+	<div class="site-footer__bottom hills hills--footer">
+		<div class="site-footer__credits">
+			<p>Designed &amp; Developed by Blake Cerecero</p>
+			<p>Copyright &copy; 2012 to {{ site.time | date: '%Y' }} All Rights Reserved</p>
 		</div>
 	</div>
 </footer>

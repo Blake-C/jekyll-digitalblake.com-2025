@@ -126,7 +126,7 @@ The dev server builds to `_site_dev`, not `_site`. It rebuilds on every file cha
     | `helpers/_variables.scss`   | colors, fonts, globals, 2027 design tokens, `$type-scale`            | `v`     |
     | `helpers/_functions.scss`   | `rem-calc()`, `strip-unit()`, `$root-font-size`                      | `fn`    |
     | `helpers/_breakpoints.scss` | `$breakpoints`, `breakpoint()`, `$nav-breakpoint` and its mixin pair | `bp`    |
-    | `helpers/_mixins.scss`      | `element-invisible`, `type()`                                        | `mx`    |
+    | `helpers/_mixins.scss`      | `element-invisible`, `type()`, `content-frame`                       | `mx`    |
     | `helpers/_helpers.scss`     | `%cover` placeholder                                                 | (none)  |
     | `helpers/_cards.scss`       | `clickable()`                                                        | `cards` |
 
@@ -177,6 +177,8 @@ esbuild does not read `browserslist`, so the `target` is set by hand in that scr
 The decor is placed against a centered content-width frame (`.sky__frame`), so it stays beside the content at any zoom level. The hills are SVGs with a mirrored copy on their right half, drawn at twice the box width up to 1440px and at 2880px beyond that, repeating sideways so wide screens see more hills instead of stretched ones. `.scene` uses `overflow-x: clip` rather than `hidden`, since `hidden` makes it a scroll container and breaks `position: sticky` inside it.
 
 `layout/_scene.scss` is in both stylesheets and holds every size and color, plus the hero hills and cloud as inline data URIs so they paint with the page. `layout/_scene-images.scss` is in the external stylesheet only and holds the `url()` references to the star tiles, mountains, and footer hills. Critical CSS is inlined into pages at every URL depth, so a relative `url()` in it would point at the wrong path.
+
+The header sits in normal flow on the sky and does not stick, since its dark text would land on the night background once the page scrolled. The reading progress bar on posts and case studies is its own element fixed to the top of the window. A `nav_pages` entry in `_config.yml` with `button: true` renders as the outlined pill in the desktop header; Resume is the only one. The rounded buttons from the mockup are the `.pill` block in `helpers/_buttons.scss`, with `--dark` and `--outline-dark` for the sky and `--light` and `--outline-light` for the night. `mx.content-frame` is the centered 1120px column, and its gutter grows to clear a phone's notch in landscape, since the viewport meta sets `viewport-fit=cover`.
 
 `script/build-starfield.mjs` writes the two star tiles from a seeded generator, so it is deterministic like `build:fonts`. The tiles are 641 and 967 px, both prime, so the two layers do not line up and the pattern does not visibly repeat.
 

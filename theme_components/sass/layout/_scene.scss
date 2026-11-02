@@ -84,12 +84,12 @@ $hills-tile-width: fn.rem-calc(2880);
 
 	&__cloud {
 		background: $cloud center / contain no-repeat;
-		opacity: 0.85;
 		position: absolute;
 
 		&--large {
 			height: fn.rem-calc(80);
 			left: calc(100% - #{fn.rem-calc(120)});
+			opacity: 0.85;
 			top: fn.rem-calc(96);
 			width: fn.rem-calc(197);
 
@@ -103,6 +103,7 @@ $hills-tile-width: fn.rem-calc(2880);
 			display: none;
 			height: fn.rem-calc(49);
 			left: 62.5%;
+			opacity: 0.6;
 			top: fn.rem-calc(70);
 			width: fn.rem-calc(122);
 
@@ -114,6 +115,7 @@ $hills-tile-width: fn.rem-calc(2880);
 		&--small {
 			height: fn.rem-calc(64);
 			left: fn.rem-calc(-60);
+			opacity: 0.55;
 			top: fn.rem-calc(640);
 			width: fn.rem-calc(159);
 
@@ -156,11 +158,22 @@ $hills-tile-width: fn.rem-calc(2880);
 		}
 	}
 
+	// min-height, since the footer's credit line sits inside this one and can
+	// wrap when text is enlarged.
 	&--footer {
-		height: fn.rem-calc(180);
+		min-height: fn.rem-calc(180);
 
 		@include bp.breakpoint(medium) {
-			height: fn.rem-calc(244);
+			min-height: fn.rem-calc(244);
 		}
 	}
+}
+
+.moon {
+	fill: v.$moon;
+	filter: drop-shadow(0 0 fn.rem-calc(40) rgb(255 243 201 / 60%));
+}
+
+.sparkle {
+	fill: v.$pure-white;
 }
