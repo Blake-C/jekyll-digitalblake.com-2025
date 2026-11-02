@@ -20,10 +20,13 @@
 // the body color and the mountains take no space until the deferred stylesheet
 // loads.
 @use 'layout/scene';
+// The home hero, its headshot, and the section heading style, all above the
+// fold on the home page.
+@use 'layout/section-head';
+@use 'layout/hero';
 @use 'layout/about';
 @use 'layout/coding-projects';
 @use 'layout/header';
-@use 'layout/intro';
 @use 'layout/main';
 @use 'layout/menu';
 @use 'layout/sidebar';

@@ -3,8 +3,14 @@
 @use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
+// A fixed height, since the sky is pulled up behind the header by exactly this
+// much. Everything in it is sized in rem, and the nav collapses to the
+// hamburger before it would wrap, so the height holds when text is enlarged.
 .site-header {
+	height: v.$header-height;
 	padding-top: fn.rem-calc(30);
+	position: relative;
+	z-index: 2;
 
 	&__inner {
 		@include mx.content-frame;

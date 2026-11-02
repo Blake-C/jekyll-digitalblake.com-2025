@@ -1,0 +1,217 @@
+@use '../helpers/breakpoints' as bp;
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// Section layouts for the home page. Each uses named grid areas so the mobile
+// order can differ from the desktop one without changing the source order.
+
+.home-recs {
+	padding-top: fn.rem-calc(48);
+
+	@include bp.breakpoint(large) {
+		padding-top: 0;
+	}
+
+	&__inner {
+		@include mx.content-frame;
+
+		display: grid;
+		gap: fn.rem-calc(32);
+		grid-template-areas: 'head' 'feature' 'card' 'more';
+
+		@include bp.breakpoint(large) {
+			align-items: start;
+			column-gap: fn.rem-calc(28);
+			grid-template-areas: 'head feature' 'more feature' 'card feature';
+			grid-template-columns: fn.rem-calc(352) minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+			row-gap: fn.rem-calc(20);
+		}
+	}
+
+	&__head {
+		grid-area: head;
+
+		@include bp.breakpoint(large) {
+			padding-top: fn.rem-calc(40);
+		}
+	}
+
+	&__more {
+		grid-area: more;
+	}
+
+	&__count {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(16);
+		line-height: 1.625;
+		margin: 0 0 fn.rem-calc(10);
+		max-width: fn.rem-calc(340);
+	}
+
+	&__feature {
+		grid-area: feature;
+	}
+
+	&__card {
+		grid-area: card;
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(22);
+		}
+	}
+}
+
+// isolation keeps the orbs' z-index of -1 inside this section, so they sit
+// behind the cards and in front of the night background.
+.home-projects {
+	isolation: isolate;
+	padding-top: fn.rem-calc(64);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(94);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+
+		display: grid;
+		gap: fn.rem-calc(32);
+		grid-template-areas: 'head' 'cards' 'more';
+		position: relative;
+
+		@include bp.breakpoint(large) {
+			column-gap: fn.rem-calc(32);
+			grid-template-areas: 'head more' 'cards cards';
+			grid-template-columns: mx.$wide-col mx.$narrow-col;
+			row-gap: fn.rem-calc(52);
+		}
+	}
+
+	&__orbs {
+		inset: 0;
+		pointer-events: none;
+		position: absolute;
+		z-index: -1;
+	}
+
+	&__orb {
+		&--aqua {
+			height: fn.rem-calc(120);
+			right: fn.rem-calc(-35);
+			top: 0;
+			width: fn.rem-calc(120);
+
+			@include bp.breakpoint(large) {
+				height: fn.rem-calc(200);
+				right: fn.rem-calc(-70);
+				width: fn.rem-calc(200);
+			}
+		}
+
+		&--pink {
+			height: fn.rem-calc(60);
+			left: fn.rem-calc(-44);
+			top: fn.rem-calc(621);
+			width: fn.rem-calc(60);
+
+			@include bp.breakpoint(large) {
+				height: fn.rem-calc(90);
+				left: fn.rem-calc(-100);
+				top: fn.rem-calc(530);
+				width: fn.rem-calc(90);
+			}
+		}
+
+		&--lilac {
+			height: fn.rem-calc(40);
+			right: fn.rem-calc(-14);
+			top: fn.rem-calc(1121);
+			width: fn.rem-calc(40);
+
+			@include bp.breakpoint(large) {
+				height: fn.rem-calc(56);
+				right: fn.rem-calc(-96);
+				top: fn.rem-calc(680);
+				width: fn.rem-calc(56);
+			}
+		}
+	}
+
+	&__head {
+		grid-area: head;
+		padding-top: fn.rem-calc(43);
+
+		@include bp.breakpoint(large) {
+			padding-top: fn.rem-calc(40);
+		}
+	}
+
+	&__more {
+		grid-area: more;
+
+		@include bp.breakpoint(large) {
+			padding-top: fn.rem-calc(70);
+		}
+	}
+
+	&__subtitle {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(15);
+		line-height: 1.6667;
+		margin: 0 0 fn.rem-calc(7);
+	}
+
+	&__cards {
+		@include mx.two-card-row(fn.rem-calc(80));
+
+		grid-area: cards;
+	}
+}
+
+.home-writing {
+	padding: fn.rem-calc(96) 0 fn.rem-calc(60);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(110);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+
+		display: grid;
+		gap: fn.rem-calc(32);
+		grid-template-areas: 'head' 'feature' 'compact' 'more';
+
+		@include bp.breakpoint(large) {
+			align-items: start;
+			column-gap: fn.rem-calc(56);
+			grid-template-areas: 'head feature' 'more feature' 'compact feature';
+			grid-template-columns: minmax(0, 424fr) mx.$wide-col;
+			grid-template-rows: auto auto 1fr;
+			row-gap: fn.rem-calc(16);
+		}
+	}
+
+	&__head {
+		grid-area: head;
+	}
+
+	&__more {
+		grid-area: more;
+		margin: 0;
+	}
+
+	&__feature {
+		grid-area: feature;
+	}
+
+	&__compact {
+		grid-area: compact;
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(48);
+		}
+	}
+}

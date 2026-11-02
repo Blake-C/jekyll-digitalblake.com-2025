@@ -1,0 +1,28 @@
+{%- comment -%}
+	A coding project card on the night background. include.size is "large" or
+	"medium". The link text starts with the visible word, so the accessible name
+	contains what a voice control user sees (WCAG 2.5.3, Label in Name).
+{%- endcomment -%}
+{%- assign project = include.project -%}
+<article class="project-card project-card--{{ include.size }}">
+	{%- if project.illustration -%}
+		<div class="project-card__art" aria-hidden="true">
+			{%- include project-art.html kind=project.illustration -%}
+		</div>
+	{%- endif -%}
+	<div class="project-card__body">
+		<p class="project-card__meta">{{- project.language }} · {{ project.status }} · {{ project.year -}}</p>
+		<h3 class="project-card__title">{{ project.title }}</h3>
+		<p class="project-card__text">{{ project.summary | default: project.description }}</p>
+		<div class="project-card__actions">
+			<a class="pill pill--light pill--small" href="{{ project.link }}" target="_blank" rel="noreferrer noopener"
+				>GitHub<span class="show-for-sr">: {{ project.title }} (opens in a new tab)</span></a
+			>
+			{%- if project.article -%}
+				<a class="pill pill--outline-light pill--small" href="{{ project.article | relative_url }}"
+					>Write-up<span class="show-for-sr">: {{ project.title }}</span><span aria-hidden="true"> →</span></a
+				>
+			{%- endif -%}
+		</div>
+	</div>
+</article>

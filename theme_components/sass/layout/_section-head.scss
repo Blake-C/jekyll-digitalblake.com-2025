@@ -1,0 +1,61 @@
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// The eyebrow and title that open each section. --night recolors both for the
+// navy background.
+.section-head {
+	&__eyebrow {
+		@include mx.type(eyebrow);
+
+		color: v.$day-violet;
+		margin: 0;
+	}
+
+	&__title {
+		@include mx.type(section-title);
+
+		color: v.$day-ink;
+		margin: fn.rem-calc(6) 0 0;
+	}
+
+	&--night {
+		.section-head__eyebrow {
+			color: v.$accent-cyan;
+		}
+
+		.section-head__title {
+			color: v.$pure-white;
+		}
+	}
+}
+
+// A "View all" link. The arrow is in an aria-hidden span, so a screen reader
+// reads only the words.
+.arrow-link {
+	color: v.$day-violet;
+	font-size: fn.rem-calc(15);
+	font-weight: 700;
+	line-height: 1.4667;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+
+	&:hover,
+	&:focus {
+		color: v.$day-ink;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+
+	&--night {
+		color: v.$accent-cyan;
+
+		&:hover,
+		&:focus {
+			color: v.$pure-white;
+		}
+	}
+}

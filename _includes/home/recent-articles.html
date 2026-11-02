@@ -1,0 +1,19 @@
+{%- assign lead = site.posts[0] -%}
+{%- assign second = site.posts[1] -%}
+<section class="home-writing" id="recent-writing" aria-labelledby="recent-writing-title">
+	<div class="home-writing__inner">
+		<header class="section-head section-head--night home-writing__head">
+			<p class="section-head__eyebrow">Writing</p>
+			<h2 class="section-head__title" id="recent-writing-title">Recent Articles</h2>
+		</header>
+
+		<p class="home-writing__more">
+			<a class="arrow-link arrow-link--night" href="{{ '/articles/' | relative_url }}"
+				>View all articles<span aria-hidden="true"> →</span></a
+			>
+		</p>
+
+		{%- include post-card.html post=lead size="feature" class="home-writing__feature" -%}
+		{%- include post-card.html post=second size="compact" class="home-writing__compact" -%}
+	</div>
+</section>

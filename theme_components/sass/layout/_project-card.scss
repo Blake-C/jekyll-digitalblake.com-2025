@@ -1,0 +1,172 @@
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// A coding project card on the night background.
+.project-card {
+	background-color: v.$glass-night;
+	border: 1px solid v.$glass-night-border;
+	border-radius: v.$radius-card-large;
+	box-shadow: v.$shadow-card-night;
+	padding: fn.rem-calc(24);
+
+	&__body {
+		padding: fn.rem-calc(28) fn.rem-calc(8) fn.rem-calc(24);
+	}
+
+	&__meta {
+		@include mx.type(meta);
+
+		color: v.$accent-cyan;
+		margin: 0;
+	}
+
+	&__title {
+		color: v.$pure-white;
+		margin: fn.rem-calc(6) 0 0;
+	}
+
+	&--large &__title {
+		@include mx.type(card-title-large);
+	}
+
+	&--medium &__title {
+		@include mx.type(card-title);
+	}
+
+	&__text {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(16);
+		line-height: 1.6875;
+		margin: fn.rem-calc(12) 0 0;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(12);
+		margin-top: fn.rem-calc(25);
+	}
+}
+
+// A terminal window drawn for a project card. Decorative.
+.terminal {
+	background: linear-gradient(180deg, v.$code-panel-top 0%, v.$code-panel-bottom 100%);
+	border: 1px solid v.$glass-night-divider;
+	border-radius: fn.rem-calc(18);
+	min-height: fn.rem-calc(232);
+	padding: fn.rem-calc(20);
+
+	// Three window dots from one element: the element is the first and its
+	// shadows are the other two.
+	&__dots {
+		background-color: v.$accent-pink;
+		border-radius: 50%;
+		box-shadow:
+			fn.rem-calc(20) 0 0 v.$accent-gold,
+			fn.rem-calc(40) 0 0 v.$accent-cyan;
+		display: block;
+		height: fn.rem-calc(12);
+		width: fn.rem-calc(12);
+	}
+
+	&__code {
+		background: none;
+		border: 0;
+		color: v.$accent-cyan;
+		font-family: v.$font-family-monospace;
+		font-size: fn.rem-calc(15);
+		line-height: 1.8667;
+		margin: fn.rem-calc(24) 0 0;
+		overflow: hidden;
+		padding: 0 0 0 fn.rem-calc(8);
+	}
+}
+
+// A page with an exit-intent popup and a cursor, drawn for a project card.
+// Everything is placed in percent of the 400 x 196 drawing, so it scales with
+// the card.
+.popup-art {
+	aspect-ratio: 400 / 196;
+	background: linear-gradient(180deg, #ede4ff 0%, #c9b8f5 100%);
+	border-radius: fn.rem-calc(18);
+	overflow: hidden;
+	position: relative;
+
+	&__line {
+		background-color: rgb(35 26 85 / 15%);
+		border-radius: v.$radius-pill;
+		position: absolute;
+
+		&--page-1 {
+			height: 5.1%;
+			left: 6%;
+			top: 12.25%;
+			width: 35%;
+		}
+
+		&--page-2 {
+			height: 5.1%;
+			left: 6%;
+			top: 22.45%;
+			width: 22.5%;
+		}
+
+		&--heading {
+			background-color: v.$day-ink;
+			height: 8.06%;
+			left: 10%;
+			top: 17.74%;
+			width: 60%;
+		}
+
+		&--text-1,
+		&--text-2 {
+			background-color: rgb(35 26 85 / 20%);
+			height: 6.45%;
+			left: 10%;
+		}
+
+		&--text-1 {
+			top: 33.87%;
+			width: 75%;
+		}
+
+		&--text-2 {
+			top: 45.16%;
+			width: 50%;
+		}
+	}
+
+	&__modal {
+		background-color: v.$pure-white;
+		border-radius: fn.rem-calc(14);
+		box-shadow: 0 fn.rem-calc(12) fn.rem-calc(28) rgb(35 26 85 / 25%);
+		height: 63.27%;
+		left: 25%;
+		position: absolute;
+		top: 25.5%;
+		width: 50%;
+	}
+
+	&__button {
+		background: v.$nav-active-gradient;
+		border-radius: v.$radius-pill;
+		height: 17.74%;
+		left: 10%;
+		position: absolute;
+		top: 67.74%;
+		width: 46%;
+	}
+
+	&__cursor {
+		fill: v.$pure-white;
+		left: 80.25%;
+		position: absolute;
+		stroke: v.$day-ink;
+		stroke-linejoin: round;
+		stroke-width: 1.6;
+		top: 3.57%;
+		width: 4.75%;
+	}
+}

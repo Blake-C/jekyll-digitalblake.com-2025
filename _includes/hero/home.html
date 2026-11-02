@@ -1,0 +1,60 @@
+{%- comment -%}
+	The home page's sky: the introduction and the two newest case studies. The
+	sun, its halo, and the large cloud are drawn around the headshot so they stay
+	centered on it at every width.
+{%- endcomment -%}
+<div class="hero">
+	<div class="hero__inner">
+		<div class="hero__text">
+			<p class="hero__badge">
+				<span class="hero__status" aria-hidden="true"></span>
+				Open to new opportunities
+			</p>
+			<h1 class="hero__title">Blake Cerecero</h1>
+			<p class="hero__role">Senior Web Developer</p>
+			<p class="hero__stack">JavaScript · PHP &amp; WordPress · Next.js</p>
+			<p class="hero__intro">
+				Over 15 years, I've worked on 30+ CMS projects across agency and in-house roles. At Seismic I led QA on
+				the 2022 WordPress rebuild, which grew traffic 50%, and led internal development on the move to
+				Sitecore, which cut load times 40%.
+			</p>
+			<div class="hero__actions">
+				{%- include email-link.html label="Email me" class="pill pill--dark" -%}
+				<a
+					class="pill pill--outline-dark"
+					href="https://www.linkedin.com/in/blakecerecero/"
+					target="_blank"
+					rel="noreferrer noopener"
+					>LinkedIn<span class="show-for-sr"> (opens in a new tab)</span></a
+				>
+				<a class="pill pill--outline-dark" href="#case-studies">Case Studies</a>
+			</div>
+		</div>
+
+		<div class="portrait hero__portrait">
+			<span class="sun portrait__sun" aria-hidden="true"></span>
+			<span class="cloud portrait__cloud" aria-hidden="true"></span>
+			<div class="portrait__frame">
+				<img
+					class="portrait__img"
+					src="{{ '/assets/images/profile-2022-v3.webp' | relative_url }}"
+					alt="Blake Cerecero, Senior Web Developer"
+					width="400"
+					height="400"
+					loading="eager"
+					decoding="async"
+				>
+			</div>
+			{%- comment -%}
+				Hidden from assistive tech because the introduction above already says
+				the same thing in full.
+			{%- endcomment -%}
+			<p class="stat-chip portrait__stat" aria-hidden="true">
+				<span class="stat-chip__value">15 yrs</span>
+				<span class="stat-chip__label">30+ CMS projects, agency and in-house</span>
+			</p>
+		</div>
+	</div>
+</div>
+
+{%- include home/case-studies.html -%}

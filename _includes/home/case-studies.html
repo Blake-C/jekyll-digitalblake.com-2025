@@ -1,0 +1,31 @@
+{%- assign ordered = site.case_studies | sort: 'order' | reverse -%}
+{%- assign total = ordered | size -%}
+{%- assign remaining = total | minus: 5 -%}
+<section class="home-work" id="case-studies" aria-labelledby="case-studies-title">
+	<div class="home-work__inner">
+		<header class="section-head home-work__head">
+			<p class="section-head__eyebrow">Selected work</p>
+			<h2 class="section-head__title" id="case-studies-title">Case Studies</h2>
+		</header>
+
+		<div class="home-work__more">
+			<p class="home-work__also">
+				Also {{ ordered[2].title }}, {{ ordered[3].title }}, {{ ordered[4].title }}, and {{ remaining }} more.
+			</p>
+			<a class="arrow-link" href="{{ '/case-studies/' | relative_url }}"
+				>View all {{ total }} case studies<span aria-hidden="true"> →</span></a
+			>
+		</div>
+
+		<div class="home-work__cards">
+			{%- for item in ordered limit: 2 -%}
+				{%- if forloop.first -%}
+					{%- assign size = 'large' -%}
+				{%- else -%}
+					{%- assign size = 'medium' -%}
+				{%- endif -%}
+				{%- include work-card.html item=item size=size -%}
+			{%- endfor -%}
+		</div>
+	</div>
+</section>

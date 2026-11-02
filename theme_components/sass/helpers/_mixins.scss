@@ -71,3 +71,23 @@
 	padding-inline: max(#{fn.rem-calc(20)}, env(safe-area-inset-left))
 		max(#{fn.rem-calc(20)}, env(safe-area-inset-right));
 }
+
+// The two column widths of the large-and-medium card rows on the home page.
+$wide-col: minmax(0, 640fr);
+$narrow-col: minmax(0, 448fr);
+
+// A row of one large and one medium card, side by side from the large
+// breakpoint, with the second card dropped by $offset.
+@mixin two-card-row($offset) {
+	display: grid;
+	gap: fn.rem-calc(32);
+
+	@include bp.breakpoint(large) {
+		align-items: start;
+		grid-template-columns: $wide-col $narrow-col;
+
+		> :nth-child(2) {
+			margin-top: $offset;
+		}
+	}
+}

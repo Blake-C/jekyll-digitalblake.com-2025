@@ -1,0 +1,53 @@
+{%- assign featured = site.data.recommendations | where: 'featured', true | sort: 'featured_order' -%}
+{%- assign lead = featured[0] -%}
+{%- assign second = featured[1] -%}
+{%- assign count = site.data.recommendations | size -%}
+<section class="home-recs" id="recommendations" aria-labelledby="recommendations-title">
+	<div class="home-recs__inner">
+		<header class="section-head section-head--night home-recs__head">
+			<p class="section-head__eyebrow">Recommendations</p>
+			<h2 class="section-head__title" id="recommendations-title">What colleagues say</h2>
+		</header>
+
+		<div class="home-recs__more">
+			<p class="home-recs__count">{{ count }} LinkedIn recommendations from managers and teammates.</p>
+			<a class="arrow-link arrow-link--night" href="{{ '/recommendations/' | relative_url }}"
+				>Read all {{ count -}}
+				<span aria-hidden="true"> →</span></a
+			>
+		</div>
+
+		<figure class="feature-quote home-recs__feature">
+			<span class="feature-quote__mark" aria-hidden="true">“</span>
+			<blockquote class="feature-quote__text">
+				<p>{{ lead.excerpt }}</p>
+			</blockquote>
+			<figcaption class="person">
+				{%- include avatar.html person=lead size="large" -%}
+				<span class="person__text">
+					<a class="person__name" href="{{ lead.linkedin }}" target="_blank" rel="noreferrer noopener">
+						{{- lead.name -}}
+						<span class="show-for-sr"> (opens in a new tab)</span></a
+					>
+					<span class="person__role">{{ lead.role }} · {{ lead.company }}</span>
+				</span>
+			</figcaption>
+		</figure>
+
+		<figure class="quote-card home-recs__card">
+			<blockquote class="quote-card__text">
+				<p>“{{ second.excerpt }}”</p>
+			</blockquote>
+			<figcaption class="person person--small">
+				{%- include avatar.html person=second size="small" -%}
+				<span class="person__text">
+					<a class="person__name" href="{{ second.linkedin }}" target="_blank" rel="noreferrer noopener">
+						{{- second.name -}}
+						<span class="show-for-sr"> (opens in a new tab)</span></a
+					>
+					<span class="person__role">{{ second.role }} · {{ second.company }}</span>
+				</span>
+			</figcaption>
+		</figure>
+	</div>
+</section>

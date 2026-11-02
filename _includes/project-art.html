@@ -1,0 +1,27 @@
+{%- comment -%}
+	Decorative drawings for project cards. include.kind is "terminal" or "popup".
+{%- endcomment -%}
+{%- if include.kind == 'terminal' -%}
+	<div class="terminal">
+		<span class="terminal__dots"></span>
+		<pre class="terminal__code">$ docker compose up
+
+✔  php
+✔  nginx
+✔  mariadb</pre>
+	</div>
+{%- elsif include.kind == 'popup' -%}
+	<div class="popup-art">
+		<span class="popup-art__line popup-art__line--page-1"></span>
+		<span class="popup-art__line popup-art__line--page-2"></span>
+		<span class="popup-art__modal">
+			<span class="popup-art__line popup-art__line--heading"></span>
+			<span class="popup-art__line popup-art__line--text-1"></span>
+			<span class="popup-art__line popup-art__line--text-2"></span>
+			<span class="popup-art__button"></span>
+		</span>
+		<svg class="popup-art__cursor" focusable="false" viewBox="-1 -1 19 27">
+			<polygon points="0 0 0 21 5.5 15.5 9.5 25 13 23.5 9 14.5 17 14.5"></polygon>
+		</svg>
+	</div>
+{%- endif -%}

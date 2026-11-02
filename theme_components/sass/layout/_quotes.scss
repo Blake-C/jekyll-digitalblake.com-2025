@@ -1,0 +1,159 @@
+@use '../helpers/breakpoints' as bp;
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// A large pull quote with a cyan quotation mark above it.
+.feature-quote {
+	margin: 0;
+
+	&__mark {
+		color: v.$accent-cyan;
+		display: block;
+		font-size: fn.rem-calc(100);
+		font-weight: 800;
+		line-height: 1;
+		margin-bottom: fn.rem-calc(-30);
+
+		@include bp.breakpoint(large) {
+			font-size: fn.rem-calc(160);
+			margin-bottom: fn.rem-calc(-40);
+		}
+	}
+
+	&__text {
+		@include mx.type(feature-quote);
+
+		color: v.$pure-white;
+		margin: 0;
+
+		p {
+			font: inherit;
+			margin: 0;
+		}
+	}
+
+	.person {
+		margin-top: fn.rem-calc(24);
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(56);
+		}
+	}
+}
+
+// A short quote on a night glass card.
+.quote-card {
+	background-color: v.$glass-night-chip;
+	border: 1px solid v.$glass-night-border;
+	border-radius: v.$radius-card;
+	box-shadow: 0 fn.rem-calc(20) fn.rem-calc(40) rgb(10 8 36 / 25%);
+	margin: 0;
+	padding: fn.rem-calc(26) fn.rem-calc(28);
+
+	&__text {
+		color: v.$night-text;
+		font-size: fn.rem-calc(15);
+		font-style: italic;
+		line-height: 1.6667;
+		margin: 0;
+
+		p {
+			font: inherit;
+			margin: 0;
+		}
+	}
+
+	.person {
+		margin-top: fn.rem-calc(32);
+	}
+}
+
+// A name and role next to an avatar.
+.person {
+	align-items: center;
+	display: flex;
+	gap: fn.rem-calc(16);
+
+	&__text {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__name {
+		color: v.$pure-white;
+		font-size: fn.rem-calc(17);
+		font-weight: 700;
+		line-height: 1.4118;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: v.$accent-cyan;
+		}
+
+		&:focus-visible {
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: 2px;
+		}
+	}
+
+	&__role {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(14);
+		line-height: 1.4286;
+	}
+
+	&--small {
+		gap: fn.rem-calc(12);
+
+		.person__name {
+			font-size: fn.rem-calc(14);
+		}
+
+		.person__role {
+			font-size: fn.rem-calc(12);
+			line-height: 1.5;
+		}
+	}
+}
+
+.avatar {
+	border-radius: 50%;
+	display: inline-flex;
+	flex: none;
+	overflow: hidden;
+
+	&--large {
+		background: linear-gradient(135deg, v.$accent-cyan 0%, v.$accent-pink 100%);
+		height: fn.rem-calc(64);
+		padding: fn.rem-calc(4);
+		width: fn.rem-calc(64);
+	}
+
+	&--small {
+		height: fn.rem-calc(40);
+		width: fn.rem-calc(40);
+	}
+
+	&__img {
+		border-radius: 50%;
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	&__initials {
+		align-items: center;
+		background: v.$tile-gradient;
+		border-radius: 50%;
+		color: v.$pure-white;
+		display: flex;
+		font-size: fn.rem-calc(15);
+		font-weight: 800;
+		height: 100%;
+		justify-content: center;
+		width: 100%;
+	}
+}

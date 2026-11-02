@@ -1,0 +1,27 @@
+{%- comment -%}
+	A person's photo, or their initials when `avatar` is not set in
+	_data/recommendations.yml. Decorative either way, since the name is the text
+	next to it. include.size is "small" or "large"; large adds the gradient ring.
+{%- endcomment -%}
+{%- assign person = include.person -%}
+{%- assign name_parts = person.name | split: ' ' -%}
+{%- assign initials = name_parts[0] | slice: 0 -%}
+{%- if name_parts.size > 1 -%}
+	{%- assign second_initial = name_parts[1] | slice: 0 -%}
+	{%- assign initials = initials | append: second_initial -%}
+{%- endif -%}
+<span class="avatar avatar--{{ include.size }}" aria-hidden="true">
+	{%- if person.avatar -%}
+		<img
+			class="avatar__img"
+			src="{{ person.avatar | relative_url }}"
+			alt=""
+			width="56"
+			height="56"
+			loading="lazy"
+			decoding="async"
+		>
+	{%- else -%}
+		<span class="avatar__initials">{{ initials | upcase }}</span>
+	{%- endif -%}
+</span>

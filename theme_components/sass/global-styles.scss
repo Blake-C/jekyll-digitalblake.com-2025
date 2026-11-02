@@ -24,13 +24,20 @@
 /* Layouts */
 @use 'layout/scene';
 @use 'layout/scene-images';
+@use 'layout/section-head';
+@use 'layout/hero';
+@use 'layout/home';
+@use 'layout/work-card';
+@use 'layout/project-card';
+@use 'layout/post-card';
+@use 'layout/quotes';
+@use 'layout/orb';
 @use 'layout/about';
 @use 'layout/footer';
 @use 'layout/coding-projects';
 @use 'layout/header';
 @use 'layout/modal';
 @use 'layout/nav-modal';
-@use 'layout/intro';
 @use 'layout/main';
 @use 'layout/menu';
 @use 'layout/sidebar';

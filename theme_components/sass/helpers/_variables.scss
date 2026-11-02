@@ -92,6 +92,7 @@ $timeline-dot: #1d1747;
 // Glass surfaces. Day glass sits on the sky, night glass on the navy body.
 $glass-day: rgb(255 255 255 / 50%);
 $glass-day-strong: rgb(255 255 255 / 70%);
+$glass-day-badge: rgb(255 255 255 / 60%);
 $glass-day-button: rgb(255 255 255 / 55%);
 $glass-day-border: rgb(255 255 255 / 85%);
 $glass-night: rgb(255 255 255 / 7%);
@@ -102,7 +103,8 @@ $glass-night-divider: rgb(255 255 255 / 12%);
 $glass-night-button-border: rgb(255 255 255 / 25%);
 
 $sky-gradient: linear-gradient(180deg, #ffdce4 0%, #f6c8e4 30%, #dcc0f4 60%, #b4a6f0 100%);
-$night-gradient: linear-gradient(180deg, #2b2477 0%, #1c1952 55%, #2a2470 100%);
+$night-end: #2a2470;
+$night-gradient: linear-gradient(180deg, #2b2477 0%, #1c1952 55%, $night-end 100%);
 $horizon-glow: radial-gradient(100% 100% at 50% 0%, rgb(122 91 214 / 35%) 0%, rgb(122 91 214 / 0%) 100%);
 $sun-gradient: linear-gradient(180deg, #ffedb0 0%, #ffb8b0 55%, #f48fc0 100%);
 $sun-halo: radial-gradient(100% 100% at 50% 0%, rgb(255 241 194 / 80%) 0%, rgb(255 241 194 / 0%) 100%);
@@ -138,6 +140,7 @@ $radius-media: 16px;
 $radius-logo: 12px;
 
 $content-width: 70rem; // 1120px
+$header-height: 4.625rem; // 30px above a 44px row
 
 // Type roles, applied with mx.type(). size and line are (mobile desktop) in px;
 // the desktop value takes over at the medium breakpoint. tracking is px at the

@@ -3,9 +3,11 @@
 @use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
-// isolation makes the footer a stacking context, so the glow's z-index of -1
-// keeps it above the night background behind the footer.
+// The footer follows <main>, so it draws its own night sky in the color the
+// night gradient ends on. isolation makes it a stacking context, so the glow's
+// z-index of -1 keeps it above that background.
 .site-footer {
+	background: url('../images/2027/stars-a.svg'), url('../images/2027/stars-b.svg'), v.$night-end;
 	color: v.$night-text;
 	isolation: isolate;
 	overflow: clip;

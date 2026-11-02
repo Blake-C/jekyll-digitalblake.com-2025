@@ -1,0 +1,43 @@
+{%- comment -%}
+	An article card on the night background. include.size "feature" shows the
+	post image; "compact" shows an accent bar instead. The title link is stretched
+	over the card.
+{%- endcomment -%}
+{%- assign post = include.post -%}
+<article class="post-card post-card--{{ include.size }}{% if include.class %} {{ include.class }}{% endif %}">
+	{%- if include.size == 'feature' and post.image -%}
+		{%- assign dims = site.data.image_dimensions[post.image] -%}
+		<div class="post-card__media">
+			<img
+				class="post-card__img"
+				src="{{ post.image | relative_url }}"
+				alt=""
+				{% if dims %}
+					width="{{ dims.width }}" height="{{ dims.height }}"
+				{% endif %}
+				loading="lazy"
+				decoding="async"
+			>
+		</div>
+	{%- endif -%}
+	<div class="post-card__body">
+		<time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">
+			{{- post.date | date: '%B %-d, %Y' -}}
+		</time>
+		<h3 class="post-card__title">
+			<a
+				class="post-card__link"
+				href="{{ post.url | relative_url }}"
+				{% if post.youtube_id %}
+					data-youtube-thumbnail="{{ '/assets/uploads/youtube/' | append: post.youtube_id | append: '.webp' | relative_url }}"
+				{% endif %}
+			>
+				{{- post.title | escape -}}
+			</a>
+		</h3>
+		{%- if post.description -%}
+			<p class="post-card__text">{{ post.description }}</p>
+		{%- endif -%}
+		<span class="post-card__hint" aria-hidden="true">Read article →</span>
+	</div>
+</article>

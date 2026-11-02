@@ -9,18 +9,38 @@
 	>
 		<a class="skip-link" href="#content">Skip to content</a>
 
+		{%- comment -%}
+			A page with a hero gets its <main> here, since the hero sits in the sky
+			and the rest of the page in the night. Layouts without one still render
+			their own <main>, and wrapping them would nest two.
+		{%- endcomment -%}
+		{%- assign hero = page.hero | default: layout.hero -%}
+		{%- if hero -%}
+			{%- assign main_tag = 'main' -%}
+		{%- else -%}
+			{%- assign main_tag = 'div' -%}
+		{%- endif -%}
 		<div class="scene">
-			{%- include sky.html -%}
+			{%- include header.html -%}
 
-			<div class="night">
-				{{ content }}
+			<{{ main_tag }}
+				class="scene__main"
+				{% if hero %}
+					id="content"
+				{% endif %}
+			>
+				{%- include sky.html hero=hero -%}
 
-				{%- if page.show_recommendations -%}
-					{%- include recommendations.html -%}
-				{%- endif -%}
+				<div class="night">
+					{{ content }}
 
-				{%- include footer.html -%}
-			</div>
+					{%- if page.show_recommendations -%}
+						{%- include recommendations.html -%}
+					{%- endif -%}
+				</div>
+			</{{ main_tag }}>
+
+			{%- include footer.html -%}
 		</div>
 
 		{%- include sub-footer.html -%}

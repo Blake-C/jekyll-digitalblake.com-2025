@@ -3,6 +3,8 @@ layout: case-study
 featured: true
 order: 130
 year: '2026'
+meta_tech: ['Next.js', 'Sanity']
+summary: 'A Teleport front-end coding challenge: the Atlas landing page rebuilt from a Figma spec in Next.js, with Canvas animations, a perfect axe score, and a 100 Lighthouse mobile run.'
 permalink: /case-studies/teleport-atlas/
 title: Teleport Atlas
 description: 'A Teleport front-end coding challenge: the Atlas product landing page rebuilt from a Figma spec in Next.js, with Canvas product animations, a perfect axe score, and a 100 Lighthouse mobile run.'

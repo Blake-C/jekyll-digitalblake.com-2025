@@ -30,10 +30,12 @@ $hills-tile-width: fn.rem-calc(2880);
 }
 
 // z-index makes the sky a stacking context, so the decor's z-index of -1 puts
-// it above the sky gradient and behind the header and hero. It also keeps the
-// fixed header above positioned elements in the night content that follows.
+// it above the sky gradient and behind the hero. The negative margin pulls the
+// sky up behind the header, which comes before <main> in the markup.
 .sky {
 	background: v.$sky-gradient;
+	margin-top: calc(-1 * #{v.$header-height});
+	padding-top: v.$header-height;
 	position: relative;
 	z-index: 1;
 
@@ -55,35 +57,21 @@ $hills-tile-width: fn.rem-calc(2880);
 	}
 
 	&__sun {
-		background: v.$sun-halo;
-		border-radius: 50%;
-		height: fn.rem-calc(240);
-		position: absolute;
+		--halo: #{fn.rem-calc(240)};
+		--disk: #{fn.rem-calc(180)};
+
 		right: fn.rem-calc(-90);
 		top: fn.rem-calc(70);
-		width: fn.rem-calc(240);
 
 		@include bp.breakpoint(medium) {
-			height: fn.rem-calc(440);
+			--halo: #{fn.rem-calc(440)};
+			--disk: #{fn.rem-calc(320)};
+
 			top: fn.rem-calc(30);
-			width: fn.rem-calc(440);
-		}
-
-		&::after {
-			background: v.$sun-gradient;
-			border-radius: 50%;
-			content: '';
-			inset: fn.rem-calc(30);
-			position: absolute;
-
-			@include bp.breakpoint(medium) {
-				inset: fn.rem-calc(60);
-			}
 		}
 	}
 
 	&__cloud {
-		background: $cloud center / contain no-repeat;
 		position: absolute;
 
 		&--large {
@@ -141,8 +129,59 @@ $hills-tile-width: fn.rem-calc(2880);
 	}
 }
 
+// Home draws its sun and large cloud with the headshot, and its hero runs
+// taller, so the remaining decor sits lower.
+.sky--home {
+	.sky__cloud--medium {
+		@include bp.breakpoint(large) {
+			left: 48.5%;
+			top: fn.rem-calc(162);
+		}
+	}
+
+	.sky__cloud--small {
+		left: fn.rem-calc(-50);
+		top: fn.rem-calc(1000);
+
+		@include bp.breakpoint(large) {
+			left: fn.rem-calc(-115);
+			top: fn.rem-calc(706);
+		}
+	}
+
+	.sky__hills {
+		top: fn.rem-calc(900);
+
+		@include bp.breakpoint(large) {
+			top: fn.rem-calc(580);
+		}
+	}
+}
+
 .night {
 	background: v.$night-gradient;
+}
+
+// A halo disc lit from its top edge with the sun drawn inside it. Callers set
+// --halo and --disk and position it.
+.sun {
+	background: v.$sun-halo;
+	border-radius: 50%;
+	height: var(--halo);
+	position: absolute;
+	width: var(--halo);
+
+	&::after {
+		background: v.$sun-gradient;
+		border-radius: 50%;
+		content: '';
+		inset: calc((var(--halo) - var(--disk)) / 2);
+		position: absolute;
+	}
+}
+
+.cloud {
+	background: $cloud center / contain no-repeat;
 }
 
 // The images are in layout/_scene-images.scss, which only the external

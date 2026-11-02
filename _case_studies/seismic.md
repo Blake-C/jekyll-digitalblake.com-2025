@@ -3,6 +3,8 @@ layout: case-study
 featured: true
 order: 140
 year: '2022 to 2025'
+meta_tech: ['WordPress', 'Sitecore']
+summary: 'A ground-up WordPress rebuild of seismic.com, followed by a migration to Sitecore in 2025. The 2022 launch drove a 50% traffic increase within the first year.'
 permalink: /case-studies/seismic/
 title: Seismic
 description: 'A ground-up WordPress rebuild of seismic.com, from about 40 pages at the phase one launch to about 1,000 pages after the blog and enablement explainers were rebuilt, followed by a migration to Sitecore in 2025. The 2022 launch drove a 50% traffic increase within the first year.'

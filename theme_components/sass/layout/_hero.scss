@@ -1,0 +1,286 @@
+@use '../helpers/breakpoints' as bp;
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// The home page introduction, in the sky.
+.hero {
+	padding-top: fn.rem-calc(46);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(114);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+
+		display: grid;
+		row-gap: fn.rem-calc(50);
+
+		@include bp.breakpoint(large) {
+			align-items: start;
+			column-gap: fn.rem-calc(58);
+			grid-template-columns: minmax(0, 1fr) fn.rem-calc(324);
+		}
+	}
+
+	&__badge {
+		@include mx.type(meta);
+
+		align-items: center;
+		background-color: v.$glass-day-badge;
+		border: 1px solid v.$pure-white;
+		border-radius: v.$radius-pill;
+		box-shadow: 0 fn.rem-calc(6) fn.rem-calc(16) rgb(196 106 168 / 15%);
+		color: v.$day-ink;
+		display: inline-flex;
+		gap: fn.rem-calc(10);
+		margin: 0;
+		padding: fn.rem-calc(10) fn.rem-calc(18);
+	}
+
+	&__status {
+		background-color: v.$status-green;
+		border-radius: 50%;
+		flex: none;
+		height: fn.rem-calc(8);
+		width: fn.rem-calc(8);
+	}
+
+	&__title {
+		@include mx.type(display);
+
+		color: v.$day-ink;
+		margin: fn.rem-calc(18) 0 0;
+		text-transform: none;
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(26);
+		}
+	}
+
+	&__role {
+		@include mx.type(role);
+
+		color: v.$day-violet-bright;
+		margin: fn.rem-calc(8) 0 0;
+	}
+
+	&__stack {
+		color: v.$day-ink-muted;
+		font-size: fn.rem-calc(14);
+		font-weight: 600;
+		line-height: 1.5714;
+		margin: fn.rem-calc(10) 0 0;
+
+		@include bp.breakpoint(medium) {
+			font-size: fn.rem-calc(16);
+			line-height: 1.5;
+		}
+	}
+
+	&__intro {
+		@include mx.type(intro);
+
+		color: v.$day-ink-soft;
+		margin: fn.rem-calc(20) 0 0;
+		max-width: fn.rem-calc(580);
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(28);
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(12);
+		margin-top: fn.rem-calc(24);
+
+		@include bp.breakpoint(large) {
+			gap: fn.rem-calc(16);
+			margin-top: fn.rem-calc(42);
+		}
+	}
+
+	&__portrait {
+		justify-self: center;
+
+		@include bp.breakpoint(large) {
+			justify-self: end;
+			margin-top: fn.rem-calc(90);
+		}
+	}
+}
+
+// The headshot in its ring, with the sun behind it. The portrait sets no
+// z-index, so the sun's z-index of -2 places it in the sky's stacking context,
+// behind the sky decor's hills and clouds and in front of the sky gradient.
+.portrait {
+	height: fn.rem-calc(240);
+	position: relative;
+	width: fn.rem-calc(240);
+
+	@include bp.breakpoint(medium) {
+		height: fn.rem-calc(324);
+		width: fn.rem-calc(324);
+	}
+
+	&__sun {
+		--halo: #{fn.rem-calc(440)};
+		--disk: #{fn.rem-calc(340)};
+
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		z-index: -2;
+
+		@include bp.breakpoint(medium) {
+			--halo: #{fn.rem-calc(600)};
+			--disk: #{fn.rem-calc(460)};
+		}
+	}
+
+	&__cloud {
+		height: fn.rem-calc(80);
+		left: fn.rem-calc(175);
+		opacity: 0.85;
+		position: absolute;
+		top: fn.rem-calc(-80);
+		width: fn.rem-calc(197);
+
+		@include bp.breakpoint(medium) {
+			left: fn.rem-calc(289);
+			top: fn.rem-calc(-89);
+		}
+	}
+
+	&__frame {
+		background: linear-gradient(180deg, rgb(255 255 255 / 95%) 0%, rgb(255 255 255 / 50%) 100%);
+		border-radius: 50%;
+		box-shadow: v.$shadow-portrait;
+		height: 100%;
+		padding: fn.rem-calc(9);
+		position: relative;
+
+		@include bp.breakpoint(medium) {
+			padding: fn.rem-calc(12);
+		}
+
+		// The gloss across the top of the ring.
+		&::after {
+			background: linear-gradient(180deg, rgb(255 255 255 / 35%) 0%, rgb(255 255 255 / 0%) 100%);
+			border-radius: 50%;
+			content: '';
+			height: 34%;
+			left: 16%;
+			pointer-events: none;
+			position: absolute;
+			top: 5.5%;
+			width: 68%;
+		}
+	}
+
+	&__img {
+		border-radius: 50%;
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	&__stat {
+		left: 50%;
+		position: absolute;
+		top: fn.rem-calc(210);
+		transform: translateX(-50%);
+
+		@include bp.breakpoint(medium) {
+			top: fn.rem-calc(294);
+		}
+
+		@include bp.breakpoint(large) {
+			left: fn.rem-calc(-78);
+			top: fn.rem-calc(270);
+			transform: none;
+		}
+	}
+}
+
+.stat-chip {
+	align-items: center;
+	backdrop-filter: blur(fn.rem-calc(18));
+	background-color: v.$glass-day-strong;
+	border: 1px solid v.$pure-white;
+	border-radius: v.$radius-stat;
+	box-shadow: v.$shadow-chip;
+	display: inline-flex;
+	gap: fn.rem-calc(16);
+	margin: 0;
+	padding: fn.rem-calc(15) fn.rem-calc(20);
+
+	&__value {
+		@include mx.type(stat);
+
+		color: v.$day-violet-bright;
+		white-space: nowrap;
+	}
+
+	&__label {
+		color: v.$day-ink-soft;
+		font-size: fn.rem-calc(12);
+		font-weight: 500;
+		line-height: 1.5;
+		width: fn.rem-calc(146);
+	}
+}
+
+// The case studies section, which sits in the sky under the hero and is above
+// the fold at desktop widths.
+.home-work {
+	padding: fn.rem-calc(72) 0 fn.rem-calc(16);
+
+	@include bp.breakpoint(large) {
+		padding: fn.rem-calc(156) 0 fn.rem-calc(8);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+
+		display: grid;
+		gap: fn.rem-calc(32);
+		grid-template-areas: 'head' 'cards' 'more';
+
+		@include bp.breakpoint(large) {
+			column-gap: fn.rem-calc(32);
+			grid-template-areas: 'head more' 'cards cards';
+			grid-template-columns: mx.$wide-col mx.$narrow-col;
+			row-gap: fn.rem-calc(42);
+		}
+	}
+
+	&__head {
+		grid-area: head;
+	}
+
+	&__more {
+		grid-area: more;
+
+		@include bp.breakpoint(large) {
+			padding-top: fn.rem-calc(20);
+		}
+	}
+
+	&__also {
+		color: v.$day-ink-soft;
+		font-size: fn.rem-calc(15);
+		line-height: 1.6667;
+		margin: 0 0 fn.rem-calc(10);
+	}
+
+	&__cards {
+		@include mx.two-card-row(fn.rem-calc(70));
+
+		grid-area: cards;
+	}
+}

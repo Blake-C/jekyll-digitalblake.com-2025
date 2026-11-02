@@ -1,0 +1,33 @@
+{%- assign projects = site.coding_projects | where: 'home', true -%}
+<section class="home-projects" id="code-samples" aria-labelledby="code-samples-title">
+	<div class="home-projects__inner">
+		<div class="home-projects__orbs" aria-hidden="true">
+			<span class="orb orb--aqua home-projects__orb home-projects__orb--aqua"></span>
+			<span class="orb orb--pink home-projects__orb home-projects__orb--pink"></span>
+			<span class="orb orb--lilac home-projects__orb home-projects__orb--lilac"></span>
+		</div>
+
+		<header class="section-head section-head--night home-projects__head">
+			<p class="section-head__eyebrow">Open source</p>
+			<h2 class="section-head__title" id="code-samples-title">Coding Projects</h2>
+		</header>
+
+		<div class="home-projects__more">
+			<p class="home-projects__subtitle">Public repos and tools on GitHub.</p>
+			<a class="arrow-link arrow-link--night" href="{{ '/coding-projects/' | relative_url }}"
+				>View all {{ site.coding_projects | size }} projects<span aria-hidden="true"> →</span></a
+			>
+		</div>
+
+		<div class="home-projects__cards">
+			{%- for project in projects limit: 2 -%}
+				{%- if forloop.first -%}
+					{%- assign size = 'large' -%}
+				{%- else -%}
+					{%- assign size = 'medium' -%}
+				{%- endif -%}
+				{%- include project-card.html project=project size=size -%}
+			{%- endfor -%}
+		</div>
+	</div>
+</section>

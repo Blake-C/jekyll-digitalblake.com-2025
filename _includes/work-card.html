@@ -1,0 +1,37 @@
+{%- comment -%}
+	A case study card. The title is the only link; its ::before is stretched over
+	the card, so the whole card is clickable and a screen reader hears one link.
+	include.size is "large" or "medium".
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<article
+	class="work-card work-card--{{ include.size }}"
+	{%- if item.hero_image %}
+		data-prefetch="{{ item.hero_image | relative_url }}"
+	{% endif %}
+>
+	<div class="work-card__media">
+		<img
+			class="work-card__img"
+			src="{{ item.thumbnail | relative_url }}"
+			alt="Screenshot of {{ item.title | escape }}"
+			width="600"
+			height="400"
+			loading="lazy"
+			decoding="async"
+		>
+	</div>
+	<div class="work-card__body">
+		<p class="work-card__meta">
+			{{- item.year -}}
+			{%- for tech in item.meta_tech %}
+				· {{ tech -}}
+			{%- endfor -%}
+		</p>
+		<h3 class="work-card__title">
+			<a class="work-card__link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+		</h3>
+		<p class="work-card__text">{{ item.summary | default: item.description }}</p>
+		<span class="work-card__hint" aria-hidden="true">Read the case study →</span>
+	</div>
+</article>

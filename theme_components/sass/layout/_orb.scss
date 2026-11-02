@@ -1,0 +1,47 @@
+@use 'sass:list';
+
+@use '../helpers/functions' as fn;
+@use '../helpers/variables' as v;
+
+// A glossy ball: a radial gradient lit from the upper left, a white highlight
+// across the top, and on the larger two a soft glow.
+@mixin orb-fill($stops) {
+	background: radial-gradient(
+		75% 75% at 35% 30%,
+		list.nth($stops, 1) 0%,
+		list.nth($stops, 2) 55%,
+		list.nth($stops, 3) 100%
+	);
+}
+
+.orb {
+	border-radius: 50%;
+	position: absolute;
+
+	&::after {
+		background: linear-gradient(180deg, rgb(255 255 255 / 85%) 0%, rgb(255 255 255 / 0%) 100%);
+		border-radius: 50%;
+		content: '';
+		height: 32%;
+		left: 15%;
+		position: absolute;
+		top: 8%;
+		width: 58%;
+	}
+
+	&--aqua {
+		@include orb-fill(v.$orb-aqua);
+
+		box-shadow: 0 0 fn.rem-calc(60) v.$orb-aqua-glow;
+	}
+
+	&--pink {
+		@include orb-fill(v.$orb-pink);
+
+		box-shadow: 0 0 fn.rem-calc(40) v.$orb-pink-glow;
+	}
+
+	&--lilac {
+		@include orb-fill(v.$orb-lilac);
+	}
+}
