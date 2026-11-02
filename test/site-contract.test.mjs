@@ -154,7 +154,9 @@ test('every referenced asset exists in the build', () => {
 				for (const name of ['href', 'src']) {
 					const value = attr(tag, name)
 					if (!value?.startsWith('/assets/')) continue
-					if (!existsSync(join(SITE_DIR, value.replace(/^\//, '').split('?')[0]))) missing.add(value)
+					// Decoded, since a browser reads %20 in a URL as the space in the file name.
+					const path = decodeURIComponent(value.replace(/^\//, '').split('?')[0])
+					if (!existsSync(join(SITE_DIR, path))) missing.add(value)
 				}
 			}
 		}

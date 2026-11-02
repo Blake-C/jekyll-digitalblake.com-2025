@@ -1,0 +1,45 @@
+{%- comment -%}
+	Links to every post and to each category, with post counts, largest first.
+	include.active is the category name to mark as current, blank for "All",
+	or a value that matches no category, as tag pages pass, to mark none.
+	Categories are sorted by prefixing each name with 1000 minus its count, so a
+	plain string sort puts the largest first and ties in alphabetical order.
+{%- endcomment -%}
+{%- assign keyed = '' | split: '' -%}
+{%- for category in site.categories -%}
+	{%- assign key = 1000 | minus: category[1].size | append: '|' | append: category[0] -%}
+	{%- assign keyed = keyed | push: key -%}
+{%- endfor -%}
+{%- assign keyed = keyed | sort -%}
+<nav class="category-filter" aria-label="Post categories">
+	<ul class="category-filter__list">
+		<li>
+			<a
+				class="category-filter__link{% unless include.active %} category-filter__link--current{% endunless %}"
+				href="{{ '/articles/' | relative_url }}"
+				{% unless include.active %}
+					aria-current="page"
+				{% endunless %}
+				>All <span class="category-filter__count">{{ site.posts.size }}</span></a
+			>
+		</li>
+		{%- for key in keyed -%}
+			{%- assign name = key | split: '|' | last -%}
+			{%- assign slug = name | slugify -%}
+			{%- assign is_current = false -%}
+			{%- if include.active == name -%}{%- assign is_current = true -%}{%- endif -%}
+			<li>
+				<a
+					class="category-filter__link{% if is_current %} category-filter__link--current{% endif %}"
+					href="{{ '/category/' | append: slug | append: '/' | relative_url }}"
+					{% if is_current %}
+						aria-current="page"
+					{% endif %}
+				>
+					{{- name }}
+					<span class="category-filter__count">{{ site.categories[name].size }}</span></a
+				>
+			</li>
+		{%- endfor -%}
+	</ul>
+</nav>

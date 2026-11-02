@@ -1,16 +1,15 @@
 ---
-layout: home
+layout: articles
 title: Articles
 permalink: /articles/
 body_class: page-articles-listing
 pagination:
   enabled: true
+  # The newest post is the large card in the hero, so the grid starts at the
+  # second. Category and tag pages keep the default of 0.
+  offset: 1
+intro: >-
+    I write about web development, tooling, and whatever I happen to be experimenting with. If you're here for the
+    web work, the <a href="/2026/04/19/building-a-wordpress-exit-intent-popup-plugin/">WordPress exit intent plugin
+    build</a> is a good starting point, or head straight to the <a href="/case-studies/">case studies</a>.
 ---
-<p>
-	I write about web development, tooling, and whatever I happen to be experimenting with. If you're here for the web
-	work, the
-	<a href="{{ '/2026/04/19/building-a-wordpress-exit-intent-popup-plugin/' | relative_url }}"
-		>WordPress exit intent plugin build</a
-	>
-	is a good starting point, or head straight to the <a href="{{ '/case-studies/' | relative_url }}">case studies</a>.
-</p>

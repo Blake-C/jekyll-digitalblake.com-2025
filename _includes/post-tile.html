@@ -1,0 +1,48 @@
+{%- comment -%}
+	One post in the "All Posts" grid. A tile on wide screens and a compact row
+	with a thumbnail on phones. The title link is stretched over the card.
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign dims = site.data.image_dimensions[post.image] -%}
+<article class="post-tile">
+	{%- if post.image -%}
+		<div class="post-tile__media">
+			<img
+				class="post-tile__img"
+				src="{{ post.image | relative_url }}"
+				alt=""
+				{% if dims %}
+					width="{{ dims.width }}" height="{{ dims.height }}"
+				{% endif %}
+				loading="lazy"
+				decoding="async"
+			>
+		</div>
+	{%- endif -%}
+	<div class="post-tile__body">
+		<p class="post-tile__meta">
+			{%- if post.categories.first -%}
+				<span class="post-tile__category">{{ post.categories.first }} · </span>
+			{%- endif -%}
+			<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+		</p>
+		<h3 class="post-tile__title">
+			<a
+				class="post-tile__link"
+				href="{{ post.url | relative_url }}"
+				{% if post.youtube_id %}
+					data-youtube-thumbnail="{{ '/assets/uploads/youtube/' | append: post.youtube_id | append: '.webp' | relative_url }}"
+				{% endif %}
+			>
+				{{- post.title | escape -}}
+			</a>
+		</h3>
+		{%- if post.description -%}
+			<p class="post-tile__text">{{ post.description }}</p>
+		{%- endif -%}
+		<p class="post-tile__footer">
+			<span class="post-tile__hint" aria-hidden="true">Read article →</span>
+			<span class="post-tile__time">{% include read-time.html content=post.content %}</span>
+		</p>
+	</div>
+</article>

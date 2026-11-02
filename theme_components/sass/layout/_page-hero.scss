@@ -1,0 +1,257 @@
+@use '../helpers/breakpoints' as bp;
+@use '../helpers/cards';
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// The title area of an inner page, in the sky.
+.page-hero {
+	padding: fn.rem-calc(46) 0 fn.rem-calc(8);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(66);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+
+		position: relative;
+	}
+
+	&__eyebrow {
+		@include mx.type(eyebrow);
+
+		color: v.$day-violet;
+		margin: 0;
+	}
+
+	&__title {
+		@include mx.type(page-title);
+
+		color: v.$day-ink;
+		margin: fn.rem-calc(6) 0 0;
+		text-transform: none;
+	}
+
+	&__intro {
+		@include mx.type(intro);
+
+		color: v.$day-ink-soft;
+		margin: fn.rem-calc(12) 0 0;
+		max-width: fn.rem-calc(620);
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(20);
+		}
+
+		p {
+			font: inherit;
+			margin: 0;
+		}
+
+		a {
+			color: v.$day-violet;
+			font-weight: 700;
+			text-decoration: underline;
+		}
+	}
+
+	&__stat {
+		display: none;
+
+		@include bp.breakpoint(large) {
+			display: inline-flex;
+			left: fn.rem-calc(780);
+			position: absolute;
+			top: fn.rem-calc(150);
+		}
+	}
+
+	&__latest {
+		@include mx.content-frame;
+
+		margin-top: fn.rem-calc(32);
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(56);
+		}
+	}
+}
+
+// Category links. On phones the row scrolls sideways instead of wrapping.
+.category-filter {
+	margin-top: fn.rem-calc(24);
+
+	@include bp.breakpoint(large) {
+		margin-top: fn.rem-calc(30);
+	}
+
+	&__list {
+		display: flex;
+		gap: fn.rem-calc(8);
+		list-style: none;
+		margin: 0;
+		overflow-x: auto;
+		padding: fn.rem-calc(4);
+
+		@include bp.breakpoint(medium) {
+			flex-wrap: wrap;
+			gap: fn.rem-calc(10);
+			overflow-x: visible;
+		}
+	}
+
+	&__link {
+		align-items: center;
+		background-color: v.$glass-day;
+		border: 1.5px solid v.$day-ink;
+		border-radius: v.$radius-pill;
+		color: v.$day-ink;
+		display: inline-flex;
+		font-size: fn.rem-calc(13);
+		font-weight: 700;
+		gap: fn.rem-calc(8);
+		line-height: 1.25rem;
+		min-height: fn.rem-calc(40);
+		padding: fn.rem-calc(8) fn.rem-calc(18);
+		text-decoration: none;
+		white-space: nowrap;
+
+		@include bp.breakpoint(medium) {
+			font-size: fn.rem-calc(14);
+		}
+
+		&:hover,
+		&:focus {
+			background-color: v.$pure-white;
+			color: v.$day-ink;
+			text-decoration: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid v.$day-ink;
+			outline-offset: 2px;
+		}
+
+		&--current,
+		&--current:hover,
+		&--current:focus {
+			background-color: v.$day-ink;
+			color: v.$pure-white;
+		}
+	}
+}
+
+// The newest post as a wide card on the sky.
+.latest-post {
+	@include cards.clickable('.latest-post__link', '.latest-post__title');
+
+	backdrop-filter: blur(fn.rem-calc(24));
+	background-color: v.$glass-day-strong;
+	border: 1px solid v.$glass-day-border;
+	border-radius: v.$radius-card;
+	box-shadow: v.$shadow-card-day;
+	color: v.$day-ink;
+	display: grid;
+	padding: fn.rem-calc(16);
+
+	@include bp.breakpoint(large) {
+		background-color: v.$glass-day;
+		border-radius: v.$radius-card-large;
+		column-gap: fn.rem-calc(32);
+		grid-template-columns: fn.rem-calc(560) minmax(0, 1fr);
+	}
+
+	&__media {
+		aspect-ratio: 560 / 294;
+		border-radius: v.$radius-media;
+		overflow: hidden;
+	}
+
+	&__img {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		padding: fn.rem-calc(20) fn.rem-calc(4) fn.rem-calc(4);
+
+		@include bp.breakpoint(large) {
+			padding: fn.rem-calc(20) fn.rem-calc(24) fn.rem-calc(8) 0;
+		}
+	}
+
+	&__meta {
+		@include mx.type(meta);
+
+		color: v.$day-violet;
+		margin: 0;
+	}
+
+	&__title {
+		font-size: fn.rem-calc(22);
+		font-weight: 800;
+		line-height: 1.3636;
+		margin: fn.rem-calc(6) 0 0;
+		text-transform: none;
+
+		@include bp.breakpoint(large) {
+			font-size: fn.rem-calc(32);
+			line-height: 1.25;
+		}
+	}
+
+	&__link {
+		color: v.$day-ink;
+		text-decoration: none;
+	}
+
+	&__text {
+		color: v.$day-ink-soft;
+		font-size: fn.rem-calc(14);
+		line-height: 1.5714;
+		margin: fn.rem-calc(12) 0 0;
+
+		@include bp.breakpoint(large) {
+			font-size: fn.rem-calc(16);
+			line-height: 1.75;
+		}
+	}
+
+	&__footer {
+		align-items: flex-start;
+		display: flex;
+		flex-direction: column;
+		gap: fn.rem-calc(6);
+		margin: fn.rem-calc(14) 0 0;
+
+		@include bp.breakpoint(large) {
+			align-items: center;
+			flex-direction: row;
+			justify-content: space-between;
+			margin-top: auto;
+		}
+	}
+
+	&__date {
+		color: v.$day-ink-muted;
+		font-size: fn.rem-calc(12);
+		font-weight: 600;
+		line-height: 1.5;
+
+		@include bp.breakpoint(large) {
+			font-size: fn.rem-calc(13);
+		}
+	}
+
+	&__hint {
+		color: v.$day-violet;
+		font-size: fn.rem-calc(15);
+		font-weight: 700;
+		line-height: 1.4667;
+	}
+}

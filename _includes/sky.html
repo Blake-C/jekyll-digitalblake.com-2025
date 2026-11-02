@@ -30,6 +30,10 @@
 	{%- case include.hero -%}
 		{%- when 'home' -%}
 			{%- include hero/home.html -%}
+		{%- when 'articles' -%}
+			{%- include hero/articles.html -%}
+		{%- when 'archive' -%}
+			{%- include hero/archive.html -%}
 	{%- endcase -%}
 
 	<div class="hills hills--mountains" aria-hidden="true"></div>

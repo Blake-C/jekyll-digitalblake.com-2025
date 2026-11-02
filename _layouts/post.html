@@ -46,10 +46,9 @@ layout: base
 											</time></span
 										>
 									{%- endif -%}
-									{%- assign words = content | strip_html | number_of_words -%}
-									{%- assign read_minutes = words | divided_by: 200.0 | ceil -%}
-									{%- if read_minutes < 1 -%}{%- assign read_minutes = 1 -%}{%- endif -%}
-									<span class="read-time post-meta">{{ read_minutes }} min read</span>
+									<span class="read-time post-meta">
+										{%- include read-time.html content=content -%}
+									</span>
 								</p>
 							</div>
 						</header>

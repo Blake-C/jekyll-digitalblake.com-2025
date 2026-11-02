@@ -1,0 +1,38 @@
+{%- comment -%}
+	The newest post as a wide card on the day sky. The title link is stretched
+	over the card.
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign dims = site.data.image_dimensions[post.image] -%}
+<article class="latest-post">
+	{%- if post.image -%}
+		<div class="latest-post__media">
+			<img
+				class="latest-post__img"
+				src="{{ post.image | relative_url }}"
+				alt=""
+				{% if dims %}
+					width="{{ dims.width }}" height="{{ dims.height }}"
+				{% endif %}
+				fetchpriority="high"
+				decoding="async"
+			>
+		</div>
+	{%- endif -%}
+	<div class="latest-post__body">
+		<p class="latest-post__meta">Latest · {{ post.categories.first }}</p>
+		<h2 class="latest-post__title">
+			<a class="latest-post__link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+		</h2>
+		{%- if post.description -%}
+			<p class="latest-post__text">{{ post.description }}</p>
+		{%- endif -%}
+		<p class="latest-post__footer">
+			<span class="latest-post__date">
+				<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+				· {% include read-time.html content=post.content %}
+			</span>
+			<span class="latest-post__hint" aria-hidden="true">Read article →</span>
+		</p>
+	</div>
+</article>

@@ -1,0 +1,30 @@
+{%- comment -%}
+	The articles index. Page 1 has the introduction, the post count, and the
+	newest post as a large card. Later pages show "Page 2 of 7" in their place,
+	so the grid sits higher on the screen.
+{%- endcomment -%}
+<div class="page-hero">
+	<div class="page-hero__inner">
+		<div class="page-hero__text">
+			<p class="page-hero__eyebrow">Writing</p>
+			<h1 class="page-hero__title">Articles</h1>
+			{%- if paginator.page > 1 -%}
+				<p class="page-hero__intro">Page {{ paginator.page }} of {{ paginator.total_pages }}</p>
+			{%- else -%}
+				<p class="page-hero__intro">{{ page.intro }}</p>
+			{%- endif -%}
+			{%- include category-filter.html -%}
+		</div>
+		{%- if paginator.page == 1 -%}
+			<p class="stat-chip page-hero__stat">
+				<span class="stat-chip__value">{{ site.posts.size }}</span>
+				<span class="stat-chip__label">posts in {{ site.categories.size }} categories</span>
+			</p>
+		{%- endif -%}
+	</div>
+	{%- if paginator.page == 1 -%}
+		<div class="page-hero__latest">
+			{%- include latest-post.html post=site.posts.first -%}
+		</div>
+	{%- endif -%}
+</div>

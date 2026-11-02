@@ -24,6 +24,8 @@
 // fold on the home page.
 @use 'layout/section-head';
 @use 'layout/hero';
+// The inner-page title area and the articles index's newest-post card.
+@use 'layout/page-hero';
 @use 'layout/about';
 @use 'layout/coding-projects';
 @use 'layout/header';

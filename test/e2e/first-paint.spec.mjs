@@ -28,6 +28,9 @@ const SELECTORS = [
 	'.hero__actions',
 	'.portrait',
 	'.home-work__head',
+	'.page-hero__title',
+	'.category-filter',
+	'.latest-post',
 	'.pillar-toc-col',
 	'.recommendation-wall',
 	'.case-studies__grid',
@@ -36,6 +39,7 @@ const SELECTORS = [
 
 const PAGES = {
 	home: '/',
+	articles: '/articles/',
 	post: '/2026/04/28/swiftui-vs-appkit-macos-ui-performance/',
 	guide: '/guides/building-with-claude-code/',
 	'case study': '/case-studies/teleport-atlas/',

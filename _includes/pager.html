@@ -1,0 +1,51 @@
+{%- comment -%}
+	Numbered page links for a paginated listing. Every page is listed. Each link
+	is a real href, since Google finds paginated pages by crawling links and does
+	not click buttons, and ends in #all-posts so a full load lands on the grid.
+	include.base_url is page 1; page n is base_url/page/n/.
+{%- endcomment -%}
+{%- assign current = include.current -%}
+{%- assign total = include.total -%}
+{%- assign base = include.base_url | relative_url -%}
+<nav class="pager" aria-label="Pagination">
+	{%- if current > 1 -%}
+		{%- assign prev = current | minus: 1 -%}
+		{%- if prev == 1 -%}
+			{%- assign prev_url = base -%}
+		{%- else -%}
+			{%- capture prev_url -%}{{ base }}page/{{ prev }}/{%- endcapture -%}
+		{%- endif -%}
+		<a class="pill pill--outline-light pill--small pager__step" href="{{ prev_url }}#all-posts"
+			><span aria-hidden="true">← </span>Previous page</a
+		>
+	{%- endif -%}
+
+	<ul class="pager__pages">
+		{%- for n in (1..total) -%}
+			{%- if n == 1 -%}
+				{%- assign url = base -%}
+			{%- else -%}
+				{%- capture url -%}{{ base }}page/{{ n }}/{%- endcapture -%}
+			{%- endif -%}
+			<li>
+				<a
+					class="pager__page{% if n == current %} pager__page--current{% endif %}"
+					href="{{ url }}#all-posts"
+					aria-label="Page {{ n }}"
+					{% if n == current %}
+						aria-current="page"
+					{% endif %}
+				>
+					{{- n -}}
+				</a>
+			</li>
+		{%- endfor -%}
+	</ul>
+
+	{%- if current < total -%}
+		{%- assign next = current | plus: 1 -%}
+		<a class="pill pill--outline-light pill--small pager__step" href="{{ base }}page/{{ next }}/#all-posts"
+			>Next page<span aria-hidden="true"> →</span></a
+		>
+	{%- endif -%}
+</nav>

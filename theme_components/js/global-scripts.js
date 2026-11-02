@@ -9,6 +9,7 @@ import initPrefetchYoutubeThumbnail from './modules/_prefetch-youtube-thumbnail'
 import initReadingProgress from './modules/_reading-progress'
 import initRecommendationModal from './modules/_recommendation-modal'
 import initMotionToggle from './modules/_motion-toggle'
+import initPager from './modules/_pager'
 
 const hamburger = document.querySelector('.nav-hamburger')
 if (hamburger) {
@@ -29,3 +30,4 @@ initPrefetchYoutubeThumbnail()
 initReadingProgress()
 initRecommendationModal()
 initMotionToggle()
+initPager()

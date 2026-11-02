@@ -190,6 +190,12 @@ The header sits in normal flow on the sky and does not stick, since its dark tex
 
 `script/build-starfield.mjs` writes the two star tiles from a seeded generator, so it is deterministic like `build:fonts`. The tiles are 641 and 967 px, both prime, so the two layers do not line up and the pattern does not visibly repeat.
 
+### Articles listing
+
+`/articles/` uses `_layouts/articles.html`, and the category and tag pages built by jekyll-paginate-v2's autopages use `_layouts/archive.html`. Both render the same `_includes/post-listing.html` grid and `_includes/pager.html`. Page 1 of `/articles/` shows the newest post as a large card in the sky, so `articles/index.html` sets `offset: 1` in its own `pagination:` front matter and the grid starts at the second post; the category and tag pages keep 0 and list every post. The intro paragraph is the `intro` front matter field on that page rather than its body, since the hero is rendered from `base.html` and only sees the page's unrendered content. Its links are root-relative because `baseurl` is empty.
+
+Every pager link is a real `href` ending in `#all-posts`, so without JavaScript a page number loads the next static page and lands on the grid. `_pager.js` catches a plain left click, fetches that page, swaps in its `#all-posts` section, calls `pushState`, moves focus to the heading, and announces "Page 2 of 7" through a live region; `popstate` swaps the previous page back. Google crawls the links and ignores the fragment, so neither layer changes what it indexes. `test/e2e/pager.spec.mjs` covers both paths. Autopages pass a category or tag slug, so `_includes/hero/archive.html` looks up the name as written in the posts.
+
 ### Content collections
 
 | Directory           | Purpose                                                                                             | Jekyll output |
