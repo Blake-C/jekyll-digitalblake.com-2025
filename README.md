@@ -43,6 +43,7 @@ Individual steps:
 docker compose run --rm app pnpm run build:images       # Optimize JPG/PNG in assets/images/ and assets/uploads/
 docker compose run --rm app pnpm run cache:thumbnails   # Cache YouTube thumbnails locally as WebP (assets/uploads/youtube/)
 docker compose run --rm app pnpm run build:fonts        # Subset Montserrat → assets/fonts/montserrat-variable-webfont.woff2
+docker compose run --rm app pnpm run build:starfield    # Write the star tiles → assets/images/2027/stars-a.svg, stars-b.svg
 docker compose run --rm app pnpm run build:styles       # Compile SCSS → assets/css/global-styles.min.css
 docker compose run --rm app pnpm run build:scripts      # Bundle JS via esbuild → assets/js/
 ```
@@ -95,7 +96,7 @@ Two layers, split by what they read. `node:test` checks the files the build emit
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | `test/content.test.mjs`           | Front matter invariants: filename and date agreement, pillar and author references, unique case study `order`, images on disk                                                                     | No            |
 | `test/site-contract.test.mjs`     | Built output: structured data per page type, valid JSON-LD, canonical and `og:url`, robots directives, image dimensions and alt text, asset resolution                                            | Yes           |
-| `test/build-determinism.test.mjs` | `build:fonts` and `build:images` idempotency, the style watcher matching `build:styles` byte for byte, asset hash purity                                                                          | Runs its own  |
+| `test/build-determinism.test.mjs` | `build:fonts`, `build:images`, and `build:starfield` idempotency, the style watcher matching `build:styles` byte for byte, asset hash purity                                                      | Runs its own  |
 | `test/e2e/`                       | Browser behavior: nav modal, recommendation modal, first paint, DevTools issues, reading progress, table wrapping, YouTube facade, keyboard paths, axe at WCAG 2.1 AA, console and network errors | Yes           |
 
 **Not covered.** No screenshot baselines; see First paint below for what replaces them. `_case_studies` body HTML is rendered raw and is not checked; see [Security notes](#security-notes).

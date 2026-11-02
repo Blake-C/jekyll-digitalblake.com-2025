@@ -44,6 +44,17 @@ test('build:images leaves the tree clean when its inputs have not changed', () =
 	assert.deepEqual(dirty('assets/images', 'assets/uploads'), before, 'build:images re-encoded an unchanged image')
 })
 
+test('build:starfield leaves the tree clean when its inputs have not changed', () => {
+	const before = dirty('assets/images/2027')
+	pnpm('build:starfield')
+	assert.deepEqual(
+		dirty('assets/images/2027'),
+		before,
+		'build:starfield moved the stars. Its generator is seeded so the tiles never change unless ' +
+			'SEED, a tile size, or a count in script/build-starfield.mjs changes.',
+	)
+})
+
 test('the style watcher and build:styles produce identical bytes', () => {
 	pnpm('build:styles')
 	const output = run('node', ['script/watch-styles.mjs', '--once'])
