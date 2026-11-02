@@ -1,0 +1,37 @@
+{%- comment -%}
+	"On this page": a link to every h2 in include.content that has an id.
+	Markdown headings get one from kramdown, and the layout adds one to a
+	callout title. include.variant "box" is the sidebar panel shown from the
+	large breakpoint; "disclosure" is the collapsed <details> shown below it.
+	Only one is displayed at a time, so a screen reader meets one list.
+{%- endcomment -%}
+{%- assign chunks = include.content | split: '<h2' -%}
+{%- capture items -%}
+	{%- for chunk in chunks offset: 1 -%}
+		{%- assign tag = chunk | split: '>' | first -%}
+		{%- unless tag contains 'id="' -%}{%- continue -%}{%- endunless -%}
+		{%- assign id = tag | split: 'id="' | last | split: '"' | first -%}
+		{%- assign text = chunk | split: '</h2>' | first | remove_first: tag | remove_first: '>' | strip_html | strip -%}
+		<li><a class="toc__link" href="#{{ id }}">{{ text }}</a></li>
+	{%- endfor -%}
+{%- endcapture -%}
+{%- if items != '' -%}
+	{%- if include.variant == 'disclosure' -%}
+		<details class="toc toc--disclosure{% if include.class %} {{ include.class }}{% endif %}">
+			<summary class="toc__title">On this page</summary>
+			<ol class="toc__list">
+				{{ items }}
+			</ol>
+		</details>
+	{%- else -%}
+		<nav
+			class="toc toc--box side-box{% if include.class %} {{ include.class }}{% endif %}"
+			aria-label="On this page"
+		>
+			<p class="toc__title side-box__title">On this page</p>
+			<ol class="toc__list">
+				{{ items }}
+			</ol>
+		</nav>
+	{%- endif -%}
+{%- endif -%}

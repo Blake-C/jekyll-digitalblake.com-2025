@@ -18,10 +18,9 @@ const PAGES = {
 }
 
 /**
- * Prism injects the toolbar after load and prism-toolbar.css fades it to
- * `opacity: 0` over 0.3s. axe computes contrast against that partly visible
- * blend, giving figures that match no state a user ever sees, so nothing may
- * measure color until the fade finishes.
+ * Prism injects the toolbar after load. prism-styles.scss shows it at full
+ * opacity with no transition, and this waits for that before anything measures
+ * color, since axe computes contrast against whatever partial opacity it finds.
  */
 async function settleCodeToolbar(page) {
 	const block = page.locator('div.code-toolbar').first()
@@ -33,7 +32,7 @@ async function settleCodeToolbar(page) {
 		.poll(() => toolbar.evaluate(element => getComputedStyle(element).opacity), {
 			message: 'the Prism toolbar never settled to its resting opacity',
 		})
-		.toBe('0')
+		.toBe('1')
 }
 
 const summarise = violations => violations.map(v => `${v.id} (${v.impact}) on ${v.nodes.length}: ${v.help}`)
@@ -49,8 +48,8 @@ for (const [name, url] of Object.entries(PAGES)) {
 }
 
 test('the code block toolbar meets contrast in the state that shows it', async ({ page }) => {
-	// The resting state is invisible, so the check above says nothing about the
-	// colors a user reads on hover.
+	// The toolbar is a header bar that is always shown. Hovering still checks the
+	// copy button's hover colors, which the page-wide check above never sees.
 	await page.goto('/case-studies/teleport-atlas/')
 	await settleCodeToolbar(page)
 

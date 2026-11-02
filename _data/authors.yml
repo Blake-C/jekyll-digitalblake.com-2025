@@ -3,6 +3,7 @@ digitalblake:
     email: blake@digitalblake.com
     uri: https://digitalblake.com/author/digitalblake/
     jobTitle: Senior Web Developer
+    avatar: /assets/images/profile-2022-v3.webp
     location:
         locality: San Antonio
         region: TX

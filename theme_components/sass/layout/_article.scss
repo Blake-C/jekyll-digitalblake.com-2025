@@ -1,0 +1,653 @@
+@use '../helpers/breakpoints' as bp;
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// A post on the night background: the body, and beside it from the large
+// breakpoint a sidebar with "On this page", tags, and the author.
+.article-layout {
+	padding-top: fn.rem-calc(24);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(16);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+
+		display: grid;
+		gap: fn.rem-calc(32);
+		grid-template-areas: 'toc' 'main' 'aside';
+
+		@include bp.breakpoint(large) {
+			align-items: start;
+			column-gap: fn.rem-calc(40);
+			grid-template-areas: 'main aside';
+			grid-template-columns: minmax(0, 720fr) minmax(0, 360fr);
+		}
+	}
+
+	&__toc {
+		grid-area: toc;
+
+		@include bp.breakpoint(large) {
+			display: none;
+		}
+	}
+
+	&__main {
+		grid-area: main;
+		min-width: 0;
+	}
+
+	&__aside {
+		display: grid;
+		gap: fn.rem-calc(24);
+		grid-area: aside;
+	}
+
+	.pillar-banner {
+		background-color: v.$glass-night-chip;
+		border-left-color: v.$accent-cyan;
+		color: v.$night-text;
+		margin: fn.rem-calc(40) 0 0;
+
+		a {
+			color: v.$accent-cyan;
+		}
+	}
+}
+
+// "On this page": a sidebar panel (--box) or a collapsed <details> (--disclosure).
+.toc {
+	&--box {
+		display: none;
+
+		@include bp.breakpoint(large) {
+			display: block;
+		}
+	}
+
+	&--disclosure {
+		background-color: v.$glass-night;
+		border: 1px solid v.$glass-night-border;
+		border-radius: fn.rem-calc(20);
+
+		.toc__title {
+			@include mx.type(eyebrow);
+
+			align-items: center;
+			color: v.$accent-cyan;
+			cursor: pointer;
+			display: flex;
+			justify-content: space-between;
+			list-style: none;
+			padding: fn.rem-calc(18) fn.rem-calc(24);
+
+			&::-webkit-details-marker {
+				display: none;
+			}
+
+			// A chevron that points down when closed and up when open.
+			&::after {
+				border-bottom: 2px solid currentColor;
+				border-right: 2px solid currentColor;
+				content: '';
+				height: fn.rem-calc(8);
+				transform: translateY(-25%) rotate(45deg);
+				width: fn.rem-calc(8);
+			}
+
+			&:focus-visible {
+				border-radius: fn.rem-calc(20);
+				outline: 2px solid v.$accent-cyan;
+				outline-offset: 2px;
+			}
+		}
+
+		&[open] .toc__title::after {
+			transform: translateY(25%) rotate(-135deg);
+		}
+
+		.toc__list {
+			padding: 0 fn.rem-calc(24) fn.rem-calc(20);
+		}
+	}
+
+	&__list {
+		display: grid;
+		gap: fn.rem-calc(14);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	&__link {
+		color: v.$night-text;
+		display: block;
+		font-size: fn.rem-calc(15);
+		font-weight: 500;
+		line-height: 1.4667;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: v.$accent-cyan;
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: 2px;
+		}
+	}
+}
+
+// A night glass panel in the article sidebar.
+.side-box {
+	background-color: v.$glass-night;
+	border: 1px solid v.$glass-night-border;
+	border-radius: v.$radius-card;
+	box-shadow: v.$shadow-card-night;
+	padding: fn.rem-calc(32) fn.rem-calc(24);
+
+	&__title {
+		@include mx.type(eyebrow);
+
+		color: v.$accent-cyan;
+		margin: 0 0 fn.rem-calc(20);
+	}
+
+	&--author {
+		align-items: center;
+		display: flex;
+		gap: fn.rem-calc(16);
+		padding: fn.rem-calc(28) fn.rem-calc(24);
+	}
+
+	&__avatar {
+		border-radius: 50%;
+		flex: none;
+		height: fn.rem-calc(56);
+		object-fit: cover;
+		width: fn.rem-calc(56);
+	}
+
+	&__person {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+	}
+
+	&__name {
+		color: v.$pure-white;
+		font-size: fn.rem-calc(16);
+		font-weight: 700;
+		line-height: 1.375;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: v.$accent-cyan;
+			text-decoration: underline;
+		}
+	}
+
+	&__role {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(13);
+		line-height: 1.5385;
+	}
+}
+
+.tag-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: fn.rem-calc(8) fn.rem-calc(6);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	&__link {
+		background-color: v.$glass-night-chip;
+		border: 1px solid v.$glass-night-border;
+		border-radius: v.$radius-pill;
+		color: v.$night-text;
+		display: inline-block;
+		font-size: fn.rem-calc(12);
+		font-weight: 600;
+		line-height: 1.3333;
+		padding: fn.rem-calc(5) fn.rem-calc(14);
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			background-color: v.$glass-night-border;
+			color: v.$pure-white;
+			text-decoration: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: 2px;
+		}
+	}
+}
+
+// "Looking for a senior developer?" at the end of a post or case study.
+.hire-cta {
+	background-color: v.$glass-night-panel;
+	border: 1px solid v.$glass-night-border;
+	border-radius: v.$radius-card;
+	margin-top: fn.rem-calc(64);
+	padding: fn.rem-calc(24);
+
+	@include bp.breakpoint(medium) {
+		padding: fn.rem-calc(24) fn.rem-calc(36);
+	}
+
+	&__title {
+		color: v.$pure-white;
+		font-size: fn.rem-calc(20);
+		font-weight: 800;
+		line-height: 1.4;
+		margin: 0;
+		text-transform: none;
+
+		@include bp.breakpoint(medium) {
+			font-size: fn.rem-calc(22);
+			line-height: 1.3636;
+		}
+	}
+
+	&__text {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(16);
+		line-height: 1.625;
+		margin: fn.rem-calc(4) 0 0;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(12);
+		margin-top: fn.rem-calc(12);
+	}
+}
+
+// Related Posts under a post.
+.keep-reading {
+	padding: fn.rem-calc(80) 0 fn.rem-calc(60);
+
+	&__inner {
+		@include mx.content-frame;
+	}
+
+	&__grid {
+		@include mx.tile-grid;
+
+		margin: fn.rem-calc(32) 0 0;
+	}
+}
+
+// The body of a post, written for a white page and restyled here for the
+// night background.
+.article-body {
+	@include mx.type(body);
+
+	color: v.$night-text;
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	p {
+		font: inherit;
+		margin: 0 0 fn.rem-calc(24);
+	}
+
+	h2 {
+		@include mx.type(heading-2);
+
+		color: v.$pure-white;
+		margin: fn.rem-calc(56) 0 fn.rem-calc(20);
+		text-transform: none;
+	}
+
+	h3 {
+		@include mx.type(heading-3);
+
+		color: v.$pure-white;
+		margin: fn.rem-calc(40) 0 fn.rem-calc(16);
+		text-transform: none;
+	}
+
+	h4 {
+		color: v.$pure-white;
+		font-size: fn.rem-calc(18);
+		font-weight: 700;
+		line-height: 1.5556;
+		margin: fn.rem-calc(32) 0 fn.rem-calc(12);
+	}
+
+	a {
+		color: v.$accent-cyan;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+
+		&:hover,
+		&:focus {
+			color: v.$pure-white;
+		}
+
+		&:focus-visible {
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: 2px;
+		}
+	}
+
+	strong {
+		color: v.$pure-white;
+		font-weight: 700;
+	}
+
+	ul,
+	ol {
+		list-style: none;
+		margin: 0 0 fn.rem-calc(24);
+		padding: 0;
+
+		ul,
+		ol {
+			margin: fn.rem-calc(8) 0 0;
+		}
+	}
+
+	li {
+		font: inherit;
+		margin-bottom: fn.rem-calc(8);
+		position: relative;
+	}
+
+	ul > li {
+		padding-left: fn.rem-calc(28);
+
+		&::before {
+			background-color: v.$accent-cyan;
+			border-radius: 50%;
+			content: '';
+			height: fn.rem-calc(7);
+			left: fn.rem-calc(6);
+			position: absolute;
+			top: 0.75em;
+			width: fn.rem-calc(7);
+		}
+	}
+
+	ol {
+		counter-reset: article-ol;
+	}
+
+	ol > li {
+		counter-increment: article-ol;
+		padding-left: fn.rem-calc(44);
+
+		&::before {
+			align-items: center;
+			background-color: rgb(127 231 242 / 12%);
+			border: 1px solid v.$accent-cyan;
+			border-radius: 50%;
+			color: v.$accent-cyan;
+			content: counter(article-ol);
+			display: flex;
+			font-size: fn.rem-calc(13);
+			font-weight: 700;
+			height: fn.rem-calc(28);
+			justify-content: center;
+			left: 0;
+			line-height: 1;
+			position: absolute;
+			top: 0.15em;
+			width: fn.rem-calc(28);
+		}
+	}
+
+	blockquote {
+		border-left: 3px solid v.$accent-cyan;
+		color: v.$night-text-muted;
+		font-style: italic;
+		margin: 0 0 fn.rem-calc(24);
+		padding-left: fn.rem-calc(20);
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	:not(pre) > code {
+		background-color: v.$glass-night-chip;
+		border: 0;
+		border-radius: fn.rem-calc(4);
+		color: v.$accent-cyan;
+		font-family: v.$font-family-monospace;
+		font-size: 0.875em;
+		overflow-wrap: anywhere;
+		padding: 0.1em 0.35em;
+	}
+
+	img {
+		border-radius: v.$radius-media;
+		display: block;
+		height: auto;
+		margin-inline: auto;
+		max-width: 100%;
+	}
+
+	figure {
+		margin: fn.rem-calc(32) 0;
+	}
+
+	figcaption {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(14);
+		line-height: 1.5714;
+		margin-top: fn.rem-calc(12);
+		text-align: center;
+	}
+
+	hr {
+		border: 0;
+		border-top: 1px solid v.$glass-night-divider;
+		margin: fn.rem-calc(40) 0;
+	}
+
+	.table-wrapper {
+		margin: 0 0 fn.rem-calc(24);
+	}
+
+	table {
+		font-size: fn.rem-calc(15);
+		margin: 0;
+	}
+
+	th,
+	td {
+		border-bottom: 1px solid v.$glass-night-divider;
+		color: v.$night-text;
+	}
+
+	thead th {
+		background-color: v.$glass-night-chip;
+		border-bottom-color: v.$glass-night-border;
+		color: v.$pure-white;
+	}
+
+	tbody tr,
+	tbody tr:nth-child(even) {
+		background-color: transparent;
+	}
+
+	tbody tr:hover,
+	tbody tr:focus-within {
+		background-color: v.$glass-night-panel;
+	}
+
+	.code-toolbar {
+		margin: fn.rem-calc(32) 0;
+	}
+
+	// The TL;DR and "Additional Reading" asides, with the gradient bar on the
+	// left edge.
+	.callout {
+		background-color: v.$glass-night;
+		border: 1px solid v.$glass-night-border;
+		border-radius: v.$radius-card;
+		box-shadow: v.$shadow-card-night;
+		margin: 0 0 fn.rem-calc(48);
+		padding: fn.rem-calc(24) fn.rem-calc(20) fn.rem-calc(24) fn.rem-calc(28);
+		position: relative;
+
+		@include bp.breakpoint(medium) {
+			padding: fn.rem-calc(32) fn.rem-calc(36);
+		}
+
+		&::before {
+			background: v.$accent-gradient;
+			border-radius: fn.rem-calc(2);
+			bottom: fn.rem-calc(24);
+			content: '';
+			left: 0;
+			position: absolute;
+			top: fn.rem-calc(24);
+			width: fn.rem-calc(4);
+
+			@include bp.breakpoint(medium) {
+				bottom: fn.rem-calc(32);
+				top: fn.rem-calc(32);
+			}
+		}
+
+		&__title {
+			@include mx.type(eyebrow);
+
+			color: v.$accent-cyan;
+			margin: 0 0 fn.rem-calc(20);
+		}
+
+		p,
+		li {
+			color: v.$night-text;
+			font-size: fn.rem-calc(15);
+			line-height: 1.7333;
+
+			@include bp.breakpoint(medium) {
+				font-size: fn.rem-calc(16);
+				line-height: 1.75;
+			}
+		}
+
+		p:last-child,
+		ul:last-child {
+			margin-bottom: 0;
+		}
+
+		li {
+			margin-bottom: fn.rem-calc(16);
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+
+			&::before {
+				height: fn.rem-calc(6);
+				top: 0.7em;
+				width: fn.rem-calc(6);
+			}
+		}
+
+		&--related {
+			background-color: v.$glass-night-panel;
+			box-shadow: none;
+			padding: fn.rem-calc(20) fn.rem-calc(24) fn.rem-calc(20) fn.rem-calc(28);
+
+			&::before {
+				bottom: fn.rem-calc(20);
+				top: fn.rem-calc(20);
+			}
+		}
+	}
+
+	// The diagrams draw dark text on a transparent background, so they sit on
+	// a light panel.
+	.post-diagram {
+		background-color: #f6f4ff;
+		border-radius: fn.rem-calc(18);
+		padding: fn.rem-calc(20);
+	}
+
+	.video-embed {
+		aspect-ratio: 16 / 9;
+		border-radius: fn.rem-calc(18);
+		margin: fn.rem-calc(32) 0;
+		overflow: hidden;
+
+		iframe {
+			border: 0;
+			height: 100%;
+			width: 100%;
+		}
+	}
+
+	.youtube-facade {
+		cursor: pointer;
+		display: block;
+		height: 100%;
+		position: relative;
+		width: 100%;
+
+		img {
+			border-radius: 0;
+			height: 100%;
+			margin: 0;
+			object-fit: cover;
+			width: 100%;
+		}
+
+		&__play {
+			left: 50%;
+			pointer-events: none;
+			position: absolute;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			width: fn.rem-calc(68);
+
+			svg {
+				display: block;
+				width: 100%;
+			}
+		}
+
+		&__play-bg {
+			fill: v.$red;
+			transition: fill 0.15s ease;
+		}
+
+		&__play-arrow {
+			fill: v.$pure-white;
+		}
+
+		&:hover,
+		&:focus-visible {
+			outline: none;
+
+			.youtube-facade__play-bg {
+				fill: #212121;
+			}
+		}
+
+		&:focus-visible {
+			box-shadow: inset 0 0 0 3px v.$accent-cyan;
+		}
+	}
+}

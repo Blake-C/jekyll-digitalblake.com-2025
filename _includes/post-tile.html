@@ -1,6 +1,7 @@
 {%- comment -%}
 	One post in the "All Posts" grid. A tile on wide screens and a compact row
 	with a thumbnail on phones. The title link is stretched over the card.
+	include.brief leaves out the description and read time, for Related Posts.
 {%- endcomment -%}
 {%- assign post = include.post -%}
 {%- assign dims = site.data.image_dimensions[post.image] -%}
@@ -37,12 +38,14 @@
 				{{- post.title | escape -}}
 			</a>
 		</h3>
-		{%- if post.description -%}
+		{%- if post.description and include.brief != true -%}
 			<p class="post-tile__text">{{ post.description }}</p>
 		{%- endif -%}
 		<p class="post-tile__footer">
 			<span class="post-tile__hint" aria-hidden="true">Read article →</span>
-			<span class="post-tile__time">{% include read-time.html content=post.content %}</span>
+			{%- unless include.brief -%}
+				<span class="post-tile__time">{% include read-time.html content=post.content %}</span>
+			{%- endunless -%}
 		</p>
 	</div>
 </article>

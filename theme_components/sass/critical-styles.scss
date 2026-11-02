@@ -26,6 +26,8 @@
 @use 'layout/hero';
 // The inner-page title area and the articles index's newest-post card.
 @use 'layout/page-hero';
+// A post's title area and image, above the fold on every post.
+@use 'layout/article-hero';
 @use 'layout/about';
 @use 'layout/coding-projects';
 @use 'layout/header';

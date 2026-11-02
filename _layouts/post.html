@@ -1,148 +1,129 @@
 ---
 layout: base
+hero: article
 ---
-<div class="wrapper">
-	<div class="row">
-		<main class="medium-12 small-12 columns" id="content">
-			<article
-				id="post-{{ page.slug }}"
-				class="main-content-block post type-post status-publish format-standard hentry{% if page.categories %}{% for cat in page.categories %} category-{{ cat | slugify }}{% endfor %}{% endif %}{% if page.tags %}{% for tag in page.tags %} tag-{{ tag | slugify }}{% endfor %}{% endif %}"
-			>
-				<div class="row">
-					<div class="large-9 medium-12 small-12 columns">
-						<p class="back-link"><a href="{{ '/articles/' | relative_url }}">← All Articles</a></p>
-						<header class="entry-header">
-							<h1 class="entry-title">{{ page.title | escape }}</h1>
-							<div class="entry-meta">
-								<p>
-									{%- assign post_author_id = page.author | default: site.author.id -%}
-									{%- assign post_author = site.data.authors[post_author_id] -%}
-									{%- assign post_author_name = post_author.name -%}
-									<span class="byline post-meta"
-										>By:
-										<span class="author vcard"
-											><a
-												class="url fn n"
-												href="{{ '/author/' | append: post_author_id | append: '/' | relative_url }}"
-											>
-												{{- post_author_name -}}
-											</a></span
-										></span
-									>
-									{%- assign date_format = '%B %-d, %Y' -%}
-									{%- assign pdate = page.date | date_to_xmlschema -%}
-									<span class="posted-on post-meta"
-										>Posted:
-										<time class="entry-date published" datetime="{{ pdate }}">
-											{{- page.date | date: date_format -}}
-										</time></span
-									>
-									{%- if page.modified_date -%}
-										{%- assign mdate = page.modified_date | date_to_xmlschema -%}
-										<span class="updated-on post-meta"
-											>Updated:
-											<time class="updated" datetime="{{ mdate }}">
-												{{- page.modified_date | date: date_format -}}
-											</time></span
-										>
-									{%- endif -%}
-									<span class="read-time post-meta">
-										{%- include read-time.html content=content -%}
-									</span>
-								</p>
-							</div>
-						</header>
-					</div>
-				</div>
+{%- comment -%}
+	The callout heading (TL;DR) gets an id here so "On this page" can link to
+	it. Markdown headings already have one from kramdown.
+{%- endcomment -%}
+{%- assign body = content -%}
+{%- assign callout_marker = '<h2 class="callout__title">' -%}
+{%- if body contains callout_marker -%}
+	{%- assign callout_title = body | split: callout_marker | slice: 1 | first | split: '</h2>' | first | strip_html -%}
+	{%- capture callout_heading -%}<h2 class="callout__title" id="{{ callout_title | slugify }}">{%- endcapture -%}
+	{%- assign body = body | replace_first: callout_marker, callout_heading -%}
+{%- endif -%}
 
-				<div class="row">
-					<div class="large-9 medium-12 small-12 columns">
-						<div class="entry-content">
-							{{ content }}
-						</div>
+{%- assign post_author_id = page.author | default: site.author.id -%}
+{%- assign post_author = site.data.authors[post_author_id] -%}
 
-						{%- if page.pillar -%}
-							{%- assign pillar = site.data.pillars[page.pillar] -%}
-							{%- if pillar -%}
-								<p class="pillar-banner">
-									Part of the guide:
-									<a href="{{ pillar.url | relative_url }}">{{ pillar.title | escape }}</a>
-								</p>
-							{%- endif -%}
-						{%- endif -%}
+<div class="article-layout">
+	<div class="article-layout__inner">
+		{%- include on-this-page.html content=body variant="disclosure" class="article-layout__toc" -%}
 
-						<div class="post-cta">
-							<p>
-								Looking for a senior developer?
+		<article
+			class="article-layout__main"
+			id="post-{{ page.slug }}"
+			aria-labelledby="article-title"
+		>
+			<div class="article-body">
+				{{ body }}
+			</div>
+
+			{%- if page.pillar -%}
+				{%- assign pillar = site.data.pillars[page.pillar] -%}
+				{%- if pillar -%}
+					<p class="pillar-banner">
+						Part of the guide:
+						<a href="{{ pillar.url | relative_url }}">{{ pillar.title | escape }}</a>
+					</p>
+				{%- endif -%}
+			{%- endif -%}
+
+			{%- include hire-cta.html -%}
+		</article>
+
+		<aside class="article-layout__aside" aria-label="About this article">
+			{%- include on-this-page.html content=body variant="box" -%}
+
+			{%- if page.tags.size > 0 -%}
+				<section class="side-box" aria-labelledby="tags-title">
+					<h2 class="side-box__title" id="tags-title">Tags</h2>
+					<ul class="tag-list">
+						{%- for tag in page.tags -%}
+							{%- assign tag_slug = tag | slugify -%}
+							<li>
 								<a
-									href="https://www.linkedin.com/in/blakecerecero/"
-									target="_blank"
-									rel="noreferrer noopener"
-									>I'm open to new opportunities<span class="show-for-sr">
-										(opens in a new tab)</span
-									></a
+									class="tag-list__link"
+									href="{{ '/tag/' | append: tag_slug | append: '/' | relative_url }}"
 								>
-								or {% include email-link.html label="send an email" %}.
-							</p>
-						</div>
+									{{- tag -}}
+								</a>
+							</li>
+						{%- endfor -%}
+					</ul>
+				</section>
+			{%- endif -%}
 
-						{%- if page.tags.size > 0 -%}
-							{%- assign all_posts = site.posts | where_exp: 'post', 'post.url != page.url' -%}
-							{%- assign related_posts = '' | split: '' -%}
-							{%- for post in all_posts -%}
-								{%- for tag in post.tags -%}
-									{%- if page.tags contains tag -%}
-										{%- unless related_posts contains post -%}
-											{%- assign related_posts = related_posts | push: post -%}
-										{%- endunless -%}
-										{%- break -%}
-									{%- endif -%}
-								{%- endfor -%}
-								{%- if related_posts.size >= 3 -%}{%- break -%}{%- endif -%}
-							{%- endfor -%}
-						{%- endif -%}
-					</div>
-
-					{%- include sidebar.html -%}
-				</div>
-
-				<div class="row">
-					<div class="large-12 columns">
-						{%- if related_posts.size > 0 -%}
-							<section class="related-posts" aria-labelledby="related-posts-title">
-								<h2 class="related-posts__title" id="related-posts-title">Related Posts</h2>
-								<div class="row">
-									{%- for related in related_posts -%}
-										<div class="large-4 medium-12 small-12 columns">
-											<article class="recent-articles__item">
-												<time
-													class="recent-articles__date"
-													datetime="{{ related.date | date_to_xmlschema }}"
-												>
-													{{- related.date | date: '%B %-d, %Y' -}}
-												</time>
-												<h3 class="recent-articles__item-title">
-													<a
-														href="{{ related.url | relative_url }}"
-														class="recent-articles__link"
-													>
-														{{- related.title | escape -}}
-													</a>
-												</h3>
-												{%- if related.description -%}
-													<p class="recent-articles__description">
-														{{ related.description }}
-													</p>
-												{%- endif -%}
-											</article>
-										</div>
-									{%- endfor -%}
-								</div>
-							</section>
-						{%- endif -%}
-					</div>
-				</div>
-			</article>
-		</main>
+			{%- if post_author -%}
+				<section class="side-box side-box--author" aria-label="Author">
+					{%- if post_author.avatar -%}
+						<img
+							class="side-box__avatar"
+							src="{{ post_author.avatar | relative_url }}"
+							alt=""
+							width="56"
+							height="56"
+							loading="lazy"
+							decoding="async"
+						>
+					{%- endif -%}
+					<p class="side-box__person">
+						<a
+							class="side-box__name"
+							href="{{ '/author/' | append: post_author_id | append: '/' | relative_url }}"
+						>
+							{{- post_author.name -}}
+						</a>
+						<span class="side-box__role">
+							{{- post_author.jobTitle }} in {{ post_author.location.locality }},
+							{{ post_author.location.region -}}
+						</span>
+					</p>
+				</section>
+			{%- endif -%}
+		</aside>
 	</div>
 </div>
+
+{%- if page.tags.size > 0 -%}
+	{%- assign all_posts = site.posts | where_exp: 'post', 'post.url != page.url' -%}
+	{%- assign related_posts = '' | split: '' -%}
+	{%- for post in all_posts -%}
+		{%- for tag in post.tags -%}
+			{%- if page.tags contains tag -%}
+				{%- unless related_posts contains post -%}
+					{%- assign related_posts = related_posts | push: post -%}
+				{%- endunless -%}
+				{%- break -%}
+			{%- endif -%}
+		{%- endfor -%}
+		{%- if related_posts.size >= 3 -%}{%- break -%}{%- endif -%}
+	{%- endfor -%}
+{%- endif -%}
+
+{%- if related_posts.size > 0 -%}
+	<section class="keep-reading" aria-labelledby="related-posts-title">
+		<div class="keep-reading__inner">
+			<header class="section-head section-head--night">
+				<p class="section-head__eyebrow">Keep reading</p>
+				<h2 class="section-head__title" id="related-posts-title">Related Posts</h2>
+			</header>
+			<ul class="keep-reading__grid">
+				{%- for related in related_posts -%}
+					<li>{%- include post-tile.html post=related brief=true -%}</li>
+				{%- endfor -%}
+			</ul>
+		</div>
+	</section>
+{%- endif -%}

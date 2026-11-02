@@ -6,12 +6,12 @@ const POST_WITH_VIDEO = '/2026/05/15/supply-chain-attacks-got-smarter/'
 test('tables in article bodies are wrapped so they can scroll', async ({ page }) => {
 	await page.goto(POST_WITH_TABLE)
 
-	const tables = page.locator('.entry-content table')
+	const tables = page.locator('.article-body table')
 	await expect(tables.first()).toBeAttached()
 
 	const unwrapped = await page.evaluate(
 		() =>
-			[...document.querySelectorAll('.entry-content table')].filter(
+			[...document.querySelectorAll('.article-body table')].filter(
 				table => !table.parentElement?.classList.contains('table-wrapper'),
 			).length,
 	)

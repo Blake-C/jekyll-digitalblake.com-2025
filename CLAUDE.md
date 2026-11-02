@@ -196,6 +196,14 @@ The header sits in normal flow on the sky and does not stick, since its dark tex
 
 Every pager link is a real `href` ending in `#all-posts`, so without JavaScript a page number loads the next static page and lands on the grid. `_pager.js` catches a plain left click, fetches that page, swaps in its `#all-posts` section, calls `pushState`, moves focus to the heading, and announces "Page 2 of 7" through a live region; `popstate` swaps the previous page back. Google crawls the links and ignores the fragment, so neither layer changes what it indexes. `test/e2e/pager.spec.mjs` covers both paths. Autopages pass a category or tag slug, so `_includes/hero/archive.html` looks up the name as written in the posts.
 
+### Post page
+
+`_layouts/post.html` renders the hero (`_includes/hero/article.html`) in the sky and the body, sidebar, and Related Posts in the night. From the large breakpoint the post's `image` sits over the mountains, which `.sky--article` pulls up 320px behind it. The body is wrapped in `.article-body`, not the old `.entry-content`, because the old `.entry-content` rules assume a white page and `_generic-styles.scss` loads last, so it would win every tie. `_reading-progress.js` and `_table-wrapper.js` accept both classes, since case studies and guides still use the old one.
+
+"On this page" comes from `_includes/on-this-page.html`, which splits the rendered content on `<h2` and lists every heading with an `id`. kramdown gives Markdown headings one; a callout's `<h2 class="callout__title">` has none, so the layout adds one from its text (`TL;DR` becomes `tl-dr`). The include renders a sidebar panel shown from the large breakpoint and a collapsed `<details>` shown below it, and only one is displayed at a time. The author card reads `name`, `jobTitle`, `location`, and `avatar` from `_data/authors.yml`.
+
+Code blocks keep Prism's okaidia layout, line-numbers, and toolbar plugins. `prism-styles.scss` replaces the colors with the 2027 palette, each at least 4.5:1 on the panel, and turns the toolbar into an always-visible header bar with the language on the left and Copy on the right, with no fade. `pre.line-numbers` sets its own left padding again because the panel's padding shorthand replaces the plugin's, which is where the gutter sits.
+
 ### Content collections
 
 | Directory           | Purpose                                                                                             | Jekyll output |

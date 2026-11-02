@@ -1,0 +1,176 @@
+@use '../helpers/breakpoints' as bp;
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// A post's title area in the sky.
+.article-hero {
+	padding-top: fn.rem-calc(46);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(76);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+	}
+
+	&__back {
+		margin: 0;
+
+		.arrow-link {
+			font-size: fn.rem-calc(14);
+			text-decoration: none;
+
+			&:hover,
+			&:focus {
+				text-decoration: underline;
+			}
+		}
+	}
+
+	&__meta {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(8) fn.rem-calc(16);
+		margin: fn.rem-calc(22) 0 0;
+	}
+
+	&__category {
+		background-color: v.$day-violet-tint;
+		border-radius: v.$radius-pill;
+		color: v.$day-violet-deep;
+		font-size: fn.rem-calc(12);
+		font-weight: 600;
+		line-height: 1.3333;
+		padding: fn.rem-calc(6) fn.rem-calc(14);
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: v.$day-ink;
+			text-decoration: underline;
+		}
+	}
+
+	&__dates {
+		color: v.$day-ink-muted;
+		font-size: fn.rem-calc(13);
+		font-weight: 600;
+		line-height: 1.5385;
+
+		@include bp.breakpoint(medium) {
+			font-size: fn.rem-calc(14);
+			line-height: 1.4286;
+		}
+	}
+
+	&__title {
+		@include mx.type(article-title);
+
+		color: v.$day-ink;
+		margin: fn.rem-calc(20) 0 0;
+		max-width: fn.rem-calc(900);
+		text-transform: none;
+	}
+
+	&__dek {
+		@include mx.type(dek);
+
+		color: v.$day-ink-soft;
+		margin: fn.rem-calc(16) 0 0;
+		max-width: fn.rem-calc(760);
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(20);
+		}
+	}
+
+	&__byline {
+		align-items: center;
+		display: flex;
+		gap: fn.rem-calc(14);
+		margin: fn.rem-calc(26) 0 0;
+	}
+
+	&__avatar {
+		border-radius: 50%;
+		height: fn.rem-calc(48);
+		object-fit: cover;
+		width: fn.rem-calc(48);
+	}
+
+	&__author {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__name {
+		color: v.$day-ink;
+		font-size: fn.rem-calc(15);
+		font-weight: 700;
+		line-height: 1.4667;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: v.$day-ink;
+			text-decoration: underline;
+		}
+	}
+
+	&__role {
+		color: v.$day-ink-muted;
+		font-size: fn.rem-calc(13);
+		line-height: 1.5385;
+	}
+
+	// Positioned so it paints over the mountains that sky--article pulls up
+	// behind it.
+	&__media {
+		@include mx.content-frame;
+
+		margin-top: fn.rem-calc(32);
+		position: relative;
+		z-index: 1;
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(48);
+		}
+	}
+
+	&__frame {
+		background-color: v.$glass-day;
+		border: 1px solid v.$glass-day-border;
+		border-radius: v.$radius-card;
+		box-shadow: v.$shadow-card-day;
+		padding: fn.rem-calc(8);
+
+		@include bp.breakpoint(large) {
+			border-radius: v.$radius-card-large;
+			padding: fn.rem-calc(12);
+		}
+	}
+
+	&__img {
+		aspect-ratio: 1096 / 576;
+		border-radius: v.$radius-media;
+		display: block;
+		height: auto;
+		object-fit: cover;
+		width: 100%;
+
+		@include bp.breakpoint(large) {
+			border-radius: fn.rem-calc(20);
+		}
+	}
+}
+
+// At desktop widths the post image overlaps the mountains, which end 70px
+// below it.
+.sky--article .hills--mountains {
+	@include bp.breakpoint(large) {
+		margin-top: fn.rem-calc(-320);
+	}
+}

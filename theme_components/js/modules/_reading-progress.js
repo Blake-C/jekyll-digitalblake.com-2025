@@ -1,13 +1,13 @@
 /**
  * Fills the bar fixed to the top of the window as the article body is read.
  *
- * Progress runs against .entry-content alone, so it reads full at the end of
+ * Progress runs against the article body alone, so it reads full at the end of
  * the article rather than the end of the page.
  */
 
 export default function initReadingProgress() {
 	const bar = document.querySelector('.reading-progress__bar')
-	const content = document.querySelector('.main-content-block .entry-content')
+	const content = document.querySelector('.article-body, .main-content-block .entry-content')
 
 	if (!bar || !content) {
 		return

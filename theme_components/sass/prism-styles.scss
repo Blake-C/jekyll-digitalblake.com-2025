@@ -3,6 +3,8 @@
 @use 'prismjs/themes/prism-okaidia.css';
 @use 'prismjs/plugins/line-numbers/prism-line-numbers.css';
 @use 'prismjs/plugins/toolbar/prism-toolbar.css';
+@use 'helpers/functions' as fn;
+@use 'helpers/variables' as v;
 
 /*
  * Pin the code and line-number gutter to one explicit line-height. The
@@ -18,27 +20,158 @@ pre[class*='language-'],
 	line-height: 1.5;
 }
 
-/*
- * WCAG AA: the toolbar plugin ships #bbb for the language label and the copy
- * button, which is 4.44:1 once the toolbar is visible.
- *
- * prism-toolbar.css selects `div.code-toolbar > ...`, so the `div` qualifier is
- * needed or this loses on specificity. Descendant and not child, because the
- * copy button wraps its label in a further span.
- */
-div.code-toolbar > .toolbar > .toolbar-item {
-	a,
-	button,
-	span {
-		color: #c8c8c5;
-	}
+// The 2027 code panel. okaidia supplies the layout; these replace its colors.
+// Every token color is at least 4.5:1 on the darkest stop of the panel.
+$code-text: v.$night-text;
+$code-muted: #8a84c2;
+$code-header-height: fn.rem-calc(48);
+
+pre[class*='language-'] {
+	background: linear-gradient(180deg, v.$code-panel-top 0%, v.$code-panel-bottom 100%);
+	border: 1px solid v.$glass-night-divider;
+	border-radius: fn.rem-calc(18);
+	font-size: fn.rem-calc(14);
+	margin: 0;
+	padding: calc(#{$code-header-height} + #{fn.rem-calc(20)}) fn.rem-calc(24) fn.rem-calc(24);
 }
 
-/* WCAG AA: okaidia's #f92672 is 3.92:1 on #272822; Monokai Pro pink is ~5.4:1 */
+code[class*='language-'],
+pre[class*='language-'] {
+	color: $code-text;
+	text-shadow: none;
+}
+
+:not(pre) > code[class*='language-'] {
+	background: v.$glass-night-chip;
+}
+
+// The shorthand padding above replaces the plugin's left padding, which is
+// where the gutter sits.
+pre[class*='language-'].line-numbers {
+	padding-left: 3.8em;
+}
+
+.line-numbers .line-numbers-rows {
+	border-right: 0;
+}
+
+.line-numbers-rows > span::before {
+	color: $code-muted;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: $code-muted;
+	font-style: italic;
+}
+
+.token.punctuation,
+.token.operator {
+	color: v.$night-text-muted;
+}
+
+.token.keyword,
 .token.property,
 .token.tag,
 .token.constant,
 .token.symbol,
-.token.deleted {
-	color: #ff6188;
+.token.deleted,
+.token.important {
+	color: v.$accent-pink;
+}
+
+.token.function,
+.token.class-name,
+.token.number,
+.token.boolean,
+.token.attr-name {
+	color: v.$accent-gold;
+}
+
+.token.string,
+.token.char,
+.token.regex,
+.token.template-string,
+.token.attr-value,
+.token.selector,
+.token.url,
+.token.inserted,
+.token.builtin {
+	color: v.$accent-cyan;
+}
+
+.token.variable,
+.token.parameter {
+	color: $code-text;
+}
+
+// The toolbar is a header bar across the top of the block: the language on the
+// left and the copy button on the right, always visible. prism-toolbar.css
+// hides it until hover and selects `div.code-toolbar > ...`, so the `div`
+// qualifier is needed or these lose on specificity.
+div.code-toolbar {
+	> .toolbar {
+		align-items: center;
+		border-bottom: 1px solid rgb(255 255 255 / 8%);
+		display: flex;
+		height: $code-header-height;
+		inset: 0 0 auto;
+		justify-content: space-between;
+		opacity: 1;
+		padding: 0 fn.rem-calc(10) 0 fn.rem-calc(24);
+		position: absolute;
+		transition: none;
+
+		> .toolbar-item {
+			a,
+			button,
+			span {
+				color: v.$night-text;
+				font-family: inherit;
+			}
+
+			> span {
+				background: none;
+				box-shadow: none;
+				color: v.$accent-cyan;
+				font-size: fn.rem-calc(12);
+				font-weight: 700;
+				letter-spacing: 0.1em;
+				padding: 0;
+				text-transform: uppercase;
+			}
+
+			> button {
+				background: none;
+				border: 1px solid v.$glass-night-button-border;
+				border-radius: v.$radius-pill;
+				box-shadow: none;
+				font-size: fn.rem-calc(12);
+				font-weight: 600;
+				line-height: 1.5;
+				padding: fn.rem-calc(4) fn.rem-calc(18);
+
+				&:hover,
+				&:focus {
+					background-color: v.$glass-night-chip;
+					color: v.$pure-white;
+				}
+
+				&:focus-visible {
+					outline: 2px solid v.$accent-cyan;
+					outline-offset: 2px;
+				}
+			}
+		}
+
+		// The language label comes first in the markup only when show-language
+		// registers before copy-to-clipboard, so the button is pushed right
+		// whichever order they arrive in.
+		> .toolbar-item:has(> button) {
+			margin-left: auto;
+			order: 2;
+		}
+	}
 }

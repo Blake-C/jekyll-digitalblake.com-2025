@@ -1,0 +1,81 @@
+{%- comment -%}
+	A post's title area in the sky. From the large breakpoint the image overlaps
+	the mountains, which sky--article pulls up behind it.
+{%- endcomment -%}
+{%- assign post_author_id = page.author | default: site.author.id -%}
+{%- assign post_author = site.data.authors[post_author_id] -%}
+{%- assign category = page.categories.first -%}
+{%- assign category_slug = category | slugify -%}
+<div class="article-hero">
+	<div class="article-hero__inner">
+		<p class="article-hero__back">
+			<a class="arrow-link" href="{{ '/articles/' | relative_url }}"
+				><span aria-hidden="true">← </span>All Articles</a
+			>
+		</p>
+		<p class="article-hero__meta">
+			{%- if category -%}
+				<a
+					class="article-hero__category"
+					href="{{ '/category/' | append: category_slug | append: '/' | relative_url }}"
+				>
+					{{- category -}}
+				</a>
+			{%- endif -%}
+			<span class="article-hero__dates">
+				<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+				{%- if page.modified_date %}
+					· Updated
+					<time datetime="{{ page.modified_date | date_to_xmlschema }}">
+						{{- page.modified_date | date: '%B %-d, %Y' -}}
+					</time>
+				{%- endif %}
+				· <span class="read-time">{% include read-time.html content=page.content %}</span>
+			</span>
+		</p>
+		<h1 class="article-hero__title" id="article-title">{{ page.title | escape }}</h1>
+		{%- if page.description -%}
+			<p class="article-hero__dek">{{ page.description }}</p>
+		{%- endif -%}
+		{%- if post_author -%}
+			<p class="article-hero__byline">
+				{%- if post_author.avatar -%}
+					<img
+						class="article-hero__avatar"
+						src="{{ post_author.avatar | relative_url }}"
+						alt=""
+						width="48"
+						height="48"
+						decoding="async"
+					>
+				{%- endif -%}
+				<span class="article-hero__author">
+					<a
+						class="article-hero__name"
+						href="{{ '/author/' | append: post_author_id | append: '/' | relative_url }}"
+					>
+						{{- post_author.name -}}
+					</a>
+					<span class="article-hero__role">{{ post_author.jobTitle }}</span>
+				</span>
+			</p>
+		{%- endif -%}
+	</div>
+	{%- if page.image -%}
+		{%- assign dims = site.data.image_dimensions[page.image] -%}
+		<div class="article-hero__media">
+			<div class="article-hero__frame">
+				<img
+					class="article-hero__img"
+					src="{{ page.image | relative_url }}"
+					alt=""
+					{% if dims %}
+						width="{{ dims.width }}" height="{{ dims.height }}"
+					{% endif %}
+					fetchpriority="high"
+					decoding="async"
+				>
+			</div>
+		</div>
+	{%- endif -%}
+</div>
