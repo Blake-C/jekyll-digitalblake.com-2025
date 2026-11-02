@@ -122,12 +122,14 @@ The dev server builds to `_site_dev`, not `_site`. It rebuilds on every file cha
 
     | Partial                     | Holds                                                                | Alias   |
     | --------------------------- | -------------------------------------------------------------------- | ------- |
-    | `helpers/_variables.scss`   | colors, fonts, globals                                               | `v`     |
+    | `helpers/_variables.scss`   | colors, fonts, globals, 2027 design tokens, `$type-scale`            | `v`     |
     | `helpers/_functions.scss`   | `rem-calc()`, `strip-unit()`, `$root-font-size`                      | `fn`    |
     | `helpers/_breakpoints.scss` | `$breakpoints`, `breakpoint()`, `$nav-breakpoint` and its mixin pair | `bp`    |
-    | `helpers/_mixins.scss`      | `element-invisible`                                                  | `mx`    |
+    | `helpers/_mixins.scss`      | `element-invisible`, `type()`                                        | `mx`    |
     | `helpers/_helpers.scss`     | `%cover` placeholder                                                 | (none)  |
     | `helpers/_cards.scss`       | `clickable()`                                                        | `cards` |
+
+    The 2027 redesign tokens sit in their own section at the bottom of `_variables.scss`, named by the job each one does. The older variables above them stay until every template is rebuilt. `mx.type(<role>)` applies one entry from `$type-scale`, which gives each role a mobile and a desktop size that switches at `medium`, since the tablet mockup uses the desktop sizes. `$day-violet-bright` measures 3.1:1 at the bottom of the sky gradient, so it is used for large text only, and small eyebrows on the sky use `$day-violet`.
 
     `breakpoint()` takes `medium`, `medium only`, or `large down`, and **errors on any other modifier**. It used to fall through to the min-width branch instead, so `large down` compiled to `min-width: 64em` and applied to the exact widths it excludes. Two rules shipped that way for a long time and the min-width behavior turned out to be the one that looks right, so `_intro.scss` and `_footer.scss` now say `breakpoint(large)` and render as before.
 

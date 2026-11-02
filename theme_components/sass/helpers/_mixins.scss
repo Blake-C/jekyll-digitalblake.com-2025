@@ -1,3 +1,10 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use 'breakpoints' as bp;
+@use 'functions' as fn;
+@use 'variables' as v;
+
 /*
  * Mixins that emit whole declaration blocks. Value helpers live in
  * helpers/_functions.scss; media queries live in helpers/_breakpoints.scss.
@@ -15,4 +22,42 @@
 	position: absolute;
 	white-space: nowrap;
 	width: 1px;
+}
+
+// Sets font size, line height, weight, and tracking for one role in
+// v.$type-scale. Line height is unitless and tracking is in em, so both scale
+// with the font size when a reader zooms or changes their default text size.
+@mixin type($role) {
+	@if not map.has-key(v.$type-scale, $role) {
+		@error 'type(): unknown role "#{$role}". Known: #{map.keys(v.$type-scale)}.';
+	}
+
+	$spec: map.get(v.$type-scale, $role);
+	$sizes: map.get($spec, size);
+	$lines: map.get($spec, line);
+	$mobile-size: list.nth($sizes, 1);
+	$desktop-size: list.nth($sizes, -1);
+	$mobile-line: list.nth($lines, 1);
+	$desktop-line: list.nth($lines, -1);
+	$tracking: map.get($spec, tracking);
+
+	font-size: fn.rem-calc($mobile-size);
+	font-weight: map.get($spec, weight);
+
+	@if $tracking {
+		letter-spacing: math.div($tracking, $desktop-size) * 1em;
+	}
+
+	line-height: math.div($mobile-line, $mobile-size);
+
+	@if map.get($spec, uppercase) {
+		text-transform: uppercase;
+	}
+
+	@if $desktop-size != $mobile-size or $desktop-line != $mobile-line {
+		@include bp.breakpoint(medium) {
+			font-size: fn.rem-calc($desktop-size);
+			line-height: math.div($desktop-line, $desktop-size);
+		}
+	}
 }
