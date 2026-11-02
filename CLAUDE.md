@@ -51,6 +51,7 @@ docker compose run --rm app pnpm run build:images      # Optimize JPG/PNG and ge
 docker compose run --rm app pnpm run build:image-dimensions  # Measure image sizes → _data/image_dimensions.json (for width/height injection)
 docker compose run --rm app pnpm run cache:thumbnails  # Cache YouTube thumbnails locally as WebP
 docker compose run --rm app pnpm run build:fonts       # Subset Montserrat variable TTF → WOFF2 (--emit to write)
+docker compose run --rm app pnpm run build:starfield   # Write the two star tiles → assets/images/2027/stars-*.svg
 docker compose run --rm app pnpm run build:styles      # Compile SCSS to assets/css/ and _includes/ (critical CSS)
 docker compose run --rm app pnpm run build:scripts     # Bundle JS via esbuild to assets/js/
 
@@ -169,6 +170,16 @@ esbuild replaced webpack in August 2026. The webpack cluster (`webpack`, `webpac
 
 esbuild does not read `browserslist`, so the `target` is set by hand in that script. If the query in `package.json` changes, re-check the oldest browser it resolves to before moving it.
 
+### Page scene (2027 redesign)
+
+`_layouts/base.html` wraps every page in `.scene`, which holds two blocks. `.sky` comes from `_includes/sky.html` and holds the decor (sun, clouds, translucent hero hills), the header, the page's hero, and the mountains. `.night` holds the page content and the footer on the navy gradient and the starfield. A layout puts its hero in the sky by naming it in its own front matter, for example `hero: article`, and `sky.html` maps each name to an include under `_includes/hero/` with a `case`. Jekyll merges a layout's front matter into the `layout` variable that `base.html` reads, so the hero is rendered there without the layout opening or closing any wrapper. The names are listed in a `case` because Prettier's Liquid plugin rewrites `{% include {{ layout.hero }} %}` into `{% include layout.hero %}`, which Jekyll reads as a literal file name, and Liquid 4 has no inline comment to stop it. A layout without `hero` gets the header and the mountains only, which is how the old layouts render until each one is rebuilt.
+
+The decor is placed against a centered content-width frame (`.sky__frame`), so it stays beside the content at any zoom level. The hills are SVGs with a mirrored copy on their right half, drawn at twice the box width up to 1440px and at 2880px beyond that, repeating sideways so wide screens see more hills instead of stretched ones. `.scene` uses `overflow-x: clip` rather than `hidden`, since `hidden` makes it a scroll container and breaks `position: sticky` inside it.
+
+`layout/_scene.scss` is in both stylesheets and holds every size and color, plus the hero hills and cloud as inline data URIs so they paint with the page. `layout/_scene-images.scss` is in the external stylesheet only and holds the `url()` references to the star tiles, mountains, and footer hills. Critical CSS is inlined into pages at every URL depth, so a relative `url()` in it would point at the wrong path.
+
+`script/build-starfield.mjs` writes the two star tiles from a seeded generator, so it is deterministic like `build:fonts`. The tiles are 641 and 967 px, both prime, so the two layers do not line up and the pattern does not visibly repeat.
+
 ### Content collections
 
 | Directory           | Purpose                                                                                             | Jekyll output |
@@ -276,7 +287,7 @@ GitHub Actions (`.github/workflows/deploy.yml`) triggers on push to `main`: inst
 
 This is **not** the supply-chain control, and the split does not weaken it. A hijacked dev package running a postinstall script is a real threat; it is handled by `minimumReleaseAge`, `blockExoticSubdeps`, and `verifyStoreIntegrity` in `pnpm-workspace.yaml`. `snyk code test` scans first-party source and stays blocking.
 
-CI does **not** run `build:images`, `build:image-dimensions`, `cache:thumbnails`, or `build:fonts` — those outputs (optimized images, the `_data/image_dimensions.json` size manifest, cached thumbnails, the subset WOFF2) are committed to the repo and used as-is. Regenerate and commit them locally when their inputs change. After adding or replacing images, run `build:images` then `build:image-dimensions` and commit the updated manifest so content-image `width`/`height` stay correct.
+CI does **not** run `build:images`, `build:image-dimensions`, `cache:thumbnails`, `build:fonts`, or `build:starfield` — those outputs (optimized images, the `_data/image_dimensions.json` size manifest, cached thumbnails, the subset WOFF2, the star tiles) are committed to the repo and used as-is. Regenerate and commit them locally when their inputs change. After adding or replacing images, run `build:images` then `build:image-dimensions` and commit the updated manifest so content-image `width`/`height` stay correct.
 
 `build:images` and `build:fonts` are both idempotent: re-running them on unchanged inputs leaves the working tree clean. If either one reports a change you did not expect, that is a real signal, not noise. `build:images` skips any image it cannot make at least 1% smaller (JPEG re-encoding is lossy, so an in-place re-encode never converges), but always strips embedded EXIF/IPTC/XMP/ICC profiles regardless of size. `build:fonts` pins `SOURCE_DATE_EPOCH`, because fonttools otherwise stamps the current time into `head.modified` and every build emits different bytes. Do not change that epoch constant; it would rewrite the shipped WOFF2 for no reason.
 

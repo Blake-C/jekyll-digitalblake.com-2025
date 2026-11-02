@@ -22,6 +22,8 @@
 /* Vendor: MicroModal */
 
 /* Layouts */
+@use 'layout/scene';
+@use 'layout/scene-images';
 @use 'layout/about';
 @use 'layout/footer';
 @use 'layout/coding-projects';

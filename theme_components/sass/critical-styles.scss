@@ -16,6 +16,10 @@
 // same selectors at the same specificity, so source order alone decides the
 // cascade, and a new partial goes in its global-styles position rather than at
 // the end.
+// The sky, its decor, and the hill heights. Without them the hero paints on
+// the body color and the mountains take no space until the deferred stylesheet
+// loads.
+@use 'layout/scene';
 @use 'layout/about';
 @use 'layout/coding-projects';
 @use 'layout/header';

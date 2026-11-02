@@ -1,0 +1,19 @@
+@use '../helpers/variables' as v;
+
+// Only the external stylesheet loads this partial. Critical CSS is inlined
+// into pages at every URL depth, so a relative url() in it would point at the
+// wrong path.
+
+.night {
+	background: url('../images/2027/stars-a.svg'), url('../images/2027/stars-b.svg'), v.$night-gradient;
+}
+
+.hills {
+	&--mountains {
+		background-image: url('../images/2027/mountains.svg');
+	}
+
+	&--footer {
+		background-image: url('../images/2027/footer-hills.svg');
+	}
+}

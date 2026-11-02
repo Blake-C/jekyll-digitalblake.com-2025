@@ -1,0 +1,29 @@
+{%- comment -%}
+	The day band at the top of every page. A layout puts its hero here by naming
+	it in its front matter, for example `hero: article`, which Jekyll merges into
+	`layout` for base.html. Each name maps to an include under _includes/hero/
+	below. A layout without one gets the header and the mountains only.
+{%- endcomment -%}
+<div class="sky">
+	<div class="sky__decor" aria-hidden="true">
+		<div class="sky__frame">
+			<span class="sky__sun"></span>
+			<span class="sky__cloud sky__cloud--large"></span>
+			<span class="sky__cloud sky__cloud--medium"></span>
+			<span class="sky__cloud sky__cloud--small"></span>
+		</div>
+		<div class="sky__hills"></div>
+	</div>
+
+	{%- include header.html -%}
+
+	{%- comment -%}
+		Listed by name because Prettier's Liquid plugin rewrites the variable form,
+		{% include {{ layout.hero }} %}, into one Jekyll reads as a literal file
+		name, and the Liquid version Jekyll uses has no inline comment to stop it.
+	{%- endcomment -%}
+	{%- case layout.hero -%}
+	{%- endcase -%}
+
+	<div class="hills hills--mountains" aria-hidden="true"></div>
+</div>

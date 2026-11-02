@@ -9,15 +9,19 @@
 	>
 		<a class="skip-link" href="#content">Skip to content</a>
 
-		{%- include header.html -%}
+		<div class="scene">
+			{%- include sky.html -%}
 
-		{{ content }}
+			<div class="night">
+				{{ content }}
 
-		{%- if page.show_recommendations -%}
-			{%- include recommendations.html -%}
-		{%- endif -%}
+				{%- if page.show_recommendations -%}
+					{%- include recommendations.html -%}
+				{%- endif -%}
 
-		{%- include footer.html -%}
+				{%- include footer.html -%}
+			</div>
+		</div>
 
 		{%- include sub-footer.html -%}
 		<script>
