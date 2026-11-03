@@ -1,0 +1,9 @@
+<div class="page-hero">
+	<div class="page-hero__inner">
+		<p class="page-hero__eyebrow">Author</p>
+		<h1 class="page-hero__title">{{ page.title | escape }}</h1>
+		{%- if page.description != '' -%}
+			<p class="page-hero__intro">{{ page.description }}</p>
+		{%- endif -%}
+	</div>
+</div>
