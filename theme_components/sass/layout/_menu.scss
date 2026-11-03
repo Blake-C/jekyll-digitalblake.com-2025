@@ -72,6 +72,16 @@
 					color: v.$day-ink;
 				}
 			}
+
+			// The current page is marked by a filled pill instead of the bar.
+			.nav-menu__link--active {
+				background-color: v.$day-ink;
+				color: v.$pure-white;
+
+				&::before {
+					display: none;
+				}
+			}
 		}
 	}
 

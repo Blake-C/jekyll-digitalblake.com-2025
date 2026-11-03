@@ -1,14 +1,28 @@
 @use '../helpers/breakpoints' as bp;
 @use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
+// The career history on About and Resume: a gradient line down the left with
+// a dot for each job.
 .career-timeline {
-	margin: fn.rem-calc(32) 0 fn.rem-calc(42);
-	padding-left: fn.rem-calc(28);
+	margin: fn.rem-calc(24) 0 fn.rem-calc(40);
+	padding-left: fn.rem-calc(32);
 	position: relative;
 
+	&::before {
+		background: linear-gradient(180deg, v.$accent-cyan 0%, rgb(242 123 196 / 60%) 100%);
+		border-radius: 1px;
+		bottom: fn.rem-calc(8);
+		content: '';
+		left: fn.rem-calc(6);
+		position: absolute;
+		top: fn.rem-calc(8);
+		width: 2px;
+	}
+
 	&__item {
-		margin-bottom: fn.rem-calc(28);
+		margin-bottom: fn.rem-calc(32);
 		position: relative;
 
 		&:last-child {
@@ -16,85 +30,80 @@
 		}
 
 		&::before {
-			background: v.$accent-1;
+			background-color: v.$timeline-dot;
+			border: 2px solid v.$accent-cyan;
 			border-radius: 50%;
 			content: '';
-			height: fn.rem-calc(12);
-			left: fn.rem-calc(-30);
+			height: fn.rem-calc(14);
+			left: fn.rem-calc(-32);
 			position: absolute;
-			top: fn.rem-calc(4);
-			width: fn.rem-calc(12);
-		}
-
-		&:not(:last-child)::after {
-			border-right: 1px dashed v.$accent-1;
-			bottom: fn.rem-calc(-28);
-			content: '';
-			left: -1.54rem; // Need for precision.
-			position: absolute;
-			top: fn.rem-calc(16);
+			top: fn.rem-calc(6);
+			width: fn.rem-calc(14);
 		}
 	}
 
-	&__employer {
-		font-size: fn.rem-calc(16);
-		font-weight: 800;
-		line-height: 1.2;
-		margin: 0 0 fn.rem-calc(2);
-
-		@include bp.breakpoint(medium) {
-			font-size: fn.rem-calc(18);
-		}
-	}
-
-	&__role {
-		color: v.$text-muted;
-		font-size: fn.rem-calc(13);
+	.article-body &__employer {
+		color: v.$pure-white;
+		font-size: fn.rem-calc(18);
 		font-weight: 700;
-		letter-spacing: 0.5px;
-		margin: 0 0 fn.rem-calc(6);
-		text-transform: uppercase;
-	}
-
-	&__description {
-		font-size: fn.rem-calc(14);
-		line-height: 1.7;
+		line-height: 1.4444;
 		margin: 0;
-
-		@include bp.breakpoint(medium) {
-			font-size: fn.rem-calc(16);
-		}
 	}
 
-	&__dates {
-		color: v.$text-muted;
-		display: block;
-		font-size: fn.rem-calc(13);
-		font-weight: 400;
-		line-height: 1.4;
-		margin-top: fn.rem-calc(2);
+	.article-body &__role {
+		color: v.$accent-cyan;
+		font-size: fn.rem-calc(15);
+		font-weight: 600;
+		line-height: 1.4667;
+		margin: fn.rem-calc(4) 0 0;
+	}
+
+	.article-body &__dates {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(14);
+		line-height: 1.5714;
+		margin: fn.rem-calc(4) 0 0;
+	}
+
+	.article-body &__description {
+		color: v.$night-text;
+		font-size: fn.rem-calc(16);
+		line-height: 1.75;
+		margin: fn.rem-calc(8) 0 0;
 	}
 
 	&__bullets {
-		font-size: fn.rem-calc(14);
-		line-height: 1.7;
-		margin: fn.rem-calc(6) 0 0;
-		padding-left: fn.rem-calc(18);
-
-		@include bp.breakpoint(medium) {
-			font-size: fn.rem-calc(16);
-		}
+		list-style: none;
+		margin: fn.rem-calc(8) 0 0;
+		padding: 0;
 
 		li {
-			margin-bottom: fn.rem-calc(4);
+			font-size: fn.rem-calc(16);
+			line-height: 1.75;
+			margin-bottom: fn.rem-calc(6);
+			padding-left: fn.rem-calc(22);
+			position: relative;
+
+			&::before {
+				background-color: v.$accent-cyan;
+				border-radius: 50%;
+				content: '';
+				height: fn.rem-calc(6);
+				left: fn.rem-calc(4);
+				position: absolute;
+				top: 0.7em;
+				width: fn.rem-calc(6);
+			}
 		}
 	}
 }
 
 .resume-actions {
-	margin: fn.rem-calc(20) 0 fn.rem-calc(32);
+	margin: fn.rem-calc(24) 0 fn.rem-calc(32);
 }
 
+// The reveal is set up by theme_components/js/modules/_animate-timeline.js,
+// which adds this class only when IntersectionObserver is available.
 .js-timeline-animate {
 	.career-timeline__item {
 		opacity: 0;
@@ -115,9 +124,9 @@
 
 .skills-list {
 	display: grid;
-	gap: fn.rem-calc(8) fn.rem-calc(24);
+	gap: fn.rem-calc(16) fn.rem-calc(24);
 	grid-template-columns: 1fr;
-	margin: fn.rem-calc(16) 0 fn.rem-calc(8);
+	margin: fn.rem-calc(16) 0 fn.rem-calc(24);
 
 	@include bp.breakpoint(medium) {
 		grid-template-columns: 1fr 1fr;
@@ -129,23 +138,17 @@
 		gap: fn.rem-calc(4);
 	}
 
-	&__label {
-		font-size: fn.rem-calc(12);
-		font-weight: 800;
-		letter-spacing: 1.5px;
+	.article-body &__label {
+		@include mx.type(label);
+
+		color: v.$accent-cyan;
 		margin: 0;
-		text-transform: uppercase;
 	}
 
-	&__items {
-		color: v.$text-muted;
-		font-size: fn.rem-calc(14);
-		font-weight: 400;
-		line-height: 1.5;
+	.article-body &__items {
+		color: v.$night-text;
+		font-size: fn.rem-calc(15);
+		line-height: 1.6;
 		margin: 0;
-
-		@include bp.breakpoint(medium) {
-			font-size: fn.rem-calc(15);
-		}
 	}
 }

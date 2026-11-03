@@ -1,6 +1,5 @@
 {%- comment -%}
-	Renders a responsive grid of article cards for a pillar topic cluster.
-	Params:
+	The posts in a guide, as tiles.
 	  include.pillar  (required) pillar id, matched against each post's `pillar` front matter
 	  include.section (optional) limits to posts whose `pillar_section` matches
 {%- endcomment -%}
@@ -10,19 +9,9 @@
 {%- endif -%}
 {%- assign cards = cards | sort: 'date' | reverse -%}
 {%- if cards.size > 0 -%}
-	<ul class="pillar-cards">
+	<ul class="card-grid">
 		{%- for post in cards -%}
-			<li class="pillar-card">
-				<time class="pillar-card__date" datetime="{{ post.date | date_to_xmlschema }}">
-					{{- post.date | date: '%B %-d, %Y' -}}
-				</time>
-				<h3 class="pillar-card__title">
-					<a class="pillar-card__link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-				</h3>
-				{%- if post.description -%}
-					<p class="pillar-card__desc">{{ post.description | escape }}</p>
-				{%- endif -%}
-			</li>
+			<li>{%- include post-tile.html post=post -%}</li>
 		{%- endfor -%}
 	</ul>
 {%- endif -%}

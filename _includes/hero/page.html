@@ -1,0 +1,34 @@
+{%- comment -%}
+	The title area of a content page. A guide (a page with `pillar`) adds a link
+	back to all guides, its article count, and its description as the intro.
+	Other pages show `intro` when they set one. id="top" is the target of a
+	guide's "Brief" link.
+{%- endcomment -%}
+{%- assign intro = page.intro -%}
+{%- if page.pillar -%}
+	{%- assign intro = intro | default: page.description -%}
+	{%- assign article_count = site.posts | where: 'pillar', page.pillar | size -%}
+{%- endif -%}
+<div class="article-hero article-hero--page" id="top">
+	<div class="article-hero__inner">
+		{%- if page.pillar -%}
+			<p class="article-hero__back">
+				<a class="arrow-link" href="{{ '/guides/' | relative_url }}"
+					><span aria-hidden="true">← </span>All Guides</a
+				>
+			</p>
+			<p class="article-hero__meta">
+				<span class="article-hero__category">Guide</span>
+				<span class="article-hero__dates">
+					{{- article_count }} article{% unless article_count == 1 %}s{% endunless -%}
+				</span>
+			</p>
+		{%- elsif page.eyebrow -%}
+			<p class="page-hero__eyebrow">{{ page.eyebrow }}</p>
+		{%- endif -%}
+		<h1 class="article-hero__title">{{ page.title | escape }}</h1>
+		{%- if intro -%}
+			<p class="article-hero__dek">{{ intro }}</p>
+		{%- endif -%}
+	</div>
+</div>

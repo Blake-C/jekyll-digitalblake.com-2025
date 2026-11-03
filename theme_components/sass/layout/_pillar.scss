@@ -1,117 +1,51 @@
-@use '../helpers/breakpoints' as bp;
-@use '../helpers/cards';
 @use '../helpers/functions' as fn;
 @use '../helpers/variables' as v;
 
-/* TOC column: above the content on mobile, right rail on large screens */
-.pillar-toc-col {
-	order: -1;
-
-	@include bp.breakpoint(large) {
-		order: 0;
-	}
-}
-
-/* On-page table of contents for pillar/topic-hub pages */
-.pillar-toc {
-	background: v.$white;
-	border-left: 3px solid v.$blue;
-	margin: 0 0 fn.rem-calc(24);
-	padding: fn.rem-calc(16) fn.rem-calc(20);
-
-	@include bp.breakpoint(large) {
-		margin: 0;
-		position: sticky;
-		top: fn.rem-calc(72);
-	}
-
-	&__label {
-		margin-top: 0;
-	}
-
-	&__list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-
-		li {
-			font-size: fn.rem-calc(14);
-			line-height: fn.rem-calc(18);
-			margin-bottom: fn.rem-calc(14);
-
-			&:last-child {
-				margin-bottom: 0;
-			}
-		}
-
-		a {
-			font-weight: 600;
-		}
-	}
-}
-
-/* Responsive grid of article cards within a pillar section */
+// The guide cards on /guides/.
 .pillar-cards {
 	display: grid;
-	gap: fn.rem-calc(20);
-	grid-template-columns: 1fr;
+	gap: fn.rem-calc(16);
 	list-style: none;
-	margin: fn.rem-calc(20) 0 fn.rem-calc(40);
+	margin: fn.rem-calc(24) 0 0;
 	padding: 0;
-
-	@include bp.breakpoint(medium) {
-		grid-template-columns: 1fr 1fr;
-	}
 }
 
 .pillar-card {
-	@include cards.clickable('.pillar-card__link');
+	background-color: v.$glass-night;
+	border: 1px solid v.$glass-night-border;
+	border-radius: v.$radius-card;
+	box-shadow: v.$shadow-card-night;
+	padding: fn.rem-calc(24);
 
-	border: 1px solid v.$light-gray;
-	display: flex;
-	flex-direction: column;
-	gap: fn.rem-calc(8);
-	padding: fn.rem-calc(20);
-	transition:
-		border-color 0.2s ease,
-		box-shadow 0.2s ease;
-
-	&:hover,
-	&:focus-within {
-		border-color: v.$accent-1;
-		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-	}
-
-	&__date {
-		color: v.$text-muted;
+	.article-body &__date {
+		color: v.$accent-cyan;
 		font-size: fn.rem-calc(12);
 		font-weight: 700;
-		letter-spacing: 1px;
+		letter-spacing: 0.1em;
+		line-height: 1.5;
+		margin: 0;
 		text-transform: uppercase;
 	}
 
-	&__title {
-		font-size: fn.rem-calc(17);
-		font-weight: 700;
-		line-height: 1.35;
-		margin: 0;
+	.article-body &__title {
+		font-size: fn.rem-calc(22);
+		line-height: 1.3636;
+		margin: fn.rem-calc(6) 0 0;
 	}
 
-	&__desc {
-		color: v.$text-muted;
-		font-size: fn.rem-calc(14);
-		line-height: 1.6;
-		margin: 0;
+	.article-body &__desc {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(15);
+		line-height: 1.6667;
+		margin: fn.rem-calc(8) 0 0;
 	}
 }
 
-/* Backlink banner shown on member posts, pointing to the pillar hub */
+// "Part of the guide" under a post that belongs to one.
 .pillar-banner {
-	background: v.$surface-tint;
-	border-left: 3px solid v.$accent-1;
+	border-left: 3px solid v.$accent-cyan;
 	font-size: fn.rem-calc(14);
-	margin: fn.rem-calc(28) 0;
-	padding: fn.rem-calc(8) fn.rem-calc(14);
+	padding: fn.rem-calc(10) fn.rem-calc(16);
 
 	a {
 		font-weight: 700;

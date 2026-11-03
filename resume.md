@@ -13,7 +13,7 @@ In 2026 I built [Core WP](https://github.com/Blake-C/core-wp) (a WordPress start
 I've used Claude Code across several integrations and projects, including the Teleport Atlas coding challenge, and I continue to research this tool chain. My former colleagues have written [recommendations](/recommendations/) about working with me.
 
 <p class="resume-actions">
-	<a class="button button--primary" href="{{ site.resume_url }}" target="_blank" rel="noopener">Download PDF resume</a>
+	<a class="pill pill--light pill--small" href="{{ site.resume_url }}" target="_blank" rel="noopener">Download PDF resume</a>
 </p>
 
 ## Technical skills

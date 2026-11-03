@@ -1,0 +1,162 @@
+@use '../helpers/breakpoints' as bp;
+@use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
+@use '../helpers/variables' as v;
+
+// A post on the night background: the body, and beside it from the large
+// breakpoint a sidebar with "On this page", tags, and the author.
+.article-layout {
+	padding-top: fn.rem-calc(24);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(16);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+
+		display: grid;
+		gap: fn.rem-calc(32);
+		grid-template-areas: 'toc' 'main' 'aside';
+
+		@include bp.breakpoint(large) {
+			align-items: start;
+			column-gap: fn.rem-calc(40);
+			grid-template-areas: 'main aside';
+			grid-template-columns: minmax(0, 720fr) minmax(0, 360fr);
+		}
+	}
+
+	&__toc {
+		grid-area: toc;
+
+		@include bp.breakpoint(large) {
+			display: none;
+		}
+	}
+
+	&__main {
+		grid-area: main;
+		min-width: 0;
+	}
+
+	&__aside {
+		display: grid;
+		gap: fn.rem-calc(24);
+		grid-area: aside;
+	}
+
+	&--wide &__inner {
+		grid-template-areas: 'main';
+
+		@include bp.breakpoint(large) {
+			grid-template-areas: 'main';
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.pillar-banner {
+		background-color: v.$glass-night-chip;
+		border-left-color: v.$accent-cyan;
+		color: v.$night-text;
+		margin: fn.rem-calc(40) 0 0;
+
+		a {
+			color: v.$accent-cyan;
+		}
+	}
+}
+
+// "On this page": a sidebar panel (--box) or a collapsed <details> (--disclosure).
+// Only one is displayed at a time. Critical, because the disclosure sits above
+// the body on phones and moves it when its padding arrives.
+.toc {
+	&--box {
+		display: none;
+
+		@include bp.breakpoint(large) {
+			display: block;
+		}
+	}
+
+	&--disclosure {
+		background-color: v.$glass-night;
+		border: 1px solid v.$glass-night-border;
+		border-radius: fn.rem-calc(20);
+
+		.toc__title {
+			@include mx.type(eyebrow);
+
+			align-items: center;
+			color: v.$accent-cyan;
+			cursor: pointer;
+			display: flex;
+			justify-content: space-between;
+			list-style: none;
+			padding: fn.rem-calc(18) fn.rem-calc(24);
+
+			&::-webkit-details-marker {
+				display: none;
+			}
+
+			// A chevron that points down when closed and up when open.
+			&::after {
+				border-bottom: 2px solid currentColor;
+				border-right: 2px solid currentColor;
+				content: '';
+				height: fn.rem-calc(8);
+				transform: translateY(-25%) rotate(45deg);
+				width: fn.rem-calc(8);
+			}
+
+			&:focus-visible {
+				border-radius: fn.rem-calc(20);
+				outline: 2px solid v.$accent-cyan;
+				outline-offset: 2px;
+			}
+		}
+
+		&[open] .toc__title::after {
+			transform: translateY(25%) rotate(-135deg);
+		}
+
+		.toc__list {
+			padding: 0 fn.rem-calc(24) fn.rem-calc(20);
+		}
+	}
+
+	&__list {
+		display: grid;
+		gap: fn.rem-calc(14);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	&__link {
+		color: v.$night-text;
+		display: block;
+		font-size: fn.rem-calc(15);
+		font-weight: 500;
+		line-height: 1.4667;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: v.$accent-cyan;
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: 2px;
+		}
+	}
+}
+
+// The rest of .article-body is in layout/_article.scss. This one rule is here
+// because the generic p margin collapses through the body until it loads,
+// which moves the whole column down at first paint.
+.article-body > :first-child {
+	margin-top: 0;
+}

@@ -1,60 +1,76 @@
 ---
 layout: base
+hero: page
 ---
-<div class="wrapper">
-	<div class="row">
-		<main class="medium-12 small-12 columns" id="content">
-			<article id="page-{{ page.slug }}" class="main-content-block page type-page status-publish hentry">
-				{%- assign content_columns = 'large-9 medium-12 small-12 columns' -%}
-				{%- if page.wide -%}
-					{%- assign content_columns = 'large-12 medium-12 small-12 columns' -%}
+{%- comment -%}
+	A page of prose: About, Uses, Resume, the guides index, and each guide. A
+	page with `toc:` front matter lists those links in "On this page"; without it
+	the list is built from the h2 headings. `wide: true` drops the sidebar.
+{%- endcomment -%}
+{%- include callout-id.html content=content -%}
+{%- assign body = content_with_ids -%}
+
+<div class="article-layout{% if page.wide %} article-layout--wide{% endif %}">
+	<div class="article-layout__inner">
+		{%- unless page.wide -%}
+			{%- include on-this-page.html content=body items=page.toc variant="disclosure" class="article-layout__toc" -%}
+		{%- endunless -%}
+
+		<article class="article-layout__main" id="page-{{ page.slug | default: page.title | slugify }}">
+			<div class="article-body">
+				{{ body }}
+			</div>
+
+			{%- unless page.no_cta -%}
+				{%- include hire-cta.html title="Want to get in touch?" text="Connect on LinkedIn or send an email." -%}
+			{%- endunless -%}
+		</article>
+
+		{%- unless page.wide -%}
+			<aside class="article-layout__aside" aria-label="On this page">
+				{%- if page.glance -%}
+					<section class="side-box" aria-labelledby="glance-title">
+						<h2 class="side-box__title" id="glance-title">At a glance</h2>
+						<dl class="detail-list">
+							{%- for row in page.glance -%}
+								<div class="detail-list__row">
+									<dt>{{ row.label }}</dt>
+									<dd>{{ row.value }}</dd>
+								</div>
+							{%- endfor -%}
+						</dl>
+						<a
+							class="pill pill--outline-light pill--small side-box__action"
+							href="{{ site.resume_url | relative_url }}"
+							>Download resume (PDF)</a
+						>
+					</section>
 				{%- endif -%}
-				<div class="row">
-					<div class="{{ content_columns }}">
-						<header class="entry-header" id="top">
-							<h1 class="entry-title">{{ page.title | escape }}</h1>
-						</header>
-					</div>
-				</div>
 
-				<div class="row">
-					<div class="{{ content_columns }}">
-						<div class="entry-content">
-							{{ content }}
+				{%- include on-this-page.html content=body items=page.toc variant="box" -%}
 
-							<div class="post-cta">
-								<p>
-									Want to get in touch?
-									<a
-										href="https://www.linkedin.com/in/blakecerecero/"
-										target="_blank"
-										rel="noreferrer noopener"
-										>Connect on LinkedIn</a
-									>
-									or {% include email-link.html label="send an email" %}.
-								</p>
-							</div>
-						</div>
-					</div>
-
-					{%- if page.toc -%}
-						<div class="large-3 medium-12 small-12 columns pillar-toc-col">
-							<nav class="pillar-toc" aria-label="On this page">
-								<h2 class="pillar-toc__label">On this page</h2>
-								<ul class="pillar-toc__list">
-									{%- for item in page.toc -%}
-										<li>
-											<a href="{{ item.anchor }}">{{ item.label | escape }}</a>
-										</li>
-									{%- endfor -%}
-								</ul>
-							</nav>
-						</div>
-					{%- elsif page.wide != true -%}
-						{%- include sidebar.html -%}
-					{%- endif -%}
-				</div>
-			</article>
-		</main>
+				{%- if page.pillar -%}
+					<nav class="side-box" aria-labelledby="other-guides-title">
+						<h2 class="side-box__title" id="other-guides-title">Other guides</h2>
+						<ul class="toc__list">
+							{%- for entry in site.data.pillars -%}
+								{%- unless entry[0] == page.pillar -%}
+									<li>
+										<a class="toc__link" href="{{ entry[1].url | relative_url }}">
+											{{- entry[1].title -}}
+										</a>
+									</li>
+								{%- endunless -%}
+							{%- endfor -%}
+						</ul>
+						<p class="side-box__more">
+							<a class="arrow-link arrow-link--night" href="{{ '/guides/' | relative_url }}"
+								>All guides<span aria-hidden="true"> →</span></a
+							>
+						</p>
+					</nav>
+				{%- endif -%}
+			</aside>
+		{%- endunless -%}
 	</div>
 </div>

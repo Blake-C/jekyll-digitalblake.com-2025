@@ -66,5 +66,5 @@ Remote-first work with a flexible schedule. In-house, agency, or contract. Open 
 **Outside of work:** I spend a lot of time on YouTube and experimenting with AI tools, plus whatever apartment project I've decided I should probably finally finish.
 
 <p class="resume-actions">
-	<a class="button button--primary" href="{{ '/resume/' | relative_url }}">View my resume</a>
+	<a class="pill pill--light pill--small" href="{{ '/resume/' | relative_url }}">View my resume</a>
 </p>

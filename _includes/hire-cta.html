@@ -1,6 +1,8 @@
 <aside class="hire-cta" aria-labelledby="hire-cta-title">
-	<h2 class="hire-cta__title" id="hire-cta-title">Looking for a senior developer?</h2>
-	<p class="hire-cta__text">I'm open to new opportunities.</p>
+	<h2 class="hire-cta__title" id="hire-cta-title">
+		{{ include.title | default: 'Looking for a senior developer?' }}
+	</h2>
+	<p class="hire-cta__text">{{ include.text | default: "I'm open to new opportunities." }}</p>
 	<div class="hire-cta__actions">
 		<a
 			class="pill pill--light pill--small"

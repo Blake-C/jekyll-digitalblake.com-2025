@@ -261,7 +261,9 @@ Membership is explicit via `pillar` (not the broad tag), so tangential posts are
 2. Create `<slug>.md` at the repo root with `layout: content-page`, `permalink: /guides/<slug>/`, `pillar: <id>`, and a `toc:` list (each item has `label` + `anchor`; include a `Brief` item linking to `#top`). Write intro prose, then per section an `<h2 id="...">`, short prose, and `{% include article-card-grid.html pillar='<id>' section='<section>' %}`.
 3. Tag the cluster posts as above.
 
-The `/guides/` index (`guides.md`) lists every registry entry automatically — no edit needed. The sticky TOC sidebar renders whenever a `content-page` defines `toc:` (`_layouts/content-page.html`); `wide: true` instead yields a full-width page with no sidebar. The `CollectionPage` JSON-LD and the `Guides` breadcrumb level for `/guides/*` pages are wired in `_includes/head.html` and `_includes/jsonld-breadcrumb.html`.
+The `/guides/` index (`guides.md`) lists every registry entry automatically — no edit needed. A guide's `toc:` list fills the "On this page" box in the sidebar (and the collapsed disclosure on phones); a `content-page` without `toc:` builds that list from its `##` headings instead, and `wide: true` drops the sidebar. The sidebar also lists the other guides. The `CollectionPage` JSON-LD and the `Guides` breadcrumb level for `/guides/*` pages are wired in `_includes/head.html` and `_includes/jsonld-breadcrumb.html`.
+
+`_layouts/content-page.html` also reads `intro` (the paragraph under the title; a guide falls back to its `description`), `eyebrow`, `glance` (a list of `label` and `value` shown as an "At a glance" box), and `no_cta` (drops the "Want to get in touch?" box).
 
 ### Authors
 

@@ -4,9 +4,15 @@
 	callout title. include.variant "box" is the sidebar panel shown from the
 	large breakpoint; "disclosure" is the collapsed <details> shown below it.
 	Only one is displayed at a time, so a screen reader meets one list.
+	include.items, a list of `label` and `anchor`, replaces the headings when
+	set, as a guide's `toc:` front matter does.
 {%- endcomment -%}
 {%- assign chunks = include.content | split: '<h2' -%}
 {%- capture items -%}
+	{%- for item in include.items -%}
+		<li><a class="toc__link" href="{{ item.anchor }}">{{ item.label | escape }}</a></li>
+	{%- endfor -%}
+	{%- if include.items -%}{%- assign chunks = '' | split: '' -%}{%- endif -%}
 	{%- for chunk in chunks offset: 1 -%}
 		{%- assign tag = chunk | split: '>' | first -%}
 		{%- unless tag contains 'id="' -%}{%- continue -%}{%- endunless -%}
