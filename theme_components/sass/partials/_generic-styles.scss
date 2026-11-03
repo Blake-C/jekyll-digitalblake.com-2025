@@ -1,6 +1,3 @@
-@use 'sass:color';
-
-@use '../helpers/breakpoints' as bp;
 @use '../helpers/functions' as fn;
 @use '../helpers/variables' as v;
 
@@ -8,71 +5,8 @@ body {
 	word-wrap: break-word;
 }
 
-// Generic "back to listing" link used at the top of single post and case-study
-// pages. Lives in generic styles (shipped in the critical CSS) so it renders at
-// its final size on first paint instead of inheriting a larger size and visibly
-// shrinking once the global stylesheet loads.
-.back-link {
-	font-size: fn.rem-calc(13);
-	font-weight: 600;
-	margin-bottom: fn.rem-calc(24);
-	margin-top: 0;
-
-	a {
-		color: color.mix(v.$primary, #fff, 75%);
-		text-decoration: none;
-		transition: color 0.2s ease;
-
-		&:hover {
-			color: v.$primary;
-		}
-	}
-}
-
-h1 {
-	font-size: fn.rem-calc(28);
-	text-transform: uppercase;
-
-	@include bp.breakpoint(small only) {
-		font-size: fn.rem-calc(20);
-	}
-}
-
-h2 {
-	font-size: fn.rem-calc(18);
-	font-weight: 800;
-	line-height: 1.2;
-
-	@include bp.breakpoint(medium) {
-		font-size: fn.rem-calc(20);
-	}
-}
-
-p,
-li {
-	font-size: fn.rem-calc(14);
-
-	@include bp.breakpoint(medium) {
-		font-size: fn.rem-calc(16);
-	}
-
-	code {
-		background-color: v.$white;
-		border: 1px solid v.$border-gray;
-		display: inline-block;
-		line-height: 1.4;
-		overflow-wrap: anywhere;
-		padding: 0 10px;
-	}
-}
-
 pre {
-	background-color: v.$code-background;
-	border: v.$code-border;
-	color: v.$code-color;
 	font-family: v.$code-font-family;
-	font-weight: v.$code-font-weight;
-	padding: v.$code-padding;
 	white-space: pre-wrap;
 }
 
@@ -90,8 +24,10 @@ code[class*='language-'] {
 	white-space: pre;
 }
 
+// Links take the color of the text around them unless a component sets one,
+// since the same link can sit on the day sky or the night background.
 a {
-	color: v.$blue;
+	color: inherit;
 	text-decoration: none;
 	text-decoration-skip-ink: auto;
 
@@ -100,11 +36,7 @@ a {
 		text-decoration: underline;
 	}
 
-	@at-root .entry-content a:not(.button) {
-		color: v.$accent-2;
-	}
-
-	/* External link indicator — applies to any link opening in a new tab */
+	// An arrow after any link that opens in a new tab.
 	&[target='_blank'] {
 		&::after {
 			background-color: currentColor;
@@ -124,24 +56,15 @@ a {
 	}
 }
 
-/* Suppress indicator on styled buttons and on post-cta (which has an SR span already) */
-.button[target='_blank'],
-.post-cta a[target='_blank'] {
-	&::after {
-		display: none;
-	}
-}
-
+// Table structure. Colors are set where tables appear, in .article-body.
 table {
 	border-collapse: collapse;
 	border-spacing: 0;
 	margin-bottom: 1.5rem;
-	overflow: hidden;
 	width: 100%;
 
 	caption {
 		caption-side: bottom;
-		color: v.$text-muted;
 		font-size: fn.rem-calc(13);
 		padding: fn.rem-calc(8) 0;
 		text-align: left;
@@ -149,54 +72,23 @@ table {
 
 	th,
 	td {
-		border-bottom: 1px solid v.$border-gray;
 		padding: fn.rem-calc(10) fn.rem-calc(14);
 		text-align: left;
 		vertical-align: top;
 	}
 
-	thead {
-		th {
-			background-color: v.$blue;
-			border-bottom: 2px solid v.$blue-end;
-			color: v.$white;
-			font-size: fn.rem-calc(13);
-			font-weight: 700;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
-			white-space: nowrap;
-		}
+	thead th {
+		font-size: fn.rem-calc(13);
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		white-space: nowrap;
 	}
 
-	tbody {
-		tr {
-			background-color: v.$white;
-			transition: background-color 0.15s ease;
-
-			&:nth-child(even) {
-				background-color: v.$surface-tint;
-			}
-
-			&:hover,
-			&:focus-within {
-				background-color: v.$accent-4;
-			}
-
-			&:last-child {
-				td,
-				th {
-					border-bottom: none;
-				}
-			}
-		}
-	}
-
-	tfoot {
+	tbody tr:last-child {
 		td,
 		th {
-			border-top: 2px solid v.$border-gray;
-			font-size: fn.rem-calc(13);
-			font-weight: 700;
+			border-bottom: none;
 		}
 	}
 }
@@ -208,24 +100,4 @@ table {
 	table {
 		min-width: fn.rem-calc(480);
 	}
-}
-
-.hidden {
-	display: none;
-}
-
-.alignright {
-	float: right;
-	margin: 0 0 0 25px;
-}
-
-.alignleft {
-	float: left;
-	margin: 0 25px 0 0;
-}
-
-.aligncenter {
-	display: block;
-	margin-left: auto;
-	margin-right: auto;
 }

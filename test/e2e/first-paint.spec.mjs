@@ -22,8 +22,6 @@ const SELECTORS = [
 	'.hills--mountains',
 	'.nav-hamburger',
 	'main#content',
-	'.entry-header',
-	'.entry-title',
 	'h1',
 	'.hero__actions',
 	'.portrait',
@@ -39,7 +37,6 @@ const SELECTORS = [
 	'.recommendation-wall',
 	'.featured-work__grid',
 	'.work-stats',
-	'.entry-content',
 ]
 
 const PAGES = {

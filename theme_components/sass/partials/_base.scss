@@ -23,7 +23,7 @@ html {
 
 body {
 	background: v.$body-background;
-	color: v.$body-font-color;
+	color: v.$day-ink;
 	font-family: v.$body-font-family;
 	-moz-osx-font-smoothing: grayscale;
 	-webkit-font-smoothing: antialiased;
@@ -187,8 +187,8 @@ fieldset {
 }
 
 .skip-link {
-	background-color: v.$primary;
-	color: v.$white;
+	background-color: v.$day-ink;
+	color: v.$pure-white;
 	font-weight: 700;
 	left: 0;
 	padding: 0.75em 1.25em;

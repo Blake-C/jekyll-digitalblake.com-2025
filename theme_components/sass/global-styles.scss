@@ -10,16 +10,10 @@
 @use 'helpers/fonts';
 @use 'helpers/mixins';
 @use 'helpers/functions';
-@use 'helpers/helpers';
 @use 'helpers/buttons';
 
 /* Base / normalize / form baseline */
 @use 'partials/base';
-
-/* Grid system */
-@use 'vendors/grid';
-
-/* Vendor: MicroModal */
 
 /* Layouts */
 @use 'layout/scene';
@@ -43,18 +37,10 @@
 @use 'layout/header';
 @use 'layout/modal';
 @use 'layout/nav-modal';
-@use 'layout/main';
 @use 'layout/menu';
-@use 'layout/sidebar';
-@use 'layout/archive';
-@use 'layout/posts';
-@use 'layout/callouts';
 @use 'layout/post-diagram';
-@use 'layout/post-pagination';
 @use 'layout/reading-progress';
-@use 'layout/recent-articles';
 @use 'layout/pillar';
-@use 'layout/portrait';
 @use 'layout/recommendations';
 
 /* Generic / overrides */

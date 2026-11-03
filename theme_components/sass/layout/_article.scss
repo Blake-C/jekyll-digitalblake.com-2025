@@ -332,6 +332,10 @@
 		margin: 0;
 	}
 
+	caption {
+		color: v.$night-text-muted;
+	}
+
 	th,
 	td {
 		border-bottom: 1px solid v.$glass-night-divider;

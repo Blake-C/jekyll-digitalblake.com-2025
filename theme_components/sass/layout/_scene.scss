@@ -211,7 +211,7 @@ $hills-tile-width: fn.rem-calc(2880);
 
 .moon {
 	fill: v.$moon;
-	filter: drop-shadow(0 0 fn.rem-calc(40) rgb(255 243 201 / 60%));
+	filter: drop-shadow(v.$glow-moon);
 }
 
 .sparkle {

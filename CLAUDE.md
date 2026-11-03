@@ -127,12 +127,11 @@ The dev server builds to `_site_dev`, not `_site`. It rebuilds on every file cha
     | `helpers/_functions.scss`   | `rem-calc()`, `strip-unit()`, `$root-font-size`                      | `fn`    |
     | `helpers/_breakpoints.scss` | `$breakpoints`, `breakpoint()`, `$nav-breakpoint` and its mixin pair | `bp`    |
     | `helpers/_mixins.scss`      | `element-invisible`, `type()`, `content-frame`                       | `mx`    |
-    | `helpers/_helpers.scss`     | `%cover` placeholder                                                 | (none)  |
     | `helpers/_cards.scss`       | `clickable()`                                                        | `cards` |
 
     The 2027 redesign tokens sit in their own section at the bottom of `_variables.scss`, named by the job each one does. The older variables above them stay until every template is rebuilt. `mx.type(<role>)` applies one entry from `$type-scale`, which gives each role a mobile and a desktop size that switches at `medium`, since the tablet mockup uses the desktop sizes. `$day-violet-bright` measures 3.1:1 at the bottom of the sky gradient, so it is used for large text only, and small eyebrows on the sky use `$day-violet`.
 
-    `breakpoint()` takes `medium`, `medium only`, or `large down`, and **errors on any other modifier**. It used to fall through to the min-width branch instead, so `large down` compiled to `min-width: 64em` and applied to the exact widths it excludes. Two rules shipped that way for a long time and the min-width behavior turned out to be the one that looks right, so `_intro.scss` and `_footer.scss` now say `breakpoint(large)` and render as before.
+    `breakpoint()` takes `medium`, `medium only`, or `large down`, and **errors on any other modifier**. It used to fall through to the min-width branch instead, so `large down` compiled to `min-width: 64em` and applied to the exact widths it excludes.
 
     The ≤900px hamburger cutoff is `$nav-breakpoint`, used through `bp.nav-collapsed` / `bp.nav-expanded`. It is deliberately not a key in `$breakpoints`: a key between `medium` and `large` would change what `medium only` resolves to. `.nav-hamburger` lives in `layout/_menu.scss`, not `layout/_nav-modal.scss`, because only `_menu.scss` is in `critical-styles.scss`. Styled from the modal's partial, the button paints unstyled until the deferred stylesheet lands.
 
@@ -198,7 +197,7 @@ Every pager link is a real `href` ending in `#all-posts`, so without JavaScript 
 
 ### Post page
 
-`_layouts/post.html` renders the hero (`_includes/hero/article.html`) in the sky and the body, sidebar, and Related Posts in the night. From the large breakpoint the post's `image` sits over the mountains, which `.sky--article` pulls up 320px behind it. The body is wrapped in `.article-body`, not the old `.entry-content`, because the old `.entry-content` rules assume a white page and `_generic-styles.scss` loads last, so it would win every tie. `_reading-progress.js` and `_table-wrapper.js` accept both classes, since case studies and guides still use the old one.
+`_layouts/post.html` renders the hero (`_includes/hero/article.html`) in the sky and the body, sidebar, and Related Posts in the night. From the large breakpoint the post's `image` sits over the mountains, which `.sky--article` pulls up 320px behind it. The body is wrapped in `.article-body`, which posts, case studies, and content pages all share. Its element rules (`p`, `a`, headings, lists, images) only match elements without a class, so the cards, callout titles, and career timeline a body can hold keep their own styles. `_reading-progress.js` and `_table-wrapper.js` select `.article-body`.
 
 "On this page" comes from `_includes/on-this-page.html`, which splits the rendered content on `<h2` and lists every heading with an `id`. kramdown gives Markdown headings one; a callout's `<h2 class="callout__title">` has none, so the layout adds one from its text (`TL;DR` becomes `tl-dr`). The include renders a sidebar panel shown from the large breakpoint and a collapsed `<details>` shown below it, and only one is displayed at a time. The author card reads `name`, `jobTitle`, `location`, and `avatar` from `_data/authors.yml`.
 

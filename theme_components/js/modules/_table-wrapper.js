@@ -1,4 +1,4 @@
-document.querySelectorAll('.article-body table, .entry-content table').forEach(table => {
+document.querySelectorAll('.article-body table').forEach(table => {
 	const wrapper = document.createElement('div')
 	wrapper.className = 'table-wrapper'
 	table.parentNode.insertBefore(wrapper, table)

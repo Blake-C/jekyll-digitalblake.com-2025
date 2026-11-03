@@ -1,12 +1,4 @@
 {
-	"/assets/images/header-background-sm.webp": {
-		"width": 768,
-		"height": 427
-	},
-	"/assets/images/header-background.webp": {
-		"width": 1440,
-		"height": 800
-	},
 	"/assets/images/og-fallback.jpg": {
 		"width": 1200,
 		"height": 630
@@ -18,14 +10,6 @@
 	"/assets/images/profile-2022-v3.webp": {
 		"width": 490,
 		"height": 490
-	},
-	"/assets/images/websites-background-sm.webp": {
-		"width": 768,
-		"height": 472
-	},
-	"/assets/images/websites-background.webp": {
-		"width": 1440,
-		"height": 885
 	},
 	"/assets/uploads/2018/08/adding-empty-spaces-to-macos-dock-1200x630-facebook-share.webp": {
 		"width": 1200,

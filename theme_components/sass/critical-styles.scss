@@ -5,11 +5,9 @@
 @use 'helpers/fonts';
 @use 'helpers/mixins';
 @use 'helpers/functions';
-@use 'helpers/helpers';
 @use 'helpers/buttons';
 @use 'partials/base';
 @use 'partials/generic-styles';
-@use 'vendors/grid';
 
 // The layout partials below must keep the same relative order as
 // global-styles.scss, enforced by test/content.test.mjs. Both files emit the
@@ -36,9 +34,4 @@
 // content pages.
 @use 'layout/article-layout';
 @use 'layout/header';
-@use 'layout/main';
 @use 'layout/menu';
-@use 'layout/sidebar';
-@use 'layout/archive';
-@use 'layout/posts';
-@use 'layout/callouts';
