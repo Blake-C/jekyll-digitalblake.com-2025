@@ -255,3 +255,22 @@
 		line-height: 1.4667;
 	}
 }
+
+// The featured case studies, in the sky on the archive page.
+.featured-work {
+	padding: fn.rem-calc(48) 0 fn.rem-calc(8);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(56);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+	}
+
+	&__grid {
+		@include mx.tile-grid;
+
+		margin: fn.rem-calc(28) 0 0;
+	}
+}

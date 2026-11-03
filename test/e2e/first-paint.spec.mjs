@@ -36,13 +36,15 @@ const SELECTORS = [
 	'.article-body',
 	'.pillar-toc-col',
 	'.recommendation-wall',
-	'.case-studies__grid',
+	'.featured-work__grid',
+	'.work-stats',
 	'.entry-content',
 ]
 
 const PAGES = {
 	home: '/',
 	articles: '/articles/',
+	'case studies': '/case-studies/',
 	post: '/2026/04/28/swiftui-vs-appkit-macos-ui-performance/',
 	guide: '/guides/building-with-claude-code/',
 	'case study': '/case-studies/teleport-atlas/',

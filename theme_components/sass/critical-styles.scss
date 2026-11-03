@@ -28,6 +28,9 @@
 @use 'layout/page-hero';
 // A post's title area and image, above the fold on every post.
 @use 'layout/article-hero';
+// Case study cards, which open the case studies archive and sit just below the
+// fold on the home page.
+@use 'layout/work-card';
 @use 'layout/about';
 @use 'layout/coding-projects';
 @use 'layout/header';
@@ -37,11 +40,6 @@
 @use 'layout/archive';
 @use 'layout/posts';
 @use 'layout/callouts';
-// The individual case study page, not the card grid below. Its header rules
-// (.entry-title margin, __tech-tags, __meta) all sit above the fold. Costs
-// about 1.2KB.
-@use 'layout/case-study';
-@use 'layout/case-studies';
 // The table of contents column on guide pages. Without these the nav paints at
 // browser defaults and the reflow measured up to 0.762 CLS. Costs about 1.8KB.
 @use 'layout/pillar';

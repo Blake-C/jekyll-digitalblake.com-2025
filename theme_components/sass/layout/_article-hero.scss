@@ -87,6 +87,10 @@
 		}
 	}
 
+	&__actions {
+		margin: fn.rem-calc(28) 0 0;
+	}
+
 	&__byline {
 		align-items: center;
 		display: flex;
@@ -164,13 +168,23 @@
 		@include bp.breakpoint(large) {
 			border-radius: fn.rem-calc(20);
 		}
+
+		&--work {
+			aspect-ratio: 3 / 2;
+		}
 	}
 }
 
 // At desktop widths the post image overlaps the mountains, which end 70px
-// below it.
+// below it. A case study's 3:2 image is taller, so its mountains rise further.
 .sky--article .hills--mountains {
 	@include bp.breakpoint(large) {
 		margin-top: fn.rem-calc(-320);
+	}
+}
+
+.sky--case-study .hills--mountains {
+	@include bp.breakpoint(large) {
+		margin-top: fn.rem-calc(-360);
 	}
 }

@@ -3,9 +3,6 @@ layout: base
 title: Case Studies
 permalink: /case-studies/
 description: 'A full archive of WordPress, Drupal, Sitecore, Jekyll, and custom JavaScript case studies built over 15 years.'
-show_recommendations: true
+hero: case-studies
 ---
-<main id="content">
-	{%- comment -%}This grid is the top of the page, so the first row is the LCP.{%- endcomment -%}
-	{%- include case-studies.html eager_count=3 -%}
-</main>
+{%- include case-study-archive.html -%}

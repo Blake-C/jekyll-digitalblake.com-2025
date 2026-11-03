@@ -147,7 +147,7 @@ test('case study thumbnails match the dimensions the card template hardcodes', (
 	// base.scss sets img { height: auto }, so a thumbnail with a different ratio
 	// renders at its own shape while the card reserves the wrong height, and the
 	// grid shifts as each image arrives.
-	const template = readFileSync(join(ROOT, '_includes/case-studies.html'), 'utf8')
+	const template = readFileSync(join(ROOT, '_includes/work-card.html'), 'utf8')
 	const declared = template.match(/width="(\d+)"\s*\n\s*height="(\d+)"/)
 	assert.ok(declared, 'no hardcoded width/height found in the card template')
 

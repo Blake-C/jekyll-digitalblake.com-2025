@@ -1,165 +1,138 @@
 ---
 layout: base
+hero: case-study
 ---
-<div class="wrapper">
-	<div class="row">
-		<main class="medium-12 small-12 columns" id="content">
-			<article id="project-{{ page.slug }}" class="main-content-block case-study type-page status-publish hentry">
-				<div class="row">
-					<div class="large-9 medium-12 small-12 columns large-centered">
-						<p class="back-link">
-							<a href="{{ '/case-studies/' | relative_url }}">← All Case Studies</a>
-						</p>
+{%- comment -%}
+	Case study bodies are raw first-party HTML, so these styles have to work on
+	all of them, including the ones with no callout and no headings.
+{%- endcomment -%}
+{%- include callout-id.html content=content -%}
+{%- assign body = content_with_ids -%}
+{%- assign my_role = '' -%}
+{%- for member in page.team -%}
+	{%- if member.name == 'Blake Cerecero' -%}{%- assign my_role = member.role -%}{%- endif -%}
+{%- endfor -%}
 
-						<header class="entry-header">
-							<h1 class="entry-title">{{ page.title | escape }}</h1>
-							{%- if page.tech -%}
-								<ul class="case-studies__tags case-study__tech-tags" aria-label="Technologies used">
-									{%- for tag in page.tech -%}
-										<li class="case-studies__tag">{{ tag }}</li>
+{%- if page.stats -%}
+	<div class="work-stats">
+		<ul class="work-stats__list">
+			{%- for stat in page.stats -%}
+				<li class="work-stats__item">
+					<span class="work-stats__value">{{ stat.value }}</span>
+					<span class="work-stats__label">{{ stat.label }}</span>
+				</li>
+			{%- endfor -%}
+		</ul>
+	</div>
+{%- endif -%}
+
+<div class="article-layout">
+	<div class="article-layout__inner">
+		{%- include on-this-page.html content=body variant="disclosure" class="article-layout__toc" -%}
+
+		<article class="article-layout__main" id="project-{{ page.slug }}">
+			<div class="article-body">
+				{{ body }}
+			</div>
+
+			{%- include hire-cta.html -%}
+		</article>
+
+		<aside class="article-layout__aside" aria-label="About this project">
+			<section class="side-box" aria-labelledby="project-details-title">
+				<h2 class="side-box__title" id="project-details-title">Project details</h2>
+				<dl class="detail-list">
+					{%- if page.year -%}
+						<div class="detail-list__row">
+							<dt>Year</dt>
+							<dd>{{ page.year }}</dd>
+						</div>
+					{%- endif -%}
+					{%- if page.agency -%}
+						<div class="detail-list__row">
+							<dt>Built at</dt>
+							<dd>{{ page.agency }}</dd>
+						</div>
+					{%- endif -%}
+					{%- if my_role != '' -%}
+						<div class="detail-list__row">
+							<dt>My role</dt>
+							<dd>{{ my_role }}</dd>
+						</div>
+					{%- endif -%}
+					{%- if page.tech -%}
+						<div class="detail-list__row detail-list__row--tech">
+							<dt>Tech</dt>
+							<dd>
+								<ul class="tag-list" aria-label="Technologies used">
+									{%- for tech in page.tech -%}
+										<li>
+											<span class="tag-list__chip">{{ tech }}</span>
+										</li>
 									{%- endfor -%}
 								</ul>
-							{%- endif -%}
-						</header>
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="large-9 medium-12 small-12 columns large-centered">
-						<div class="entry-content">
-							{%- if page.hero_image -%}
-								<img
-									class="case-study__hero-img"
-									src="{{ page.hero_image | relative_url }}"
-									alt="Screenshot of {{ page.title | escape }}"
-									width="1200"
-									height="800"
-									fetchpriority="high"
-									loading="eager"
-									decoding="async"
-								>
-							{%- endif -%}
-
-							{{ content }}
-
-							{%- if page.agency or page.team -%}
-								<div class="case-study__meta">
-									{%- if page.agency -%}
-										<p class="case-study__meta-item small">
-											<strong>Built at:</strong> {{ page.agency }}
-										</p>
-									{%- endif -%}
-									{%- if page.team -%}
-										<p class="case-study__meta-item small">
-											<strong>Team: </strong>
-											{%- for member in page.team -%}
-												{{ member.name -}}
-												{%- if member.role %} ({{ member.role }}){% endif %}
-												{%- unless forloop.last %}, {% endunless %}
-											{%- endfor -%}
-										</p>
-									{%- endif -%}
-								</div>
-							{%- endif -%}
-
-							{%- if page.link -%}
-								<div class="case-study__actions">
-									<a
-										class="button button--primary"
-										href="{{ page.link }}"
-										target="_blank"
-										rel="noreferrer noopener"
-									>
-										{{- page.link_text | default: 'View Live Site' -}}
-										<span class="show-for-sr"> (opens in a new tab)</span>
-									</a>
-								</div>
-							{%- endif -%}
+							</dd>
 						</div>
-
-						<div class="post-cta">
-							<p>
-								Looking for a senior developer?
-								<a
-									href="https://www.linkedin.com/in/blakecerecero/"
-									target="_blank"
-									rel="noreferrer noopener"
-									>I'm open to new opportunities<span class="show-for-sr">
-										(opens in a new tab)</span
-									></a
-								>
-								or {% include email-link.html label="send an email" %}.
-							</p>
-						</div>
-					</div>
-				</div>
-			</article>
-
-			<!-- More Case Studies -->
-			{%- assign all_projects = site.case_studies | sort: 'order' | reverse -%}
-			{%- assign total = all_projects | size -%}
-			{%- assign current_index = 0 -%}
-			{%- for item in all_projects -%}
-				{%- if item.url == page.url -%}
-					{%- assign current_index = forloop.index0 -%}
-					{%- break -%}
+					{%- endif -%}
+				</dl>
+				{%- if page.link -%}
+					<a
+						class="pill pill--light pill--small side-box__action"
+						href="{{ page.link }}"
+						target="_blank"
+						rel="noreferrer noopener"
+					>
+						{{- page.link_text | default: 'View Live Site' -}}
+						<span class="show-for-sr"> (opens in a new tab)</span></a
+					>
 				{%- endif -%}
-			{%- endfor -%}
-			{%- assign related_projects = '' | split: '' -%}
-			{%- for i in (1..3) -%}
-				{%- assign offset = current_index | plus: i | modulo: total -%}
-				{%- assign related_projects = related_projects | push: all_projects[offset] -%}
-			{%- endfor -%}
-
-			<section class="more-case-studies" aria-labelledby="more-case-studies-title">
-				<div class="row">
-					<div class="medium-12 columns">
-						<h2 class="more-case-studies__title" id="more-case-studies-title">More Case Studies</h2>
-						<div class="row case-studies__grid">
-							{%- for project in related_projects -%}
-								<div class="large-4 medium-6 small-12 columns">
-									<div class="case-studies__card">
-										<div class="case-studies__image-wrap">
-											<img
-												loading="lazy"
-												width="600"
-												height="400"
-												class="case-studies__image wp-post-image"
-												alt="Screenshot of {{ project.title | escape }}"
-												decoding="async"
-												src="{{ project.thumbnail | relative_url }}"
-											>
-										</div>
-										<div class="case-studies__card-body">
-											<p class="case-studies__item-title">
-												<a
-													class="case-studies__title-link"
-													href="{{ project.url | relative_url }}"
-												>
-													{{- project.title -}}
-												</a>
-												{%- if project.year -%}
-													<span class="case-studies__year">{{ project.year }}</span>
-												{%- endif -%}
-											</p>
-											{%- if project.tech -%}
-												<ul class="case-studies__tags" aria-label="Technologies used">
-													{%- for tag in project.tech -%}
-														<li class="case-studies__tag">{{ tag }}</li>
-													{%- endfor -%}
-												</ul>
-											{%- endif -%}
-											<span class="case-studies__cta-hint" aria-hidden="true"
-												>View case study</span
-											>
-										</div>
-									</div>
-								</div>
-							{%- endfor -%}
-						</div>
-					</div>
-				</div>
 			</section>
-		</main>
+
+			{%- include on-this-page.html content=body variant="box" -%}
+
+			{%- if page.team -%}
+				<section class="side-box" aria-labelledby="team-title">
+					<h2 class="side-box__title" id="team-title">Team</h2>
+					<ul class="team-list">
+						{%- for member in page.team -%}
+							<li class="team-list__member{% if member.name == 'Blake Cerecero' %} team-list__member--me{% endif %}">
+								<span class="team-list__name">{{ member.name }}</span>
+								{%- if member.role -%}
+									<span class="team-list__role">{{ member.role }}</span>
+								{%- endif -%}
+							</li>
+						{%- endfor -%}
+					</ul>
+				</section>
+			{%- endif -%}
+		</aside>
 	</div>
 </div>
+
+{%- comment -%}
+	The next three case studies by `order`, wrapping around at the end.
+{%- endcomment -%}
+{%- assign all_projects = site.case_studies | sort: 'order' | reverse -%}
+{%- assign total = all_projects | size -%}
+{%- assign current_index = 0 -%}
+{%- for item in all_projects -%}
+	{%- if item.url == page.url -%}
+		{%- assign current_index = forloop.index0 -%}
+		{%- break -%}
+	{%- endif -%}
+{%- endfor -%}
+<section class="keep-reading" aria-labelledby="more-case-studies-title">
+	<div class="keep-reading__inner">
+		<header class="section-head section-head--night">
+			<p class="section-head__eyebrow">Keep exploring</p>
+			<h2 class="section-head__title" id="more-case-studies-title">More Case Studies</h2>
+		</header>
+		<ul class="keep-reading__grid">
+			{%- for i in (1..3) -%}
+				{%- assign offset = current_index | plus: i | modulo: total -%}
+				{%- assign next_item = all_projects[offset] -%}
+				<li>{%- include work-card.html item=next_item size="grid" tone="night" tags=3 -%}</li>
+			{%- endfor -%}
+		</ul>
+	</div>
+</section>

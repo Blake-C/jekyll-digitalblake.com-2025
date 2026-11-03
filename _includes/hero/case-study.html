@@ -1,0 +1,60 @@
+{%- comment -%}
+	A case study's title area in the sky. The role is the one listed for Blake in
+	`team`, so it needs no field of its own; without a match it is left out, and
+	without `agency` so is "Built at".
+{%- endcomment -%}
+{%- assign my_role = '' -%}
+{%- for member in page.team -%}
+	{%- if member.name == 'Blake Cerecero' -%}{%- assign my_role = member.role -%}{%- endif -%}
+{%- endfor -%}
+<div class="article-hero">
+	<div class="article-hero__inner">
+		<p class="article-hero__back">
+			<a class="arrow-link" href="{{ '/case-studies/' | relative_url }}"
+				><span aria-hidden="true">← </span>All Case Studies</a
+			>
+		</p>
+		{%- if page.year or page.agency or my_role != '' -%}
+			<p class="article-hero__meta">
+				{%- if page.year -%}
+					<span class="article-hero__category">{{ page.year }}</span>
+				{%- endif -%}
+				{%- if page.agency or my_role != '' -%}
+					<span class="article-hero__dates">
+						{%- if page.agency -%}Built at {{ page.agency }}{%- endif -%}
+						{%- if page.agency and my_role != '' %} · {% endif -%}
+						{{- my_role -}}
+					</span>
+				{%- endif -%}
+			</p>
+		{%- endif -%}
+		<h1 class="article-hero__title">{{ page.title | escape }}</h1>
+		{%- if page.description -%}
+			<p class="article-hero__dek">{{ page.description }}</p>
+		{%- endif -%}
+		{%- if page.link -%}
+			<p class="article-hero__actions">
+				<a class="pill pill--dark" href="{{ page.link }}" target="_blank" rel="noreferrer noopener">
+					{{- page.link_text | default: 'View Live Site' -}}
+					<span class="show-for-sr"> (opens in a new tab)</span></a
+				>
+			</p>
+		{%- endif -%}
+	</div>
+	{%- if page.hero_image -%}
+		<div class="article-hero__media">
+			<div class="article-hero__frame">
+				<img
+					class="article-hero__img article-hero__img--work"
+					src="{{ page.hero_image | relative_url }}"
+					alt="Screenshot of {{ page.title | escape }}"
+					width="1200"
+					height="800"
+					fetchpriority="high"
+					loading="eager"
+					decoding="async"
+				>
+			</div>
+		</div>
+	{%- endif -%}
+</div>

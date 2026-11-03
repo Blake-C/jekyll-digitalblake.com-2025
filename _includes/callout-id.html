@@ -1,0 +1,20 @@
+{%- comment -%}
+	Gives a callout heading (TL;DR, Key Takeaways) an id from its text, so "On
+	this page" can link to it. Markdown headings already have one from kramdown.
+	Liquid's assign writes to the page's scope, so the caller reads the result
+	from content_with_ids after this include.
+{%- endcomment -%}
+{%- assign content_with_ids = include.content -%}
+{%- assign callout_marker = '<h2 class="callout__title">' -%}
+{%- if content_with_ids contains callout_marker -%}
+	{%- assign callout_title = content_with_ids
+		| split: callout_marker
+		| slice: 1
+		| first
+		| split: '</h2>'
+		| first
+		| strip_html
+	-%}
+	{%- capture callout_heading -%}<h2 class="callout__title" id="{{ callout_title | slugify }}">{%- endcapture -%}
+	{%- assign content_with_ids = content_with_ids | replace_first: callout_marker, callout_heading -%}
+{%- endif -%}

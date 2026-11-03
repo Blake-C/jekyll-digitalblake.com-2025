@@ -1,0 +1,13 @@
+{%- comment -%}
+	The earliest and latest year across include.items, whose `year` is either
+	"2021" or a range like "2021 to 2022". Sets year_min and year_max for the
+	caller, since Liquid's assign writes to the page's scope.
+{%- endcomment -%}
+{%- assign year_min = 9999 -%}
+{%- assign year_max = 0 -%}
+{%- for item in include.items -%}
+	{%- assign first_year = item.year | slice: 0, 4 | plus: 0 -%}
+	{%- assign last_year = item.year | slice: -4, 4 | plus: 0 -%}
+	{%- if first_year < year_min -%}{%- assign year_min = first_year -%}{%- endif -%}
+	{%- if last_year > year_max -%}{%- assign year_max = last_year -%}{%- endif -%}
+{%- endfor -%}

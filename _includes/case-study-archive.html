@@ -1,0 +1,23 @@
+{%- assign ordered = site.case_studies | sort: 'order' | reverse -%}
+{%- assign others = ordered | where_exp: 'item', 'item.featured != true' -%}
+{%- include year-range.html items=others -%}
+{%- assign newest = year_max -%}
+{%- assign oldest = year_min -%}
+<section class="work-archive" aria-labelledby="work-archive-title">
+	<div class="work-archive__inner">
+		<div class="work-archive__head">
+			<header class="section-head section-head--night">
+				<p class="section-head__eyebrow">Archive</p>
+				<h2 class="section-head__title" id="work-archive-title">Additional Case Studies</h2>
+			</header>
+			<p class="work-archive__note">
+				Agency and in-house builds from {{ oldest }} to {{ newest }}, newest first.
+			</p>
+		</div>
+		<ul class="work-archive__grid">
+			{%- for item in others -%}
+				<li>{%- include work-card.html item=item size="grid" tone="night" tags=3 -%}</li>
+			{%- endfor -%}
+		</ul>
+	</div>
+</section>

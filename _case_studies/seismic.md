@@ -4,6 +4,16 @@ featured: true
 order: 140
 year: '2022 to 2025'
 meta_tech: ['WordPress', 'Sitecore']
+# Every number here appears in the body below.
+stats:
+    - value: '1,000'
+      label: 'pages on the rebuilt WordPress site'
+    - value: '50%'
+      label: 'more site visitors in the first year after the 2022 launch'
+    - value: '1 to 2s'
+      label: 'page loads on Sitecore, down from 2 to 3s on WordPress'
+    - value: '20+'
+      label: 'people on the cross-functional team'
 summary: 'A ground-up WordPress rebuild of seismic.com, followed by a migration to Sitecore in 2025. The 2022 launch drove a 50% traffic increase within the first year.'
 permalink: /case-studies/seismic/
 title: Seismic

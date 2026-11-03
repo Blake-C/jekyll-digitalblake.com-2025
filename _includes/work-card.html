@@ -1,11 +1,17 @@
 {%- comment -%}
 	A case study card. The title is the only link; its ::before is stretched over
 	the card, so the whole card is clickable and a screen reader hears one link.
-	include.size is "large" or "medium".
+
+	include.size: "large" or "medium" (home page), or "grid" (archive rows)
+	include.tone: "night" for the dark card; the day card is the default
+	include.home: adds meta_tech to the year and shows the summary
+	include.tags: how many entries of `tech` to show as chips, 0 for none
+	include.eager: loads the image eagerly, for a card at the top of the page
 {%- endcomment -%}
 {%- assign item = include.item -%}
+{%- assign tag_count = include.tags | default: 0 | plus: 0 -%}
 <article
-	class="work-card work-card--{{ include.size }}"
+	class="work-card work-card--{{ include.size }}{% if include.tone == 'night' %} work-card--night{% endif %}"
 	{%- if item.hero_image %}
 		data-prefetch="{{ item.hero_image | relative_url }}"
 	{% endif %}
@@ -17,21 +23,34 @@
 			alt="Screenshot of {{ item.title | escape }}"
 			width="600"
 			height="400"
-			loading="lazy"
+			loading="{% if include.eager %}eager{% else %}lazy{% endif %}"
 			decoding="async"
 		>
 	</div>
 	<div class="work-card__body">
 		<p class="work-card__meta">
 			{{- item.year -}}
-			{%- for tech in item.meta_tech %}
-				· {{ tech -}}
-			{%- endfor -%}
+			{%- if include.home -%}
+				{%- for tech in item.meta_tech %}
+					· {{ tech -}}
+				{%- endfor -%}
+			{%- endif -%}
 		</p>
 		<h3 class="work-card__title">
 			<a class="work-card__link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
 		</h3>
-		<p class="work-card__text">{{ item.summary | default: item.description }}</p>
-		<span class="work-card__hint" aria-hidden="true">Read the case study →</span>
+		{%- if include.tone != 'night' -%}
+			<p class="work-card__text">{{ item.summary | default: item.description }}</p>
+		{%- endif -%}
+		{%- if tag_count > 0 and item.tech -%}
+			<ul class="work-card__tags" aria-label="Technologies used">
+				{%- for tech in item.tech limit: tag_count -%}
+					<li class="work-card__tag">{{ tech }}</li>
+				{%- endfor -%}
+			</ul>
+		{%- endif -%}
+		<span class="work-card__hint" aria-hidden="true">
+			{%- if include.tone == 'night' -%}View case study →{%- else -%}Read the case study →{%- endif -%}
+		</span>
 	</div>
 </article>

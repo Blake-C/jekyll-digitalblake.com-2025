@@ -1,0 +1,41 @@
+{%- comment -%}
+	The case studies archive: the title area and the featured case studies, all
+	in the sky. The year range and the platforms in the intro are read from the
+	case studies, so they stay current.
+{%- endcomment -%}
+{%- assign ordered = site.case_studies | sort: 'order' | reverse -%}
+{%- assign featured = ordered | where: 'featured', true -%}
+{%- include year-range.html items=ordered -%}
+{%- assign newest = year_max -%}
+{%- assign oldest = year_min -%}
+<div class="page-hero">
+	<div class="page-hero__inner">
+		<p class="page-hero__eyebrow">Portfolio</p>
+		<h1 class="page-hero__title">Case Studies</h1>
+		<p class="page-hero__intro">
+			Client and in-house web projects from {{ oldest }} to {{ newest }}, built on WordPress, Drupal, Sitefinity,
+			Sitecore, and Next.js.
+		</p>
+		<p class="stat-chip page-hero__stat">
+			<span class="stat-chip__value">{{ ordered.size }}</span>
+			<span class="stat-chip__label">case studies, {{ oldest }} to {{ newest }}</span>
+		</p>
+	</div>
+</div>
+
+<section class="featured-work" aria-labelledby="featured-title">
+	<div class="featured-work__inner">
+		<header class="section-head">
+			<p class="section-head__eyebrow">Selected work</p>
+			<h2 class="section-head__title" id="featured-title">Featured</h2>
+		</header>
+		<ul class="featured-work__grid">
+			{%- for item in featured -%}
+				<li>
+					{%- comment -%}The first row is the LCP, so those images load eagerly.{%- endcomment -%}
+					{%- include work-card.html item=item size="grid" tags=3 eager=true -%}
+				</li>
+			{%- endfor -%}
+		</ul>
+	</div>
+</section>

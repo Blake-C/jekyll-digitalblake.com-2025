@@ -72,4 +72,91 @@
 		line-height: 1.4667;
 		margin-top: fn.rem-calc(24);
 	}
+
+	&__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(6);
+		list-style: none;
+		margin: fn.rem-calc(18) 0 0;
+		padding: 0;
+	}
+
+	&__tag {
+		background-color: v.$day-violet-tint;
+		border-radius: v.$radius-pill;
+		color: v.$day-violet-deep;
+		font-size: fn.rem-calc(12);
+		font-weight: 600;
+		line-height: 1.3333;
+		padding: fn.rem-calc(6) fn.rem-calc(12);
+	}
+
+	// A three-up card in the archive grids.
+	&--grid {
+		border-radius: v.$radius-card;
+		display: flex;
+		flex-direction: column;
+		padding: fn.rem-calc(12);
+		width: 100%;
+
+		.work-card__body {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			padding: fn.rem-calc(24) fn.rem-calc(16) fn.rem-calc(16);
+		}
+
+		.work-card__media {
+			border-radius: v.$radius-media;
+		}
+
+		.work-card__title {
+			font-size: fn.rem-calc(24);
+			font-weight: 800;
+			line-height: 1.3333;
+		}
+
+		.work-card__text {
+			font-size: fn.rem-calc(15);
+			line-height: 1.6667;
+		}
+
+		.work-card__hint {
+			margin-top: auto;
+			padding-top: fn.rem-calc(20);
+		}
+	}
+
+	&--night {
+		backdrop-filter: none;
+		background-color: v.$glass-night;
+		border-color: v.$glass-night-border;
+		box-shadow: v.$shadow-card-night;
+		color: v.$pure-white;
+
+		.work-card__meta {
+			color: v.$accent-cyan;
+		}
+
+		.work-card__title {
+			font-size: fn.rem-calc(22);
+			font-weight: 700;
+			line-height: 1.3636;
+		}
+
+		.work-card__link {
+			color: v.$pure-white;
+		}
+
+		.work-card__tag {
+			background-color: v.$glass-night-chip;
+			border: 1px solid v.$glass-night-border;
+			color: v.$night-text;
+		}
+
+		.work-card__hint {
+			color: v.$pure-white;
+		}
+	}
 }
