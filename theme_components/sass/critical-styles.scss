@@ -31,10 +31,10 @@
 // Case study cards, which open the case studies archive and sit just below the
 // fold on the home page.
 @use 'layout/work-card';
+@use 'layout/project-card';
 // The two-column body and sidebar, which start above the fold on guides and
 // content pages.
 @use 'layout/article-layout';
-@use 'layout/coding-projects';
 @use 'layout/header';
 @use 'layout/main';
 @use 'layout/menu';

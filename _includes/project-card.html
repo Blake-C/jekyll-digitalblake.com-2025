@@ -1,13 +1,21 @@
 {%- comment -%}
-	A coding project card on the night background. include.size is "large" or
-	"medium". The link text starts with the visible word, so the accessible name
+	A coding project card. include.size is "large" or "medium" (home page) or
+	"grid", and include.tone "day" draws it for the sky; the night card is the
+	default. The link text starts with the visible word, so the accessible name
 	contains what a voice control user sees (WCAG 2.5.3, Label in Name).
 {%- endcomment -%}
 {%- assign project = include.project -%}
-<article class="project-card project-card--{{ include.size }}">
+{%- if include.tone == 'day' -%}
+	{%- assign solid_pill = 'pill--dark' -%}
+	{%- assign outline_pill = 'pill--outline-dark' -%}
+{%- else -%}
+	{%- assign solid_pill = 'pill--light' -%}
+	{%- assign outline_pill = 'pill--outline-light' -%}
+{%- endif -%}
+<article class="project-card project-card--{{ include.size }}{% if include.tone == 'day' %} project-card--day{% endif %}">
 	{%- if project.illustration -%}
 		<div class="project-card__art" aria-hidden="true">
-			{%- include project-art.html kind=project.illustration -%}
+			{%- include project-art.html kind=project.illustration lines=project.terminal -%}
 		</div>
 	{%- endif -%}
 	<div class="project-card__body">
@@ -15,11 +23,15 @@
 		<h3 class="project-card__title">{{ project.title }}</h3>
 		<p class="project-card__text">{{ project.summary | default: project.description }}</p>
 		<div class="project-card__actions">
-			<a class="pill pill--light pill--small" href="{{ project.link }}" target="_blank" rel="noreferrer noopener"
+			<a
+				class="pill {{ solid_pill }} pill--small"
+				href="{{ project.link }}"
+				target="_blank"
+				rel="noreferrer noopener"
 				>GitHub<span class="show-for-sr">: {{ project.title }} (opens in a new tab)</span></a
 			>
 			{%- if project.article -%}
-				<a class="pill pill--outline-light pill--small" href="{{ project.article | relative_url }}"
+				<a class="pill {{ outline_pill }} pill--small" href="{{ project.article | relative_url }}"
 					>Write-up<span class="show-for-sr">: {{ project.title }}</span><span aria-hidden="true"> →</span></a
 				>
 			{%- endif -%}

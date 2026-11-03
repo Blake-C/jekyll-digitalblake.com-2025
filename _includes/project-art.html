@@ -1,14 +1,15 @@
 {%- comment -%}
-	Decorative drawings for project cards. include.kind is "terminal" or "popup".
+	Decorative drawings for project cards. include.kind is "terminal" or "popup";
+	a terminal shows include.lines, the project's `terminal` front matter.
 {%- endcomment -%}
 {%- if include.kind == 'terminal' -%}
 	<div class="terminal">
 		<span class="terminal__dots"></span>
-		<pre class="terminal__code">$ docker compose up
-
-✔  php
-✔  nginx
-✔  mariadb</pre>
+		<div class="terminal__code">
+			{%- for line in include.lines -%}
+				<span class="terminal__line">{{ line }}</span>
+			{%- endfor -%}
+		</div>
 	</div>
 {%- elsif include.kind == 'popup' -%}
 	<div class="popup-art">

@@ -1,0 +1,31 @@
+{%- comment -%}
+	The coding projects page: the title area and the featured projects, in the
+	sky.
+{%- endcomment -%}
+{%- assign featured = site.coding_projects | where: 'featured', true -%}
+{%- assign years = site.coding_projects | map: 'year' | sort -%}
+<div class="page-hero">
+	<div class="page-hero__inner">
+		<p class="page-hero__eyebrow">Open source</p>
+		<h1 class="page-hero__title">Coding Projects</h1>
+		<p class="page-hero__intro">Public repos and tools on GitHub.</p>
+		<p class="stat-chip page-hero__stat">
+			<span class="stat-chip__value">{{ site.coding_projects.size }}</span>
+			<span class="stat-chip__label">projects, {{ years.first }} to {{ years.last }}</span>
+		</p>
+	</div>
+</div>
+
+<section class="featured-work" aria-labelledby="featured-projects-title">
+	<div class="featured-work__inner">
+		<header class="section-head">
+			<p class="section-head__eyebrow">Featured</p>
+			<h2 class="section-head__title" id="featured-projects-title">Production Work</h2>
+		</header>
+		<ul class="featured-work__grid">
+			{%- for project in featured -%}
+				<li>{%- include project-card.html project=project size="grid" tone="day" -%}</li>
+			{%- endfor -%}
+		</ul>
+	</div>
+</section>

@@ -1,0 +1,31 @@
+{%- comment -%}
+	A coding project as a wide row on the night background, with a tile showing
+	its language.
+{%- endcomment -%}
+{%- assign project = include.project -%}
+{%- case project.language -%}
+	{%- when 'TypeScript' -%}
+		{%- assign abbr = 'TS' -%}
+	{%- when 'JavaScript' -%}
+		{%- assign abbr = 'JS' -%}
+	{%- else -%}
+		{%- assign abbr = project.language | slice: 0, 3 -%}
+{%- endcase -%}
+<article class="project-row">
+	<span class="project-row__tile" aria-hidden="true">{{ abbr }}</span>
+	<div class="project-row__body">
+		<p class="project-row__meta">{{ project.language }} · {{ project.status }} · {{ project.year }}</p>
+		<h3 class="project-row__title">{{ project.title }}</h3>
+		<p class="project-row__text">{{ project.summary | default: project.description }}</p>
+	</div>
+	<div class="project-row__actions">
+		<a class="pill pill--light pill--small" href="{{ project.link }}" target="_blank" rel="noreferrer noopener"
+			>GitHub<span class="show-for-sr">: {{ project.title }} (opens in a new tab)</span></a
+		>
+		{%- if project.article -%}
+			<a class="pill pill--outline-light pill--small" href="{{ project.article | relative_url }}"
+				>Write-up<span class="show-for-sr">: {{ project.title }}</span><span aria-hidden="true"> →</span></a
+			>
+		{%- endif -%}
+	</div>
+</article>

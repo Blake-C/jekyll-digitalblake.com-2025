@@ -1,3 +1,4 @@
+@use '../helpers/breakpoints' as bp;
 @use '../helpers/functions' as fn;
 @use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
@@ -47,6 +48,175 @@
 		gap: fn.rem-calc(12);
 		margin-top: fn.rem-calc(25);
 	}
+
+	// A three-up card in a grid.
+	&--grid {
+		border-radius: v.$radius-card;
+		display: flex;
+		flex-direction: column;
+		padding: fn.rem-calc(12);
+		width: 100%;
+
+		.project-card__body {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			padding: fn.rem-calc(24) fn.rem-calc(16) fn.rem-calc(16);
+		}
+
+		.project-card__title {
+			font-size: fn.rem-calc(24);
+			font-weight: 800;
+			line-height: 1.3333;
+		}
+
+		.project-card__text {
+			font-size: fn.rem-calc(15);
+			line-height: 1.6667;
+		}
+
+		.project-card__actions {
+			margin-top: auto;
+			padding-top: fn.rem-calc(20);
+		}
+
+		.terminal {
+			min-height: 0;
+		}
+	}
+
+	&--day {
+		backdrop-filter: blur(fn.rem-calc(24));
+		background-color: v.$glass-day;
+		border-color: v.$glass-day-border;
+		box-shadow: v.$shadow-card-day;
+
+		.project-card__meta {
+			color: v.$day-violet;
+		}
+
+		.project-card__title {
+			color: v.$day-ink;
+		}
+
+		.project-card__text {
+			color: v.$day-ink-soft;
+		}
+	}
+}
+
+// The non-featured projects as wide rows on the night background.
+.project-archive {
+	padding: fn.rem-calc(40) 0 fn.rem-calc(60);
+
+	@include bp.breakpoint(large) {
+		padding-top: fn.rem-calc(80);
+	}
+
+	&__inner {
+		@include mx.content-frame;
+	}
+
+	&__list {
+		display: grid;
+		gap: fn.rem-calc(24);
+		list-style: none;
+		margin: fn.rem-calc(32) 0 0;
+		padding: 0;
+	}
+
+	&__profile {
+		align-items: center;
+		background-color: v.$glass-night-panel;
+		border: 1px solid v.$glass-night-border;
+		border-radius: fn.rem-calc(20);
+		color: v.$night-text;
+		display: flex;
+		flex-wrap: wrap;
+		font-size: fn.rem-calc(15);
+		font-weight: 600;
+		gap: fn.rem-calc(12) fn.rem-calc(24);
+		justify-content: space-between;
+		margin: fn.rem-calc(24) 0 0;
+		padding: fn.rem-calc(20) fn.rem-calc(24);
+	}
+}
+
+.project-row {
+	background-color: v.$glass-night;
+	border: 1px solid v.$glass-night-border;
+	border-radius: v.$radius-card;
+	box-shadow: v.$shadow-card-night;
+	display: grid;
+	gap: fn.rem-calc(16) fn.rem-calc(24);
+	grid-template-columns: fn.rem-calc(56) minmax(0, 1fr);
+	padding: fn.rem-calc(24);
+
+	@include bp.breakpoint(large) {
+		align-items: center;
+		grid-template-columns: fn.rem-calc(72) minmax(0, 1fr) auto;
+		padding: fn.rem-calc(32);
+	}
+
+	&__tile {
+		align-items: center;
+		align-self: start;
+		background: v.$tile-gradient;
+		border-radius: fn.rem-calc(16);
+		color: v.$pure-white;
+		display: flex;
+		font-size: fn.rem-calc(15);
+		font-weight: 800;
+		height: fn.rem-calc(56);
+		justify-content: center;
+		width: fn.rem-calc(56);
+
+		@include bp.breakpoint(large) {
+			font-size: fn.rem-calc(18);
+			height: fn.rem-calc(72);
+			width: fn.rem-calc(72);
+		}
+	}
+
+	&__meta {
+		@include mx.type(meta);
+
+		color: v.$accent-cyan;
+		margin: 0;
+	}
+
+	&__title {
+		color: v.$pure-white;
+		font-size: fn.rem-calc(22);
+		font-weight: 800;
+		line-height: 1.3636;
+		margin: fn.rem-calc(6) 0 0;
+
+		@include bp.breakpoint(large) {
+			font-size: fn.rem-calc(26);
+			line-height: 1.3077;
+		}
+	}
+
+	&__text {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(16);
+		line-height: 1.6875;
+		margin: fn.rem-calc(10) 0 0;
+		max-width: fn.rem-calc(620);
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(12);
+		grid-column: 1 / -1;
+
+		@include bp.breakpoint(large) {
+			grid-column: auto;
+			justify-content: flex-end;
+		}
+	}
 }
 
 // A terminal window drawn for a project card. Decorative.
@@ -71,8 +241,6 @@
 	}
 
 	&__code {
-		background: none;
-		border: 0;
 		color: v.$accent-cyan;
 		font-family: v.$font-family-monospace;
 		font-size: fn.rem-calc(15);
@@ -80,6 +248,13 @@
 		margin: fn.rem-calc(24) 0 0;
 		overflow: hidden;
 		padding: 0 0 0 fn.rem-calc(8);
+		white-space: pre;
+	}
+
+	// Block spans rather than one <pre>, so an empty line keeps its height.
+	&__line {
+		display: block;
+		min-height: 1.8667em;
 	}
 }
 

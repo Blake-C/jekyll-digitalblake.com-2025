@@ -3,6 +3,12 @@ title: Core WP
 featured: true
 home: true
 illustration: terminal
+terminal:
+    - '$ docker compose up'
+    - ''
+    - '✔  php'
+    - '✔  nginx'
+    - '✔  mariadb'
 summary: WordPress starter framework for Full Site Editing block themes. It runs on Docker, so every developer gets the same PHP, NGINX, and MariaDB setup.
 status: Production ready
 year: 2026
