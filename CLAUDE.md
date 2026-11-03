@@ -212,7 +212,7 @@ Code blocks keep Prism's okaidia layout, line-numbers, and toolbar plugins. `pri
 | `_case_studies/`    | Portfolio case studies: homepage cards, individual pages, and the `/case-studies/` archive          | Yes           |
 | `_coding_projects/` | Coding project cards on homepage and `/coding-projects/` archive; entries support a `featured` flag | No            |
 
-**`_case_studies/` body content is rendered as raw HTML** on each case study page — treat as trusted first-party content only. (There was once a homepage gallery modal; `_includes/case-studies.html` now renders cards that link to the individual pages, and the modal's styles were deleted in August 2026.)
+**`_case_studies/` body content is rendered as raw HTML** on each case study page — treat as trusted first-party content only. (There was once a homepage gallery modal; the cards in `_includes/work-card.html` now link to the individual pages, and the modal's styles were deleted in August 2026.)
 
 **Card fields.** Case studies and coding projects take an optional `summary`, the shorter text shown on a card, which falls back to `description`. A case study's optional `stats` (a list of `value` and `label`) fills the row of figures under its hero image, and every number in it has to appear in that case study's body. Its optional `meta_tech` lists the two technologies shown after the year on the home page card. A coding project's `home: true` puts it on the home page, and `illustration` (`terminal` or `popup`) picks the drawing in `_includes/project-art.html` shown at the top of its card. The home page shows the two case studies with the highest `order`, names the next three in the "Also" line, and counts the rest.
 
@@ -220,7 +220,7 @@ Code blocks keep Prism's okaidia layout, line-numbers, and toolbar plugins. `pri
 
 The values are sequenced newest first by the `year:` in each entry's front matter, so the two grids read as one descending timeline. A range like `2022 to 2025` sorts on its end year, and entries sharing a year keep the relative order they already had. Seismic is the one exception, held above Teleport Atlas so it leads the featured row even though Teleport Atlas is the more recent entry. Adding a case study means picking the `order` that puts it in its chronological slot and renumbering the entries below it, since the sort is on `order` and not on `year`. Case study filenames are just the slug (e.g. `teleport-atlas.md`), with no numeric prefix.
 
-`year:` is a free-text string, rendered next to the card title in both grids and in the "More Case Studies" block. It is optional in the templates, so an entry without one renders a card with no year.
+`year:` is a string, rendered as the meta line above the card title in every case study grid. It is optional in the templates, so an entry without one renders a card with no year. Write it as `2021` or `2021 to 2022`, since `_includes/year-range.html` reads the first and last four characters as the years.
 
 ### Post front matter
 
