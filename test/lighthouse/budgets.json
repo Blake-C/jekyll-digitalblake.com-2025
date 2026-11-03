@@ -3,11 +3,11 @@
 		"Thresholds for test/lighthouse/budgets.spec.mjs. cumulative-layout-shift is unitless;",
 		"every other metric is milliseconds.",
 		"",
-		"Measured across the pages below: performance 92 to 99, FCP 1205 to 2256ms, LCP 1953 to",
-		"3081ms, TBT 0 to 2ms, CLS 0 to 0.034, Speed Index 1205 to 2256ms. Ceilings sit about a",
-		"third above the observed maximum, which absorbs the container load that moves FCP by a",
-		"full second between runs. Re-measure over three runs before tightening one; every run",
-		"prints its numbers on a line starting with LH."
+		"Measured across the pages below, over three runs after the 2027 redesign: performance",
+		"92 to 99, FCP 1353 to 2257ms, LCP 2028 to 3237ms, TBT 0ms, CLS 0 to 0.027, Speed Index",
+		"1353 to 2257ms. Ceilings sit about a third above the observed maximum, which absorbs",
+		"the container load that moves FCP by a full second between runs. Re-measure over three",
+		"runs before tightening one; every run prints its numbers on a line starting with LH."
 	],
 
 	"categories": {
