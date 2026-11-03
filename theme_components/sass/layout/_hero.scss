@@ -3,12 +3,21 @@
 @use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
-// The home page introduction, in the sky.
+// The home and About introductions, in the sky. About has no case studies
+// under it, so it keeps some sky before the mountains.
 .hero {
 	padding-top: fn.rem-calc(46);
 
 	@include bp.breakpoint(large) {
 		padding-top: fn.rem-calc(114);
+	}
+
+	&--about {
+		padding-bottom: fn.rem-calc(80);
+
+		@include bp.breakpoint(large) {
+			padding-bottom: fn.rem-calc(40);
+		}
 	}
 
 	&__inner {

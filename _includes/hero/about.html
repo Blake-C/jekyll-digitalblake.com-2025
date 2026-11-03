@@ -1,0 +1,21 @@
+<div class="hero hero--about">
+	<div class="hero__inner">
+		<div class="hero__text">
+			<p class="page-hero__eyebrow">About</p>
+			<h1 class="hero__title">{{ page.title | escape }}</h1>
+			<p class="hero__role">Senior Web Developer</p>
+			<p class="hero__intro">{{ page.intro }}</p>
+			<div class="hero__actions">
+				<a class="pill pill--dark" href="{{ '/resume/' | relative_url }}">View my resume</a>
+				<a
+					class="pill pill--outline-dark"
+					href="https://www.linkedin.com/in/blakecerecero/"
+					target="_blank"
+					rel="noreferrer noopener"
+					>LinkedIn<span class="show-for-sr"> (opens in a new tab)</span></a
+				>
+			</div>
+		</div>
+		{%- include portrait.html -%}
+	</div>
+</div>

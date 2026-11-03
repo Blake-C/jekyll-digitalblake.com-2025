@@ -131,7 +131,8 @@ $hills-tile-width: fn.rem-calc(2880);
 
 // Home draws its sun and large cloud with the headshot, and its hero runs
 // taller, so the remaining decor sits lower.
-.sky--home {
+.sky--home,
+.sky--about {
 	.sky__cloud--medium {
 		@include bp.breakpoint(large) {
 			left: 48.5%;

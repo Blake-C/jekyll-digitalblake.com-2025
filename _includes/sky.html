@@ -9,10 +9,10 @@
 	<div class="sky__decor" aria-hidden="true">
 		<div class="sky__frame">
 			{%- comment -%}
-				The home page draws its sun and large cloud around the headshot, in
-				_includes/hero/home.html, so they stay centered on it.
+				The home and About pages draw their sun and large cloud around the
+				headshot, in _includes/portrait.html, so they stay centered on it.
 			{%- endcomment -%}
-			{%- unless include.hero == 'home' -%}
+			{%- unless include.hero == 'home' or include.hero == 'about' -%}
 				<span class="sun sky__sun"></span>
 				<span class="cloud sky__cloud sky__cloud--large"></span>
 			{%- endunless -%}
@@ -40,6 +40,8 @@
 			{%- include hero/case-studies.html -%}
 		{%- when 'case-study' -%}
 			{%- include hero/case-study.html -%}
+		{%- when 'about' -%}
+			{%- include hero/about.html -%}
 		{%- when 'page' -%}
 			{%- include hero/page.html -%}
 	{%- endcase -%}

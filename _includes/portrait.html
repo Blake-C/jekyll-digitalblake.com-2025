@@ -1,0 +1,27 @@
+{%- comment -%}
+	The headshot in its ring with the sun and a cloud behind it, used by the home
+	and About heroes.
+{%- endcomment -%}
+<div class="portrait hero__portrait">
+	<span class="sun portrait__sun" aria-hidden="true"></span>
+	<span class="cloud portrait__cloud" aria-hidden="true"></span>
+	<div class="portrait__frame">
+		<img
+			class="portrait__img"
+			src="{{ '/assets/images/profile-2022-v3.webp' | relative_url }}"
+			alt="Blake Cerecero, Senior Web Developer"
+			width="400"
+			height="400"
+			loading="eager"
+			decoding="async"
+		>
+	</div>
+	{%- comment -%}
+		Hidden from assistive tech because the introduction above already says
+		the same thing in full.
+	{%- endcomment -%}
+	<p class="stat-chip portrait__stat" aria-hidden="true">
+		<span class="stat-chip__value">15 yrs</span>
+		<span class="stat-chip__label">30+ CMS projects, agency and in-house</span>
+	</p>
+</div>
