@@ -1,0 +1,51 @@
+{%- comment -%}
+	The recommendations page: the title area and the featured quotes, in the sky.
+{%- endcomment -%}
+{%- assign all = site.data.recommendations -%}
+{%- assign featured = all | where: 'featured', true | sort: 'featured_order' -%}
+{%- assign newest = all | map: 'date' | sort | last | date: '%Y' -%}
+{%- assign oldest = all | map: 'date' | sort | first | date: '%Y' -%}
+<div class="page-hero">
+	<div class="page-hero__inner">
+		<p class="page-hero__eyebrow">Recommendations</p>
+		<h1 class="page-hero__title">{{ page.title | escape }}</h1>
+		<p class="page-hero__intro">{{ page.intro }}</p>
+		<p class="stat-chip page-hero__stat">
+			<span class="stat-chip__value">{{ all.size }}</span>
+			<span class="stat-chip__label">recommendations, {{ oldest }} to {{ newest }}</span>
+		</p>
+	</div>
+</div>
+
+<section class="featured-quotes" aria-labelledby="featured-quotes-title">
+	<div class="featured-quotes__inner">
+		<h2 class="section-head__eyebrow featured-quotes__title" id="featured-quotes-title">Featured</h2>
+		<ul class="featured-quotes__grid">
+			{%- for person in featured -%}
+				<li>
+					<figure class="quote-tile">
+						<span class="quote-tile__mark" aria-hidden="true">“</span>
+						<blockquote class="quote-tile__text">
+							<p>{{ person.excerpt }}</p>
+						</blockquote>
+						<figcaption class="person person--small person--day">
+							{%- include avatar.html person=person size="small" -%}
+							<span class="person__text">
+								<a
+									class="person__name"
+									href="{{ person.linkedin }}"
+									target="_blank"
+									rel="noreferrer noopener"
+								>
+									{{- person.name -}}
+									<span class="show-for-sr"> (opens in a new tab)</span></a
+								>
+								<span class="person__role">{{ person.role }} · {{ person.company }}</span>
+							</span>
+						</figcaption>
+					</figure>
+				</li>
+			{%- endfor -%}
+		</ul>
+	</div>
+</section>

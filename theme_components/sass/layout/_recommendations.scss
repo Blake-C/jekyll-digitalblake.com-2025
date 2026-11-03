@@ -1,142 +1,103 @@
 @use '../helpers/breakpoints' as bp;
 @use '../helpers/cards';
 @use '../helpers/functions' as fn;
+@use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
-.home-page {
-	.recommendations {
-		background: v.$accent-1;
+// The featured quotes on /recommendations/, in the sky.
+.featured-quotes {
+	padding: fn.rem-calc(40) 0 fn.rem-calc(8);
+
+	&__inner {
+		@include mx.content-frame;
+	}
+
+	&__grid {
+		@include mx.tile-grid;
+
+		margin: fn.rem-calc(16) 0 0;
 	}
 }
 
-.recommendations {
-	background: v.$primary;
-	color: v.$white;
-	padding-bottom: fn.rem-calc(80);
-	padding-top: fn.rem-calc(80);
+.quote-tile {
+	backdrop-filter: blur(fn.rem-calc(24));
+	background-color: v.$glass-day;
+	border: 1px solid v.$glass-day-border;
+	border-radius: v.$radius-card;
+	box-shadow: v.$shadow-card-day;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: fn.rem-calc(24) fn.rem-calc(28) fn.rem-calc(28);
+	width: 100%;
 
-	&__title {
-		font-size: fn.rem-calc(16);
-		font-weight: 900;
-		letter-spacing: 4.8px;
-		line-height: 1.8;
-		margin-bottom: fn.rem-calc(48);
-		text-align: center;
-		text-transform: uppercase;
-
-		@include bp.breakpoint(medium) {
-			font-size: fn.rem-calc(30);
-		}
-	}
-
-	// Italic reaches &__role, which sets no font-style of its own.
-	&__card {
-		background: rgba(v.$pure-white, 0.06);
-		border: 1px solid rgba(v.$pure-white, 0.12);
-		border-radius: 10px;
-		display: flex;
-		flex-direction: column;
-		font-style: italic;
-		justify-content: space-between;
-		margin: 0 0 fn.rem-calc(24);
-		padding: fn.rem-calc(28) fn.rem-calc(24);
-
-		@include bp.breakpoint(large) {
-			height: 100%;
-			margin-bottom: 0;
-		}
-	}
-
-	&__quote {
-		font-size: fn.rem-calc(16);
-		font-style: italic;
-		font-weight: 400;
-		line-height: 1.7;
-		margin: 0 0 fn.rem-calc(20);
-	}
-
-	&__attribution {
-		align-items: center;
-		display: flex;
-		gap: fn.rem-calc(12);
-	}
-
-	&__avatar {
-		border-radius: 50%;
+	&__mark {
+		color: v.$accent-pink;
 		display: block;
-		flex-shrink: 0;
-		height: fn.rem-calc(42);
-		object-fit: cover;
-		object-position: center top;
-		width: fn.rem-calc(42);
+		font-size: fn.rem-calc(88);
+		font-weight: 800;
+		height: fn.rem-calc(56);
+		line-height: 1;
+	}
 
-		// Stands in for a headshot. Solid fill so it reads on both the dark band
-		// and the white /recommendations/ page, which is why it carries no
-		// context-dependent styling.
-		&--initials {
-			align-items: center;
-			background: v.$accent-blue;
-			color: v.$white;
-			display: flex;
-			font-size: fn.rem-calc(14);
-			font-style: normal;
-			font-weight: 700;
-			justify-content: center;
-			letter-spacing: 0.5px;
-			line-height: 1;
+	&__text {
+		color: v.$day-ink-soft;
+		font-size: fn.rem-calc(16);
+		font-style: italic;
+		line-height: 1.6875;
+		margin: 0 0 fn.rem-calc(24);
+
+		p {
+			font: inherit;
+			margin: 0;
 		}
 	}
 
-	&__meta {
-		display: flex;
-		flex-direction: column;
-		gap: fn.rem-calc(2);
-	}
-
-	&__name {
-		font-size: fn.rem-calc(15);
-		font-style: normal;
-		font-weight: 700;
-		line-height: 1.2;
-
-		a {
-			color: inherit;
-			text-decoration: none;
-
-			&:hover,
-			&:focus-visible {
-				text-decoration: underline;
-			}
-		}
-	}
-
-	&__role {
-		font-size: fn.rem-calc(13);
-		line-height: 1.3;
-		opacity: 0.7;
-	}
-
-	&__more {
-		margin: fn.rem-calc(32) 0 0;
-		text-align: center;
-
-		a {
-			color: v.$white;
-			font-weight: 700;
-		}
+	.person {
+		margin-top: auto;
 	}
 }
 
-// The page is `wide: true`, so without a cap the intro runs the full 1160px.
-// 770px is what a paragraph measures on an article, where the sidebar narrows it.
-.recommendation-intro {
-	max-width: fn.rem-calc(770);
+// A person's name and role on the day sky.
+.person--day {
+	.person__name {
+		color: v.$day-ink;
+
+		&:hover,
+		&:focus {
+			color: v.$day-violet;
+		}
+
+		&:focus-visible {
+			outline-color: v.$day-ink;
+		}
+	}
+
+	.person__role {
+		color: v.$day-ink-muted;
+	}
 }
 
-// Full recommendations on /recommendations/. Shares the attribution classes with the
-// card band above, on a light background instead of the dark one.
-// A grid rather than CSS multi-column, because multi-column fills each column top
-// to bottom, putting the oldest recommendations at the top of columns two and three.
+.recommendation-wall-head {
+	align-items: flex-end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: fn.rem-calc(8) fn.rem-calc(24);
+	justify-content: space-between;
+	margin-bottom: fn.rem-calc(32);
+
+	.article-body &__note {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(14);
+		line-height: 1.5714;
+		margin: 0 0 fn.rem-calc(6);
+		max-width: fn.rem-calc(300);
+	}
+}
+
+// Every recommendation in full. A grid rather than CSS multi-column, because
+// multi-column fills each column top to bottom, putting the oldest
+// recommendations at the top of column two.
 .recommendation-wall {
 	display: grid;
 	gap: fn.rem-calc(24);
@@ -149,70 +110,82 @@
 		grid-template-columns: repeat(2, 1fr);
 	}
 
-	@include bp.breakpoint(large) {
-		grid-template-columns: repeat(3, 1fr);
-	}
-
 	&__item {
 		display: flex;
 	}
 
-	// Lift and shadow match .case-studies__card. That card also scales on hover,
-	// which is skipped here because these are mostly body copy and magnifying the
-	// type is distracting.
 	&__card {
 		@include cards.clickable('.recommendation-wall__expand');
 
-		background: v.$surface-tint;
-		border: 1px solid v.$border-gray;
-		border-radius: 10px;
+		background-color: v.$glass-night;
+		border: 1px solid v.$glass-night-border;
+		border-radius: v.$radius-card;
+		box-shadow: v.$shadow-card-night;
 		display: flex;
 		flex-direction: column;
 		margin: 0;
-		padding: fn.rem-calc(24);
-		transition:
-			border-color 0.2s ease,
-			box-shadow 0.2s ease,
-			transform 0.2s ease;
+		padding: fn.rem-calc(24) fn.rem-calc(24) fn.rem-calc(20);
 		width: 100%;
-
-		&:hover,
-		&:focus-within {
-			border-color: v.$medium-gray;
-			box-shadow: 0 24px 18px -18px rgba(0, 0, 0, 0.18);
-			transform: translateY(-4px);
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			transition: none;
-
-			&:hover,
-			&:focus-within {
-				transform: none;
-			}
-		}
 	}
 
 	&__attribution {
 		align-items: center;
 		display: flex;
 		gap: fn.rem-calc(12);
-		margin-bottom: fn.rem-calc(16);
+		margin-bottom: fn.rem-calc(18);
+	}
+
+	&__person {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	&__name {
+		font-size: fn.rem-calc(15);
+		font-style: normal;
+		font-weight: 700;
+		line-height: 1.4;
 	}
 
 	// Lifted above the expand button's stretched ::before so the LinkedIn link
 	// still takes the click instead of opening the modal.
-	.recommendations__name a {
+	&__link {
+		color: v.$pure-white;
 		position: relative;
+		text-decoration: none;
 		z-index: 2;
+
+		&:hover,
+		&:focus-visible {
+			color: v.$accent-cyan;
+			text-decoration: underline;
+		}
+	}
+
+	&__role {
+		color: v.$night-text-muted;
+		font-size: fn.rem-calc(12);
+		line-height: 1.5;
+	}
+
+	&__date {
+		@include mx.type(meta);
+
+		align-self: flex-start;
+		color: v.$accent-cyan;
+		flex: none;
 	}
 
 	&__quote {
-		font-size: fn.rem-calc(16);
+		color: v.$night-text;
+		font-size: fn.rem-calc(15);
 		line-height: 1.7;
 		margin: 0;
 
 		p {
+			font: inherit;
 			margin: 0 0 fn.rem-calc(16);
 
 			&:last-child {
@@ -239,18 +212,22 @@
 	&__expand {
 		background: none;
 		border: 0;
-		color: v.$accent-1;
+		color: v.$pure-white;
 		cursor: pointer;
 		display: none;
 		font-family: inherit;
-		font-size: fn.rem-calc(14);
+		font-size: fn.rem-calc(13);
 		font-weight: 700;
 		margin-top: auto;
-		padding: fn.rem-calc(16) 0 0;
+		padding: fn.rem-calc(20) 0 0;
 		text-align: left;
 
 		.has-js & {
 			display: block;
+		}
+
+		&::after {
+			content: ' →';
 		}
 	}
 }
@@ -279,7 +256,7 @@
 	}
 
 	&::backdrop {
-		background: rgba(v.$primary, 0.7);
+		background: rgb(13 11 38 / 75%);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -297,9 +274,11 @@
 	}
 
 	&__panel {
-		background: v.$white;
-		border-radius: 10px;
-		border-top: 3px solid v.$blue;
+		background: v.$night-gradient;
+		border: 1px solid v.$glass-night-border;
+		border-radius: v.$radius-card;
+		box-shadow: v.$shadow-card-night;
+		color: v.$night-text;
 		display: flex;
 		flex-direction: column;
 		max-height: 100%;
@@ -317,12 +296,9 @@
 		}
 
 		// has-more-below is toggled in theme_components/js/modules/_recommendation-modal.js.
-		// The white layer fades the text out, the dark one over it reads as the
-		// shadow of an edge the rest of the quote sits under.
+		// Fades the text out at the bottom edge while more of the quote is below.
 		&::after {
-			background:
-				linear-gradient(to top, rgba(v.$black, 0.32) 0%, rgba(v.$black, 0.1) 40%, rgba(v.$black, 0) 100%),
-				linear-gradient(to top, v.$white 15%, rgba(v.$white, 0) 100%);
+			background: linear-gradient(to top, v.$night-end 15%, rgb(42 36 112 / 0%) 100%);
 			bottom: 0;
 			content: '';
 			height: fn.rem-calc(48);
@@ -343,7 +319,7 @@
 	// quote scrolls. padding-right clears the absolutely positioned close button,
 	// which is first in the DOM so tab order runs close, attribution, quote.
 	&__header {
-		border-bottom: 1px solid v.$border-gray;
+		border-bottom: 1px solid v.$glass-night-border;
 		flex: none;
 		margin-bottom: fn.rem-calc(20);
 		padding-bottom: fn.rem-calc(20);
@@ -351,13 +327,8 @@
 		position: relative;
 	}
 
-	&__person {
-		.recommendation-wall__attribution {
-			align-items: center;
-			display: flex;
-			gap: fn.rem-calc(12);
-			margin-bottom: 0;
-		}
+	&__person .recommendation-wall__attribution {
+		margin-bottom: 0;
 	}
 
 	// min-height is what makes this scroll. As a flex item it defaults to
@@ -374,25 +345,15 @@
 
 		.recommendation-wall__quote {
 			font-size: fn.rem-calc(16);
-			line-height: 1.7;
-			margin: 0;
-
-			p {
-				margin: 0 0 fn.rem-calc(16);
-
-				&:last-child {
-					margin-bottom: 0;
-				}
-			}
 		}
 	}
 
 	&__close {
 		align-items: center;
-		background: v.$surface-tint;
-		border: 1px solid v.$border-gray;
+		background: transparent;
+		border: 1.5px solid v.$pure-white;
 		border-radius: 50%;
-		color: v.$black;
+		color: v.$pure-white;
 		cursor: pointer;
 		display: flex;
 		height: fn.rem-calc(36);
@@ -400,7 +361,6 @@
 		position: absolute;
 		right: 0;
 		top: 0;
-		transition: background 0.2s;
 		width: fn.rem-calc(36);
 
 		&::before {
@@ -410,11 +370,11 @@
 		}
 
 		&:hover {
-			background: v.$light-gray;
+			background-color: v.$glass-night-chip;
 		}
 
 		&:focus-visible {
-			outline: 2px solid v.$accent-2;
+			outline: 2px solid v.$accent-cyan;
 			outline-offset: 2px;
 		}
 	}
@@ -424,6 +384,7 @@
 	from {
 		opacity: 0;
 	}
+
 	to {
 		opacity: 1;
 	}
@@ -433,6 +394,7 @@
 	from {
 		opacity: 1;
 	}
+
 	to {
 		opacity: 0;
 	}
@@ -442,6 +404,7 @@
 	from {
 		transform: translateY(12px);
 	}
+
 	to {
 		transform: translateY(0);
 	}

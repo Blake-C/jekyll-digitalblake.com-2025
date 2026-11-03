@@ -12,22 +12,26 @@
 		<li class="recommendation-wall__item">
 			<figure class="recommendation-wall__card">
 				<figcaption class="recommendation-wall__attribution">
-					{%- include recommendation-avatar.html recommendation=recommendation -%}
-					<div class="recommendations__meta">
-						<cite class="recommendations__name"
-							><a href="{{ recommendation.linkedin }}" target="_blank" rel="noopener">
+					{%- include avatar.html person=recommendation size="small" -%}
+					<span class="recommendation-wall__person">
+						<cite class="recommendation-wall__name"
+							><a
+								class="recommendation-wall__link"
+								href="{{ recommendation.linkedin }}"
+								target="_blank"
+								rel="noreferrer noopener"
+							>
 								{{- recommendation.name -}}
-							</a></cite
+								<span class="show-for-sr"> (opens in a new tab)</span></a
+							></cite
 						>
-						<span class="recommendations__role">
+						<span class="recommendation-wall__role">
 							{{- recommendation.role }} &middot; {{ recommendation.company -}}
 						</span>
-						<span class="recommendations__role"
-							><time datetime="{{ recommendation.date | date: '%Y-%m-%d' }}">
-								{{- recommendation.date | date: '%B %-d, %Y' -}}
-							</time></span
-						>
-					</div>
+					</span>
+					<time class="recommendation-wall__date" datetime="{{ recommendation.date | date: '%Y-%m-%d' }}">
+						{{- recommendation.date | date: '%b %Y' -}}
+					</time>
 				</figcaption>
 				<blockquote class="recommendation-wall__quote">
 					{%- for paragraph in recommendation.quote -%}

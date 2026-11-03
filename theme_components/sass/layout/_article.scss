@@ -309,7 +309,7 @@
 		margin: fn.rem-calc(32) 0;
 	}
 
-	figcaption {
+	figcaption:not([class]) {
 		color: v.$night-text-muted;
 		font-size: fn.rem-calc(14);
 		line-height: 1.5714;
