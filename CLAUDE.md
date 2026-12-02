@@ -201,6 +201,8 @@ Every pager link is a real `href` ending in `#all-posts`, so without JavaScript 
 
 "On this page" comes from `_includes/on-this-page.html`, which splits the rendered content on `<h2` and lists every heading with an `id`. kramdown gives Markdown headings one; a callout's `<h2 class="callout__title">` has none, so the layout adds one from its text (`TL;DR` becomes `tl-dr`). The include renders a sidebar panel shown from the large breakpoint and a collapsed `<details>` shown below it, and only one is displayed at a time. The author card reads `name`, `jobTitle`, `location`, and `avatar` from `_data/authors.yml`.
 
+The sidebar panel is the last item in the aside on posts, case studies, and content pages, and it sticks to the top of the window while the article scrolls. The aside is stretched to the height of the article, which releases the panel when the article ends, and it is a flex column because a sticky grid item is held to its own grid area. `_sticky-toc.js` adds `toc--sticky` only when the whole panel fits in the window, so a list taller than the screen scrolls with the page. Anything placed after the panel in the aside would sit under it once it sticks.
+
 Code blocks keep Prism's okaidia layout, line-numbers, and toolbar plugins. `prism-styles.scss` replaces the colors with the 2027 palette, each at least 4.5:1 on the panel, and turns the toolbar into an always-visible header bar with the language on the left and Copy on the right, with no fade. `pre.line-numbers` sets its own left padding again because the panel's padding shorthand replaces the plugin's, which is where the gutter sits.
 
 ### Content collections

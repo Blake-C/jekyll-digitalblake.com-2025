@@ -4,7 +4,7 @@
 @use '../helpers/variables' as v;
 
 // A post on the night background: the body, and beside it from the large
-// breakpoint a sidebar with "On this page", tags, and the author.
+// breakpoint a sidebar with "On this page" last.
 .article-layout {
 	padding-top: fn.rem-calc(24);
 
@@ -40,10 +40,18 @@
 		min-width: 0;
 	}
 
+	// The aside stretches to the height of the article, so the sticky "On this
+	// page" box inside it is released when the article ends. It is a flex column
+	// rather than a grid because a sticky grid item is held to its own grid area.
 	&__aside {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: fn.rem-calc(24);
 		grid-area: aside;
+
+		@include bp.breakpoint(large) {
+			align-self: stretch;
+		}
 	}
 
 	&--wide &__inner {
@@ -71,12 +79,20 @@
 // Only one is displayed at a time. Critical, because the disclosure sits above
 // the body on phones and moves it when its padding arrives.
 .toc {
+	// theme_components/js/modules/_sticky-toc.js adds --sticky only when the
+	// whole box fits in the window, so a long list scrolls with the page
+	// instead of being cut off at the bottom of the screen.
 	&--box {
 		display: none;
 
 		@include bp.breakpoint(large) {
 			display: block;
 		}
+	}
+
+	&--sticky {
+		position: sticky;
+		top: fn.rem-calc(24);
 	}
 
 	&--disclosure {

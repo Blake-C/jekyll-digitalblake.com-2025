@@ -47,8 +47,6 @@ hero: page
 					</section>
 				{%- endif -%}
 
-				{%- include on-this-page.html content=body items=page.toc variant="box" -%}
-
 				{%- if page.pillar -%}
 					<nav class="side-box" aria-labelledby="other-guides-title">
 						<h2 class="side-box__title" id="other-guides-title">Other guides</h2>
@@ -70,6 +68,8 @@ hero: page
 						</p>
 					</nav>
 				{%- endif -%}
+
+				{%- include on-this-page.html content=body items=page.toc variant="box" -%}
 			</aside>
 		{%- endunless -%}
 	</div>

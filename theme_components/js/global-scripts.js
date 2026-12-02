@@ -10,6 +10,7 @@ import initReadingProgress from './modules/_reading-progress'
 import initRecommendationModal from './modules/_recommendation-modal'
 import initMotionToggle from './modules/_motion-toggle'
 import initPager from './modules/_pager'
+import initStickyToc from './modules/_sticky-toc'
 
 const hamburger = document.querySelector('.nav-hamburger')
 if (hamburger) {
@@ -31,3 +32,4 @@ initReadingProgress()
 initRecommendationModal()
 initMotionToggle()
 initPager()
+initStickyToc()
