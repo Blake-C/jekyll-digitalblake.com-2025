@@ -62,6 +62,24 @@ pre[class*='language-'].line-numbers {
 		overflow-x: auto;
 		padding-right: fn.rem-calc(24);
 		position: static;
+
+		&:focus-visible {
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: -2px;
+		}
+	}
+
+	// Set by theme_components/js/modules/_code-scroll.js while a line runs past
+	// the right edge.
+	&.code-scroll--more::after {
+		background: linear-gradient(90deg, rgba(v.$code-panel-bottom, 0) 0%, v.$code-panel-bottom 100%);
+		bottom: 0;
+		content: '';
+		pointer-events: none;
+		position: absolute;
+		right: 0;
+		top: $code-header-height;
+		width: fn.rem-calc(56);
 	}
 }
 

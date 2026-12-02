@@ -19,8 +19,11 @@ import 'prismjs/plugins/toolbar/prism-toolbar'
 import 'prismjs/plugins/show-language/prism-show-language'
 import 'prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard'
 
+import initCodeScroll from './modules/_code-scroll'
+
 document.querySelectorAll('pre > code[class]').forEach(code => {
 	code.parentElement.classList.add('line-numbers')
 })
 
 Prism.highlightAll()
+initCodeScroll()
