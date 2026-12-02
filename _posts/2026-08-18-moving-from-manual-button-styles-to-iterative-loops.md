@@ -40,11 +40,11 @@ I ended up spending an entire evening reading all the button styles and turning 
 
 Class names come out as `.cta-{style}-{size}-{variant}`, so two styles by three sizes by nine variants is 54 class names. Each of those is emitted for all three themes, and the compiled stylesheet carries 1,548 rules that name at least one of them. A class with no icon takes 21 rules from the loop across the three themes and one with an icon takes 30. Those per-class counts do not add up to 1,548, because a single rule can list many classes at once.
 
-## Why every combination was generated
+### Why every combination was generated
 
 The site ran on WordPress, and the content and production teams picked button variations themselves as they built pages. A variation that was not already in the deployed CSS meant a dev deployment, so every combination the design system spec'd had to ship whether or not a page used it yet. The loop therefore generates all 54 classes.
 
-## Byte sizes and class usage in the archived build
+### Byte sizes and class usage in the archived build
 
 Before that version of seismic.com was replaced, I pulled down a static copy of the site, and the numbers below come from that archive.
 
@@ -60,7 +60,7 @@ Counting the markup alone undercounts, because some of these classes are applied
 
 The archive is a crawl of the public pages only, because pages behind logins and access levels were internal to Seismic and were never pulled into it, so those counts are a floor and 40 is the most that could have gone unused.
 
-## Each value goes into the class name and into the mixin
+### Each value goes into the class name and into the mixin
 
 The loop passes every value twice, using it to build a segment of the class name it is about to generate and handing the same value to the mixin, which resolves what that value means. The following example is a re-creation of what we were initially doing with our iterative loops to build out our buttons in SCSS:
 
@@ -95,11 +95,11 @@ One of the keys in `$cta-variants` is an empty string, which is the bare button 
 
 The other two names are helpers. `theme-selectors()` takes a class name, a theme, and whether that theme is the default, and returns the list of selectors that class needs for that theme. `join-selectors()` joins that list into the comma-separated string that opens the rule. `cta-variation` is the mixin that contained the styling logic, and the loop replaced the enumeration while leaving that logic where it was, so the mixin still styled the text links and back buttons from its own file.
 
-## Why the loops are nested
+### Why the loops are nested
 
 Sass has no `break` or `continue`, so skipping a combination means wrapping it in an `@if`. Nesting is what lets one `@if` cover a whole group of combinations instead of being re-tested on all 54. In the snippet above the theme loop is outermost and the variant loop is innermost, so excluding the icons from a single theme means putting the check inside the theme loop and around the variant loop, where it skips every variant for that one pass while the other themes keep generating.
 
-## Options we did not explore
+### Options we did not explore
 
 Having settled on the structure of looping over each of the variations to generate our button styles, we decided to stick on that path versus looking for other options. We were coming up on a massive redesign of the seismic.com website, which meant dropping any further work on that build system to focus on what was to come.
 
@@ -108,7 +108,7 @@ The WordPress constraint required every variation to be in the deployed CSS, tho
 - Setting the theme colors as CSS custom properties emits the structural rules once and lets each theme override a few values, so a theme costs a block of declarations instead of 487 rules, and the content team still gets every class it could apply.
 - Iterating over an explicit map of the combinations that were designed, rather than every pair the four lists produce, keeps a combination like `.cta-primary-large-small` out of the output entirely.
 
-## One copy of each icon, recolored per theme and state
+### One copy of each icon, recolored per theme and state
 
 The icons are inline SVGs embedded in the CSS as data URIs, so the whole SVG is written into the `background-image` value as text and no separate file is requested for it. Because the SVG is text at that point, the loop can substitute the colors into it before it is written out. A data URI cannot carry a bare `#`, so every hex color is escaped to `%23` before it is substituted in.
 
@@ -118,7 +118,7 @@ Keeping one copy of each icon meant that updating an icon was a change in one pl
 
 ![Callout section for the messaging of "Why Seismic?" showcasing CTA with button primary style.](/assets/uploads/2026/08/callout-section-with-cta-button.webp)
 
-## Buttons inside a section set to a different theme
+### Buttons inside a section set to a different theme
 
 Each theme is emitted three ways:
 
@@ -146,7 +146,7 @@ const STATES = ['default', 'hover', 'disabled']
 
 54 classes by three themes by three states is 486 buttons. Hover cannot be triggered from a script, so the hover column gets a `force-hover` class that the loop emits alongside `:hover`, `:focus`, and `:focus-within`.
 
-## Limitations to our dev test page
+### Limitations to our dev test page
 
 The page was a manual check, so a developer had to open it, look at 486 buttons, and notice that one of them was wrong.
 
@@ -180,7 +180,7 @@ The two rules above then win on specificity. Every selector the loop emits for `
 
 Seven URLs in the archive carry `bright-buttons`, so the color that started on one landing page ended up on the interactive content pages and on the contact pages for enablement consulting in four locales.
 
-## Communicating with the design team on consequences of over customizing buttons
+### Communicating with the design team on consequences of over customizing buttons
 
 We asked the design team to send the limits alongside the variation. When a new variation arrives with no constraints on it, the loop multiplies it out across every style, size, and theme, and that output is on every page load because the CSS was one monolithic file. One new icon is six more classes. One new theme is 17.5 KB compressed, against 214 bytes for the same color scoped to the component that needed it.
 
