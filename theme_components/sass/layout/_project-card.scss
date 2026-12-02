@@ -5,6 +5,7 @@
 
 // A coding project card on the night background.
 .project-card {
+	backdrop-filter: v.$glass-night-blur;
 	background-color: v.$glass-night;
 	border: 1px solid v.$glass-night-border;
 	border-radius: v.$radius-card-large;
@@ -127,6 +128,7 @@
 
 	&__profile {
 		align-items: center;
+		backdrop-filter: v.$glass-night-blur;
 		background-color: v.$glass-night-panel;
 		border: 1px solid v.$glass-night-border;
 		border-radius: fn.rem-calc(20);
@@ -143,6 +145,7 @@
 }
 
 .project-row {
+	backdrop-filter: v.$glass-night-blur;
 	background-color: v.$glass-night;
 	border: 1px solid v.$glass-night-border;
 	border-radius: v.$radius-card;

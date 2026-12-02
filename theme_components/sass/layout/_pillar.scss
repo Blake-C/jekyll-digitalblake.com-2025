@@ -11,6 +11,7 @@
 }
 
 .pillar-card {
+	backdrop-filter: v.$glass-night-blur;
 	background-color: v.$glass-night;
 	border: 1px solid v.$glass-night-border;
 	border-radius: v.$radius-card;

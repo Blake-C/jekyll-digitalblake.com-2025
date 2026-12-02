@@ -69,6 +69,9 @@ $glass-night-panel: rgb(255 255 255 / 6%);
 $glass-night-border: rgb(255 255 255 / 18%);
 $glass-night-divider: rgb(255 255 255 / 12%);
 $glass-night-button-border: rgb(255 255 255 / 25%);
+// Night panels blur the starfield behind them, so no star sits beside their
+// text.
+$glass-night-blur: blur(1rem);
 
 $sky-gradient: linear-gradient(180deg, #ffdce4 0%, #f6c8e4 30%, #dcc0f4 60%, #b4a6f0 100%);
 $night-start: #2b2477;

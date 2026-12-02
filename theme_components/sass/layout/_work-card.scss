@@ -129,7 +129,7 @@
 	}
 
 	&--night {
-		backdrop-filter: none;
+		backdrop-filter: v.$glass-night-blur;
 		background-color: v.$glass-night;
 		border-color: v.$glass-night-border;
 		box-shadow: v.$shadow-card-night;

@@ -118,6 +118,7 @@
 .post-tile {
 	@include cards.clickable('.post-tile__link', '.post-tile__title');
 
+	backdrop-filter: v.$glass-night-blur;
 	background-color: v.$glass-night;
 	border: 1px solid v.$glass-night-border;
 	border-radius: fn.rem-calc(20);
