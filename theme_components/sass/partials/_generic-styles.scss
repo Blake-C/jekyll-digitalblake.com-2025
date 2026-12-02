@@ -1,6 +1,8 @@
 @use '../helpers/functions' as fn;
 @use '../helpers/variables' as v;
 
+$external-link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.25 2.75h4v4M13.25 2.75 7.5 8.5'/%3E%3Cpath d='M11.75 9.5v2.25a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5v-6a1.5 1.5 0 0 1 1.5-1.5H6.5'/%3E%3C/svg%3E");
+
 body {
 	word-wrap: break-word;
 }
@@ -36,22 +38,19 @@ a {
 		text-decoration: underline;
 	}
 
-	// An arrow after any link that opens in a new tab.
+	// A box with an arrow leaving its corner, after any link that opens in a new
+	// tab. autoprefixer emits the -webkit-mask copy, so there is no hand-written
+	// prefix here.
 	&[target='_blank'] {
 		&::after {
 			background-color: currentColor;
 			content: '';
 			display: inline-block;
-			height: 0.75em;
-			margin-left: 3px;
-			// autoprefixer emits the -webkit-mask copy from this declaration, so
-			// there is no hand-written prefix here. A hand-written one is also
-			// what the alphabetical order rule fights with, since the prefix has
-			// to stay immediately above the property it prefixes.
-			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M5 2h5v5M10 2L2 10' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")
-				no-repeat center / contain;
-			vertical-align: -0.1em;
-			width: 0.75em;
+			height: 1.2em;
+			margin-left: 0.25em;
+			mask: $external-link-icon no-repeat center / contain;
+			vertical-align: -0.25em;
+			width: 1.2em;
 		}
 	}
 }
