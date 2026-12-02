@@ -3,9 +3,8 @@ layout: content-page
 title: Uses
 permalink: /uses/
 description: 'The hardware, apps, and command-line tools Blake Cerecero uses day to day, from VS Code and Claude Code to yabai, Docker, and a dotfiles-driven Mac setup.'
+intro: 'A running list of the hardware, apps, and command-line tools I reach for every day. Almost all of it is symlinked from my dotfiles and installed by a single bootstrap script when I set up a new Mac, so the setup is the same on every machine I touch.'
 ---
-
-<p>A running list of the hardware, apps, and command-line tools I reach for every day. Almost all of it is symlinked from my dotfiles and installed by a single bootstrap script when I set up a new Mac, so the setup is the same on every machine I touch.</p>
 
 ## Hardware
 

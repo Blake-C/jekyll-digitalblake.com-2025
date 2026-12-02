@@ -3,9 +3,8 @@ layout: content-page
 title: Guides
 permalink: /guides/
 description: 'In-depth guides where I collect everything I have built and learned on a topic, with links to every article in the cluster.'
+intro: 'These are my topic guides: hubs that pull together everything I have built and written on a single subject, with links into each article. Start here if you want the full picture on a topic rather than a single post.'
 ---
-
-<p>These are my topic guides: hubs that pull together everything I have built and written on a single subject, with links into each article. Start here if you want the full picture on a topic rather than a single post.</p>
 
 <ul class="pillar-cards">
 	{%- for entry in site.data.pillars -%}

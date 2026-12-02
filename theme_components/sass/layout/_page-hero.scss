@@ -75,6 +75,20 @@ $fit-word-width: 10.5;
 		}
 	}
 
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(12);
+		list-style: none;
+		margin: fn.rem-calc(24) 0 0;
+		padding: 0;
+
+		@include bp.breakpoint(large) {
+			gap: fn.rem-calc(16);
+			margin-top: fn.rem-calc(32);
+		}
+	}
+
 	&__stat {
 		display: none;
 
@@ -229,10 +243,11 @@ $fit-word-width: 10.5;
 	}
 }
 
-// The listing pages have a short hero, so the mountains rise behind its lower
-// edge and the post grid starts closer to the title.
+// These pages have a short hero, so the mountains rise behind its lower edge
+// and the content starts closer to the title.
 .sky--articles,
-.sky--archive {
+.sky--archive,
+.sky--page {
 	.hills--mountains {
 		margin-top: fn.rem-calc(-60);
 

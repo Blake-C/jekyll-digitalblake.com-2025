@@ -3,17 +3,12 @@
 @use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
-// A post's title area in the sky. --page has no image under it, so it keeps
-// some sky between its text and the mountains.
+// A post's title area in the sky.
 .article-hero {
 	padding-top: fn.rem-calc(46);
 
 	@include bp.breakpoint(large) {
 		padding-top: fn.rem-calc(76);
-	}
-
-	&--page {
-		padding-bottom: fn.rem-calc(32);
 	}
 
 	&__inner {

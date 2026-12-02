@@ -1,16 +1,19 @@
 {%- comment -%}
-	The title area of a content page. A guide (a page with `pillar`) adds a link
-	back to all guides, its article count, and its description as the intro.
-	Other pages show `intro` when they set one. id="top" is the target of a
-	guide's "Brief" link.
+	The title area of a content page, using the same `page-hero` block as the
+	other top-level heroes. A
+	guide (a page with `pillar`) adds a link back to all guides, its article
+	count, and its description as the intro. Other pages show `eyebrow` and
+	`intro` when they set them. `contact: true` adds the resume, LinkedIn, and
+	email buttons, and `links` (a list of `label` and `url`) adds a row of
+	buttons. id="top" is the target of a guide's "Brief" link.
 {%- endcomment -%}
 {%- assign intro = page.intro -%}
 {%- if page.pillar -%}
 	{%- assign intro = intro | default: page.description -%}
 	{%- assign article_count = site.posts | where: 'pillar', page.pillar | size -%}
 {%- endif -%}
-<div class="article-hero article-hero--page" id="top">
-	<div class="article-hero__inner">
+<div class="page-hero" id="top">
+	<div class="page-hero__inner">
 		{%- if page.pillar -%}
 			<p class="article-hero__back">
 				<a class="arrow-link" href="{{ '/guides/' | relative_url }}"
@@ -26,9 +29,33 @@
 		{%- elsif page.eyebrow -%}
 			<p class="page-hero__eyebrow">{{ page.eyebrow }}</p>
 		{%- endif -%}
-		<h1 class="article-hero__title">{{ page.title | escape }}</h1>
+		<h1 class="page-hero__title">{{ page.title | escape }}</h1>
 		{%- if intro -%}
-			<p class="article-hero__dek">{{ intro }}</p>
+			<p class="page-hero__intro">{{ intro }}</p>
+		{%- endif -%}
+		{%- if page.contact -%}
+			<p class="page-hero__actions">
+				<a class="pill pill--dark" href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener"
+					>Download PDF resume<span class="show-for-sr"> (opens in a new tab)</span></a
+				>
+				<a
+					class="pill pill--outline-dark"
+					href="https://www.linkedin.com/in/blakecerecero/"
+					target="_blank"
+					rel="noreferrer noopener"
+					>LinkedIn<span class="show-for-sr"> (opens in a new tab)</span></a
+				>
+				{%- include email-link.html label="Email me" class="pill pill--outline-dark" -%}
+			</p>
+		{%- endif -%}
+		{%- if page.links -%}
+			<ul class="page-hero__actions" role="list">
+				{%- for link in page.links -%}
+					<li>
+						<a class="pill pill--outline-dark" href="{{ link.url | relative_url }}">{{ link.label }}</a>
+					</li>
+				{%- endfor -%}
+			</ul>
 		{%- endif -%}
 	</div>
 </div>

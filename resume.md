@@ -4,17 +4,14 @@ title: Resume
 permalink: /resume/
 description: 'Resume of Blake Cerecero, Senior Web Developer in San Antonio, Texas: 15 years across WordPress, Drupal, Sitecore, Joomla, and Jekyll, with a focus on large CMS migrations.'
 profile_schema: true
+eyebrow: Blake Cerecero
+intro: 'Senior Web Developer based in San Antonio, Texas, with 15 years building and migrating CMS-driven sites. I lead high-stakes migrations, build custom Gutenberg blocks and API integrations, and document the workflows that let teams work on their own after launch.'
+contact: true
 ---
-
-Senior Web Developer based in San Antonio, Texas, with 15 years building and migrating CMS-driven sites. I lead high-stakes migrations, build custom Gutenberg blocks and API integrations, and document the workflows that let teams work on their own after launch.
 
 In 2026 I built [Core WP](https://github.com/Blake-C/core-wp) (a WordPress starter framework for Full Site Editing block themes), an exit-intent popup plugin for capturing leads that would leave a request-a-demo form, and a companion VS Code extension that patches five features in Claude Code's extension that didn't match how I work. On the [articles](/articles/) page you can find my thoughts on LLM writing, challenges building with Sanity and Next.js, and what to look out for when building sites that need to be WCAG conformant.
 
 I've used Claude Code across several integrations and projects, including the Teleport Atlas coding challenge, and I continue to research this tool chain. My former colleagues have written [recommendations](/recommendations/) about working with me.
-
-<p class="resume-actions">
-	<a class="pill pill--light pill--small" href="{{ site.resume_url }}" target="_blank" rel="noopener">Download PDF resume</a>
-</p>
 
 ## Technical skills
 
