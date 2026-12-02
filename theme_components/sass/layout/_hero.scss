@@ -122,10 +122,12 @@
 	}
 }
 
-// The headshot in its ring, with the sun behind it. The portrait sets no
-// z-index, so the sun's z-index of -2 places it in the sky's stacking context,
-// behind the sky decor's hills and clouds and in front of the sky gradient. The
-// cloud's z-index of -1 keeps it behind the hero text as it drifts across.
+// The headshot in its ring, with the sun behind its upper right. The sun is
+// centered off the photo so it reads as a sun in the sky behind the headshot
+// and not as a halo around it. The portrait sets no z-index, so the sun's
+// z-index of -2 places it in the sky's stacking context, behind the sky decor's
+// hills and clouds and in front of the sky gradient. The cloud's z-index of -1
+// keeps it behind the hero text as it drifts across.
 .portrait {
 	height: fn.rem-calc(240);
 	position: relative;
@@ -137,17 +139,17 @@
 	}
 
 	&__sun {
-		--halo: #{fn.rem-calc(440)};
-		--disk: #{fn.rem-calc(340)};
+		--halo: #{fn.rem-calc(320)};
+		--disk: #{fn.rem-calc(240)};
 
-		left: 50%;
-		top: 50%;
+		left: 90%;
+		top: 7%;
 		transform: translate(-50%, -50%);
 		z-index: -2;
 
 		@include bp.breakpoint(medium) {
-			--halo: #{fn.rem-calc(600)};
-			--disk: #{fn.rem-calc(460)};
+			--halo: #{fn.rem-calc(440)};
+			--disk: #{fn.rem-calc(320)};
 		}
 	}
 
