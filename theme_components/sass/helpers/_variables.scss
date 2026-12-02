@@ -22,7 +22,9 @@ $font-family-monospace: 'Consolas', 'Liberation Mono', 'Courier', monospace;
 // The bottom of the footer hills, so scrolling past the end of the page shows
 // no seam.
 $body-background: #0d0b26;
-$global-font-size: 100%;
+// Sets the font size on <html>, which scales every rem on the site, type and
+// spacing alike. Media queries are in em, which ignore it.
+$global-font-size: 93.75%;
 $global-lineheight: 1.8;
 $global-weight-normal: normal;
 $global-margin: 1rem;
@@ -111,7 +113,7 @@ $radius-card: 24px;
 $radius-stat: 20px;
 $radius-media: 16px;
 
-$content-width: 70rem; // 1120px
+$content-width: 70rem; // 1050px at the 93.75% root size
 $header-height: 4.625rem; // 30px above a 44px row
 
 // Type roles, applied with mx.type(). size and line are (mobile desktop) in px;

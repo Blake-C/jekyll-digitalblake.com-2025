@@ -11,7 +11,9 @@
  * rem-calc(2 5 1) => 0.125rem 0.3125rem 0.0625rem.
  */
 
-// The browser default the site does not override: $global-font-size is 100%.
+// 16px is the browser's default font size. Sizes are written in px from the
+// mockups and converted against it, and $global-font-size on <html> then scales
+// the result.
 $root-font-size: 16px;
 
 @function strip-unit($number) {

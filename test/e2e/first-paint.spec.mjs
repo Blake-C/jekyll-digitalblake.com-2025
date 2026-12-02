@@ -62,6 +62,10 @@ const ALLOWED = {
 			'layout/recommendations is not in critical CSS, so the quote clamp arrives late and the wall ' +
 			'renders full height at first paint. Adding it would inline about 7KB into all 200 pages to fix ' +
 			'the first paint of this one.',
+		'.hills--mountains':
+			'The featured quotes in the sky are styled by layout/recommendations too, so they render about ' +
+			'150px taller until it loads, and then the mountains below them move up. At 1280px the ' +
+			'mountains end up just inside the first screen.',
 	},
 }
 
