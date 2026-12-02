@@ -5,9 +5,6 @@ hero: article
 {%- include callout-id.html content=content -%}
 {%- assign body = content_with_ids -%}
 
-{%- assign post_author_id = page.author | default: site.author.id -%}
-{%- assign post_author = site.data.authors[post_author_id] -%}
-
 <div class="article-layout">
 	<div class="article-layout__inner">
 		{%- include on-this-page.html content=body variant="disclosure" class="article-layout__toc" -%}
@@ -35,34 +32,6 @@ hero: article
 		</article>
 
 		<aside class="article-layout__aside" aria-label="About this article">
-			{%- if post_author -%}
-				<section class="side-box side-box--author" aria-label="Author">
-					{%- if post_author.avatar -%}
-						<img
-							class="side-box__avatar"
-							src="{{ post_author.avatar | relative_url }}"
-							alt=""
-							width="56"
-							height="56"
-							loading="lazy"
-							decoding="async"
-						>
-					{%- endif -%}
-					<p class="side-box__person">
-						<a
-							class="side-box__name"
-							href="{{ '/author/' | append: post_author_id | append: '/' | relative_url }}"
-						>
-							{{- post_author.name -}}
-						</a>
-						<span class="side-box__role">
-							{{- post_author.jobTitle }} in {{ post_author.location.locality }},
-							{{ post_author.location.region -}}
-						</span>
-					</p>
-				</section>
-			{%- endif -%}
-
 			{%- if page.tags.size > 0 -%}
 				<section class="side-box" aria-labelledby="tags-title">
 					<h2 class="side-box__title" id="tags-title">Tags</h2>
