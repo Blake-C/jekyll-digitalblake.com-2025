@@ -37,8 +37,8 @@ RUN apk add --no-cache \
 ENV FONTTOOLS_VENV=/opt/fonttools
 RUN python3 -m venv "$FONTTOOLS_VENV" \
     && "$FONTTOOLS_VENV/bin/pip" install --no-cache-dir \
-        'fonttools[woff]==4.64.0' \
-        'brotli==1.1.0'
+        'fonttools[woff]==4.69.1' \
+        'brotli==1.2.1'
 ENV PATH="/opt/fonttools/bin:$PATH"
 
 # Store Corepack cache in a global path accessible to all users
