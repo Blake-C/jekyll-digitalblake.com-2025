@@ -171,10 +171,13 @@
 		margin-top: fn.rem-calc(30);
 	}
 
+	// One row from the large breakpoint, where the three items fit with room
+	// between them. Stacked below it, with the pause button first so it does not
+	// sit between the two lines of text.
 	&__credits {
 		@include mx.content-frame;
-		align-items: center;
 
+		align-items: center;
 		display: flex;
 		flex-direction: column;
 		font-size: fn.rem-calc(13);
@@ -185,12 +188,22 @@
 		text-align: center;
 		width: 100%;
 
-		@include bp.breakpoint(medium) {
-			align-items: center;
+		@include bp.breakpoint(large) {
 			flex-direction: row;
+			gap: fn.rem-calc(24);
 			justify-content: space-between;
 			padding-bottom: fn.rem-calc(40);
 			text-align: left;
+		}
+
+		.motion-toggle {
+			margin-bottom: fn.rem-calc(16);
+			order: -1;
+
+			@include bp.breakpoint(large) {
+				margin-bottom: 0;
+				order: 0;
+			}
 		}
 
 		p {
