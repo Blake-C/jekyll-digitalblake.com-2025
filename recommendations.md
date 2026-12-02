@@ -3,7 +3,6 @@ layout: content-page
 title: Colleague Recommendations
 permalink: /recommendations/
 wide: true
-no_cta: true
 hero: recommendations
 description: 'LinkedIn recommendations for Blake Cerecero from colleagues and managers at Seismic, Gray Digital Group, and Northwest Vista College, reproduced in full.'
 intro: >-

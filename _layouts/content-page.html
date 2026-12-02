@@ -21,9 +21,9 @@ hero: page
 				{{ body }}
 			</div>
 
-			{%- unless page.no_cta -%}
+			{%- if page.cta -%}
 				{%- include hire-cta.html title="Want to get in touch?" text="Connect on LinkedIn or send an email." -%}
-			{%- endunless -%}
+			{%- endif -%}
 		</article>
 
 		{%- unless page.wide -%}

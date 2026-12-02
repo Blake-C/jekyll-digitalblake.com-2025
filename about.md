@@ -6,6 +6,7 @@ description: 'Senior web developer with 15 years building fast, accessible sites
 show_recommendations: true
 profile_schema: true
 hero: about
+cta: true
 intro: >-
     In university, my plan was to major in astronomy, but after the 2008 financial crisis happened, I decided I was done taking out student loans, so I went back to Northwest Vista College and focused on Digital Media and web development. While I was there, I worked as a lab tech in the Digital Media department, where students came to me when they were stuck. In every subsequent job I've had since Vista, it's been my role to figure things out and make things work.
 glance:

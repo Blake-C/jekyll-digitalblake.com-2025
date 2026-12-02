@@ -272,7 +272,7 @@ Membership is explicit via `pillar` (not the broad tag), so tangential posts are
 
 The `/guides/` index (`guides.md`) lists every registry entry automatically — no edit needed. A guide's `toc:` list fills the "On this page" box in the sidebar (and the collapsed disclosure on phones); a `content-page` without `toc:` builds that list from its `##` headings instead, and `wide: true` drops the sidebar. The sidebar also lists the other guides. The `CollectionPage` JSON-LD and the `Guides` breadcrumb level for `/guides/*` pages are wired in `_includes/head.html` and `_includes/jsonld-breadcrumb.html`.
 
-`_layouts/content-page.html` also reads `intro` (the paragraph under the title; a guide falls back to its `description`), `eyebrow`, `glance` (a list of `label` and `value` shown as an "At a glance" box), and `no_cta` (drops the "Want to get in touch?" box).
+`_layouts/content-page.html` also reads `intro` (the paragraph under the title; a guide falls back to its `description`), `eyebrow`, `glance` (a list of `label` and `value` shown as an "At a glance" box), and `cta: true` (adds the "Want to get in touch?" box under the body, which only About sets, since on other pages it repeated the footer's links).
 
 ### Authors
 
