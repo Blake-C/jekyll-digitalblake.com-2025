@@ -7,6 +7,7 @@ modified_date: 2026-09-12 08:36:44 CDT -0500
 categories: ['Articles']
 tags: ['accessibility', 'wcag', 'testing', 'axe-core', 'automation', 'ai', 'web-development']
 image: '/assets/uploads/2026/07/testing-web-accessibility-tools-automation-and-ai-og.webp'
+thumbnail: '/assets/uploads/2026/07/testing-web-accessibility-tools-automation-and-ai.webp'
 ---
 
 <aside class="callout">

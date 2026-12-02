@@ -48,6 +48,7 @@ docker compose run --rm app pnpm run build
 
 # Individual build steps
 docker compose run --rm app pnpm run build:images      # Optimize JPG/PNG and generate WebP variants
+docker compose run --rm app pnpm run build:post-thumbnails   # Write a 640px WebP beside each post's card image (<image>-640.webp)
 docker compose run --rm app pnpm run build:image-dimensions  # Measure image sizes → _data/image_dimensions.json (for width/height injection)
 docker compose run --rm app pnpm run cache:thumbnails  # Cache YouTube thumbnails locally as WebP
 docker compose run --rm app pnpm run build:fonts       # Subset Montserrat variable TTF → WOFF2 (--emit to write)
@@ -247,9 +248,12 @@ modified_date: YYYY-MM-DD HH:MM:SS -0500 # optional
 categories: ['Category']
 tags: ['tag1', 'tag2']
 image: '/assets/uploads/YYYY/MM/filename.webp'
+thumbnail: '/assets/uploads/YYYY/MM/filename.webp' # optional, see below
 author: 'author_slug' # optional, defaults to site.author.id
 ---
 ```
+
+`image` is the social share image. Post tiles and cards show `thumbnail` when it is set and `image` otherwise, through `_includes/post-image.html`. Set `thumbnail` when `image` is a share card with the title set in it, since a tile crops the card and shows pieces of the words. The three posts that have a `thumbnail` use the photo that `script/render-article-og.mjs` rendered their share card from. When `_data/image_dimensions.json` lists the 640px copy from `build:post-thumbnails`, the include loads it and offers the full file through `srcset`. Otherwise it loads the full file.
 
 New post filenames follow the pattern `YYYY-MM-DD-slug.md`. Use the current date/time in America/Chicago (CT) for both the filename and `date` field.
 
@@ -328,7 +332,7 @@ GitHub Actions (`.github/workflows/deploy.yml`) triggers on push to `main`: inst
 
 This is **not** the supply-chain control, and the split does not weaken it. A hijacked dev package running a postinstall script is a real threat; it is handled by `minimumReleaseAge`, `blockExoticSubdeps`, and `verifyStoreIntegrity` in `pnpm-workspace.yaml`. `snyk code test` scans first-party source and stays blocking.
 
-CI does **not** run `build:images`, `build:image-dimensions`, `cache:thumbnails`, `build:fonts`, or `build:starfield` — those outputs (optimized images, the `_data/image_dimensions.json` size manifest, cached thumbnails, the subset WOFF2, the star tiles) are committed to the repo and used as-is. Regenerate and commit them locally when their inputs change. After adding or replacing images, run `build:images` then `build:image-dimensions` and commit the updated manifest so content-image `width`/`height` stay correct.
+CI does **not** run `build:images`, `build:post-thumbnails`, `build:image-dimensions`, `cache:thumbnails`, `build:fonts`, or `build:starfield`. Their outputs (optimized images, the 640px post thumbnails, the `_data/image_dimensions.json` size manifest, cached thumbnails, the subset WOFF2, the star tiles) are committed to the repo and used as-is. Regenerate and commit them locally when their inputs change. After adding or replacing images, run `build:images`, then `build:post-thumbnails`, then `build:image-dimensions`, and commit the updated manifest so content-image `width`/`height` stay correct. `build:post-thumbnails` skips a thumbnail that already exists, so a replaced post image needs its `-640.webp` deleted first. `test/content.test.mjs` fails when a post's 640px copy is missing.
 
 `build:images` and `build:fonts` are both idempotent: re-running them on unchanged inputs leaves the working tree clean. If either one reports a change you did not expect, that is a real signal, not noise. `build:images` skips any image it cannot make at least 1% smaller (JPEG re-encoding is lossy, so an in-place re-encode never converges), but always strips embedded EXIF/IPTC/XMP/ICC profiles regardless of size. `build:fonts` pins `SOURCE_DATE_EPOCH`, because fonttools otherwise stamps the current time into `head.modified` and every build emits different bytes. Do not change that epoch constant; it would rewrite the shipped WOFF2 for no reason.
 

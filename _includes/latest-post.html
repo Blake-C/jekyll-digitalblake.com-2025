@@ -3,20 +3,16 @@
 	over the card.
 {%- endcomment -%}
 {%- assign post = include.post -%}
-{%- assign dims = site.data.image_dimensions[post.image] -%}
 <article class="latest-post">
 	{%- if post.image -%}
 		<div class="latest-post__media">
-			<img
+			{%-
+				include post-image.html
+				post=post
 				class="latest-post__img"
-				src="{{ post.image | relative_url }}"
-				alt=""
-				{% if dims %}
-					width="{{ dims.width }}" height="{{ dims.height }}"
-				{% endif %}
+				sizes="(min-width: 64em) 35rem, 100vw"
 				fetchpriority="high"
-				decoding="async"
-			>
+			-%}
 		</div>
 	{%- endif -%}
 	<div class="latest-post__body">

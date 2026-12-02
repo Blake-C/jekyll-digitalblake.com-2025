@@ -4,20 +4,16 @@
 	include.brief leaves out the description and read time, for Related Posts.
 {%- endcomment -%}
 {%- assign post = include.post -%}
-{%- assign dims = site.data.image_dimensions[post.image] -%}
 <article class="post-tile">
 	{%- if post.image -%}
 		<div class="post-tile__media">
-			<img
+			{%-
+				include post-image.html
+				post=post
 				class="post-tile__img"
-				src="{{ post.image | relative_url }}"
-				alt=""
-				{% if dims %}
-					width="{{ dims.width }}" height="{{ dims.height }}"
-				{% endif %}
+				sizes="(min-width: 64em) 22rem, (min-width: 47.5em) 45vw, 6rem"
 				loading="lazy"
-				decoding="async"
-			>
+			-%}
 		</div>
 	{%- endif -%}
 	<div class="post-tile__body">

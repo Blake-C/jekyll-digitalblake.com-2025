@@ -1,0 +1,39 @@
+{%- comment -%}
+	Renders a post's card image. It uses the post's `thumbnail` when set, for
+	posts whose `image` is a share card with the title set in it, and falls back
+	to `image`. The 640px copy beside it comes from
+	script/build-post-thumbnails.mjs and is used only when
+	_data/image_dimensions.json lists both files. srcset offers the full-size file
+	for high-density screens and for slots wider than 640px. include.class,
+	include.sizes, include.loading, and include.fetchpriority are passed through to the <img>.
+
+	Spaces in a path are escaped, since srcset separates its entries with
+	whitespace.
+{%- endcomment -%}
+{%- assign card_src = include.post.thumbnail | default: include.post.image -%}
+{%- assign card_ext = card_src | split: '.' | last -%}
+{%- assign card_stem_size = card_src.size | minus: card_ext.size | minus: 1 -%}
+{%- assign card_small = card_src | slice: 0, card_stem_size | append: '-640.webp' -%}
+{%- assign card_full_dims = site.data.image_dimensions[card_src] -%}
+{%- assign card_small_dims = site.data.image_dimensions[card_small] -%}
+<img
+	class="{{ include.class }}"
+	{% if card_small_dims and card_full_dims %}
+		src="{{ card_small | relative_url | replace: ' ', '%20' }}"
+		srcset="{{ card_small | relative_url | replace: ' ', '%20' }} {{ card_small_dims.width }}w, {{ card_src | relative_url | replace: ' ', '%20' }} {{ card_full_dims.width }}w"
+		sizes="{{ include.sizes }}"
+	{% else %}
+		src="{{ card_src | relative_url }}"
+	{% endif %}
+	alt=""
+	{% if card_full_dims %}
+		width="{{ card_full_dims.width }}" height="{{ card_full_dims.height }}"
+	{% endif %}
+	{% if include.loading %}
+		loading="{{ include.loading }}"
+	{% endif %}
+	{% if include.fetchpriority %}
+		fetchpriority="{{ include.fetchpriority }}"
+	{% endif %}
+	decoding="async"
+>

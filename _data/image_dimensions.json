@@ -11,25 +11,49 @@
 		"width": 490,
 		"height": 490
 	},
+	"/assets/uploads/2018/08/adding-empty-spaces-to-macos-dock-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2018/08/adding-empty-spaces-to-macos-dock.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2018/08/docker-notes-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2018/08/docker-notes.webp": {
 		"width": 1200,
 		"height": 630
 	},
+	"/assets/uploads/2018/08/helpful-docker-shell-script-aliases-and-functions-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2018/08/helpful-docker-shell-script-aliases-and-functions.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2018/08/output-sublimelinter-640.webp": {
+		"width": 640,
+		"height": 598
 	},
 	"/assets/uploads/2018/08/output-sublimelinter.webp": {
 		"width": 800,
 		"height": 748
 	},
+	"/assets/uploads/2018/08/setting-up-sublime-text-3-with-prettier-on-macos-high-sierra-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2018/08/setting-up-sublime-text-3-with-prettier-on-macos-high-sierra.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2018/08/setting-up-wordpress-coding-standards-wpcs-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2018/08/setting-up-wordpress-coding-standards-wpcs.webp": {
 		"width": 1200,
@@ -39,21 +63,41 @@
 		"width": 1648,
 		"height": 1416
 	},
+	"/assets/uploads/2018/08/sublime-text-snippet-640.webp": {
+		"width": 640,
+		"height": 309
+	},
 	"/assets/uploads/2018/08/sublime-text-snippet.webp": {
 		"width": 800,
 		"height": 386
+	},
+	"/assets/uploads/2019/02/features-new-to-php7-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2019/02/features-new-to-php7.webp": {
 		"width": 1200,
 		"height": 630
 	},
+	"/assets/uploads/2019/02/generating-word-docs-with-node-pandoc-and-knex-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2019/02/generating-word-docs-with-node-pandoc-and-knex.webp": {
 		"width": 1200,
 		"height": 630
 	},
+	"/assets/uploads/2019/03/the-remote-workforce-from-a-developers-perspective-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2019/03/the-remote-workforce-from-a-developers-perspective.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2019/06/learning-react-snippet-1-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2019/06/learning-react-snippet-1.webp": {
 		"width": 1200,
@@ -91,25 +135,49 @@
 		"width": 1209,
 		"height": 866
 	},
+	"/assets/uploads/2019/10/fixing-foundation-for-emails-on-node-10-15-3-in-october-2019-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2019/10/fixing-foundation-for-emails-on-node-10-15-3-in-october-2019.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2020/02/hide-desktop-icons-in-macos-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2020/02/hide-desktop-icons-in-macos.webp": {
 		"width": 1200,
 		"height": 630
 	},
+	"/assets/uploads/2020/04/how-to-quickly-convert-multiple-word-documents-to-pdfs-on-macos-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2020/04/how-to-quickly-convert-multiple-word-documents-to-pdfs-on-macos.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2020/04/shell-script-functions-that-can-take-arguments-as-either-named-or-abbreviated-values-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2020/04/shell-script-functions-that-can-take-arguments-as-either-named-or-abbreviated-values.webp": {
 		"width": 1200,
 		"height": 630
 	},
+	"/assets/uploads/2020/05/how-to-quickly-change-node-versions-between-projects-using-nvm-and-shell-scripting-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2020/05/how-to-quickly-change-node-versions-between-projects-using-nvm-and-shell-scripting.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2020/07/common-composer-commands-640.webp": {
+		"width": 640,
+		"height": 360
 	},
 	"/assets/uploads/2020/07/common-composer-commands.webp": {
 		"width": 1080,
@@ -118,6 +186,10 @@
 	"/assets/uploads/2021/01/Screen-Shot-2021-01-30-at-3.30.55-AM.webp": {
 		"width": 1000,
 		"height": 593
+	},
+	"/assets/uploads/2021/01/install-ubuntu-and-docker-desktop-for-windows-10-early-2021-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2021/01/install-ubuntu-and-docker-desktop-for-windows-10-early-2021.webp": {
 		"width": 1200,
@@ -187,6 +259,10 @@
 		"width": 1000,
 		"height": 464
 	},
+	"/assets/uploads/2021/02/creating-user-through-command-line-on-linux-ubuntu-20-04-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2021/02/creating-user-through-command-line-on-linux-ubuntu-20-04.webp": {
 		"width": 1200,
 		"height": 630
@@ -195,17 +271,33 @@
 		"width": 900,
 		"height": 300
 	},
+	"/assets/uploads/2021/03/installing-cli-tools-fish-php-composer-nvm-with-arch-linux-and-docker-image-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2021/03/installing-cli-tools-fish-php-composer-nvm-with-arch-linux-and-docker-image.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2021/08/yabai-and-skhd-configs-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2021/08/yabai-and-skhd-configs.webp": {
 		"width": 1200,
 		"height": 630
 	},
+	"/assets/uploads/2025/04/automating-macos-setup-bootstrap-teardown-and-keeping-it-all-in-sync-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2025/04/automating-macos-setup-bootstrap-teardown-and-keeping-it-all-in-sync.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2025/04/exit intent - front-end dark mode-640.webp": {
+		"width": 640,
+		"height": 362
 	},
 	"/assets/uploads/2025/04/exit intent - front-end dark mode.webp": {
 		"width": 900,
@@ -223,6 +315,10 @@
 		"width": 900,
 		"height": 509
 	},
+	"/assets/uploads/2025/04/my-very-fun-super-duper-evening-social-share-image-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2025/04/my-very-fun-super-duper-evening-social-share-image.webp": {
 		"width": 1200,
 		"height": 630
@@ -230,6 +326,10 @@
 	"/assets/uploads/2025/04/my-very-fun-super-duper-evening.webp": {
 		"width": 3300,
 		"height": 2098
+	},
+	"/assets/uploads/2025/04/speeding-up-zsh-startup-fixing-compinit-nvm-and-claude-code-path-issues-640.webp": {
+		"width": 640,
+		"height": 360
 	},
 	"/assets/uploads/2025/04/speeding-up-zsh-startup-fixing-compinit-nvm-and-claude-code-path-issues.webp": {
 		"width": 1600,
@@ -239,9 +339,17 @@
 		"width": 1200,
 		"height": 630
 	},
+	"/assets/uploads/2025/04/swiftui-vs-appkit-on-macos-layout-models-performance-and-trade-offs-social-share-image-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2025/04/swiftui-vs-appkit-on-macos-layout-models-performance-and-trade-offs-social-share-image.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2025/04/the image viewer application on loadup with photos-640.webp": {
+		"width": 640,
+		"height": 450
 	},
 	"/assets/uploads/2025/04/the image viewer application on loadup with photos.webp": {
 		"width": 1600,
@@ -294,6 +402,10 @@
 	"/assets/uploads/2025/04/the-daily-feed-quiz-screen-where-question-was-disputed-and-confirmed-correct.webp": {
 		"width": 1600,
 		"height": 1017
+	},
+	"/assets/uploads/2025/04/the-daily-feed-source-feed-view-640.webp": {
+		"width": 640,
+		"height": 407
 	},
 	"/assets/uploads/2025/04/the-daily-feed-source-feed-view.webp": {
 		"width": 1600,
@@ -507,6 +619,10 @@
 		"width": 600,
 		"height": 400
 	},
+	"/assets/uploads/2025/05/patching-the-claude-code-vs-code-extension-social-share-image-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2025/05/patching-the-claude-code-vs-code-extension-social-share-image.webp": {
 		"width": 1200,
 		"height": 630
@@ -655,6 +771,10 @@
 		"width": 600,
 		"height": 400
 	},
+	"/assets/uploads/2025/05/supply-chain-attacks-got-smarter-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2025/05/supply-chain-attacks-got-smarter.webp": {
 		"width": 1200,
 		"height": 630
@@ -731,9 +851,17 @@
 		"width": 2000,
 		"height": 1431
 	},
+	"/assets/uploads/2026/06/fixing-prism-line-number-misalignment-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2026/06/fixing-prism-line-number-misalignment.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2026/06/identity-is-not-legitimacy-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2026/06/identity-is-not-legitimacy.webp": {
 		"width": 1200,
@@ -747,9 +875,17 @@
 		"width": 1600,
 		"height": 1899
 	},
+	"/assets/uploads/2026/06/optimizing-self-hosted-fonts-with-fonttools-and-brotli-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2026/06/optimizing-self-hosted-fonts-with-fonttools-and-brotli.webp": {
 		"width": 1200,
 		"height": 630
+	},
+	"/assets/uploads/2026/06/rating-sales-leads-in-the-age-of-ai-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2026/06/rating-sales-leads-in-the-age-of-ai.webp": {
 		"width": 1200,
@@ -771,6 +907,10 @@
 		"width": 1660,
 		"height": 791
 	},
+	"/assets/uploads/2026/07/challenges-building-the-teleport-atlas-landing-page-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2026/07/challenges-building-the-teleport-atlas-landing-page.webp": {
 		"width": 1200,
 		"height": 630
@@ -778,6 +918,10 @@
 	"/assets/uploads/2026/07/footer-section.webp": {
 		"width": 1660,
 		"height": 521
+	},
+	"/assets/uploads/2026/07/from-figma-to-sanity-designing-a-content-model-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2026/07/from-figma-to-sanity-designing-a-content-model.webp": {
 		"width": 1200,
@@ -798,6 +942,10 @@
 	"/assets/uploads/2026/07/request-access-form-with-token-modal.webp": {
 		"width": 1660,
 		"height": 836
+	},
+	"/assets/uploads/2026/07/salesperson-questions-ai-lead-scoring-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2026/07/salesperson-questions-ai-lead-scoring.webp": {
 		"width": 1200,
@@ -839,6 +987,10 @@
 		"width": 1660,
 		"height": 825
 	},
+	"/assets/uploads/2026/07/taking-a-nextjs-app-from-static-export-to-sanity-cms-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2026/07/taking-a-nextjs-app-from-static-export-to-sanity-cms.webp": {
 		"width": 1200,
 		"height": 630
@@ -858,6 +1010,10 @@
 	"/assets/uploads/2026/07/teleport-atlas-thumbnail.webp": {
 		"width": 600,
 		"height": 400
+	},
+	"/assets/uploads/2026/07/testing-web-accessibility-tools-automation-and-ai-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2026/07/testing-web-accessibility-tools-automation-and-ai-og.webp": {
 		"width": 1200,
@@ -882,6 +1038,10 @@
 	"/assets/uploads/2026/07/vercel-environment-variables.webp": {
 		"width": 1660,
 		"height": 825
+	},
+	"/assets/uploads/2026/07/web-accessibility-standards-and-law-wcag-eaa-us-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2026/07/web-accessibility-standards-and-law-wcag-eaa-us-og.webp": {
 		"width": 1200,
@@ -910,6 +1070,10 @@
 	"/assets/uploads/2026/08/midline-rad-form-with-popup.webp": {
 		"width": 1660,
 		"height": 316
+	},
+	"/assets/uploads/2026/08/moving-from-manual-button-styles-to-iterative-loops-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2026/08/moving-from-manual-button-styles-to-iterative-loops.webp": {
 		"width": 1200,
@@ -987,6 +1151,10 @@
 		"width": 600,
 		"height": 400
 	},
+	"/assets/uploads/2026/08/using-ai-for-writing-640.webp": {
+		"width": 640,
+		"height": 336
+	},
 	"/assets/uploads/2026/08/using-ai-for-writing.webp": {
 		"width": 1200,
 		"height": 630
@@ -998,6 +1166,10 @@
 	"/assets/uploads/2026/09/rachel-saltsgaver.webp": {
 		"width": 126,
 		"height": 126
+	},
+	"/assets/uploads/2026/09/the-impacts-of-regression-testing-640.webp": {
+		"width": 640,
+		"height": 336
 	},
 	"/assets/uploads/2026/09/the-impacts-of-regression-testing.webp": {
 		"width": 1200,

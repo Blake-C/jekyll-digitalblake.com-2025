@@ -41,6 +41,7 @@ Individual steps:
 
 ```bash
 docker compose run --rm app pnpm run build:images       # Optimize JPG/PNG in assets/images/ and assets/uploads/
+docker compose run --rm app pnpm run build:post-thumbnails # Write a 640px WebP beside each post's card image (<image>-640.webp)
 docker compose run --rm app pnpm run cache:thumbnails   # Cache YouTube thumbnails locally as WebP (assets/uploads/youtube/)
 docker compose run --rm app pnpm run build:fonts        # Subset Montserrat → assets/fonts/montserrat-variable-webfont.woff2
 docker compose run --rm app pnpm run build:starfield    # Write the star tiles → assets/images/2027/stars-a.svg, stars-b.svg

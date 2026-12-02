@@ -6,18 +6,14 @@
 {%- assign post = include.post -%}
 <article class="post-card post-card--{{ include.size }}{% if include.class %} {{ include.class }}{% endif %}">
 	{%- if include.size == 'feature' and post.image -%}
-		{%- assign dims = site.data.image_dimensions[post.image] -%}
 		<div class="post-card__media">
-			<img
+			{%-
+				include post-image.html
+				post=post
 				class="post-card__img"
-				src="{{ post.image | relative_url }}"
-				alt=""
-				{% if dims %}
-					width="{{ dims.width }}" height="{{ dims.height }}"
-				{% endif %}
+				sizes="(min-width: 64em) 40rem, 100vw"
 				loading="lazy"
-				decoding="async"
-			>
+			-%}
 		</div>
 	{%- endif -%}
 	<div class="post-card__body">

@@ -84,6 +84,20 @@ test('every post image exists on disk', () => {
 	}
 })
 
+// _includes/post-image.html points the cards at this copy whenever
+// _data/image_dimensions.json lists it, and CI does not run
+// build:post-thumbnails, so a copy listed there but not committed ships as a
+// broken image.
+test('every post card image has its 640px copy on disk', () => {
+	for (const { name, data } of posts) {
+		const source = data.thumbnail ?? data.image
+		if (source.endsWith('.svg')) continue
+		assert.ok(onDisk(source), `${name}: thumbnail not found: ${source}`)
+		const small = source.replace(/\.[^.]+$/, '-640.webp')
+		assert.ok(onDisk(small), `${name}: ${small} is missing; run pnpm run build:post-thumbnails`)
+	}
+})
+
 test('every post author is defined in _data/authors.yml', () => {
 	for (const { name, data } of posts) {
 		if (!data.author) continue
