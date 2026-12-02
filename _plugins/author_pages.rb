@@ -3,10 +3,13 @@ module Jekyll
     safe true
     priority :low
 
-    PER_PAGE = 10
+    # Matches the articles pages, which jekyll-paginate-v2 sizes from the same
+    # setting.
+    DEFAULT_PER_PAGE = 6
 
     def generate(site)
       default_author = site.config.dig('author', 'id') || 'digitalblake'
+      per_page = site.config.dig('pagination', 'per_page') || DEFAULT_PER_PAGE
 
       # Collect posts per author slug
       authors = Hash.new { |h, k| h[k] = [] }
@@ -17,11 +20,11 @@ module Jekyll
 
       authors.each do |author_slug, posts|
         sorted = posts.sort_by(&:date).reverse
-        total_pages = [(sorted.length.to_f / PER_PAGE).ceil, 1].max
+        total_pages = [(sorted.length.to_f / per_page).ceil, 1].max
 
         total_pages.times do |i|
           page_num   = i + 1
-          page_posts = sorted.slice(i * PER_PAGE, PER_PAGE) || []
+          page_posts = sorted.slice(i * per_page, per_page) || []
           site.pages << AuthorPage.new(site, author_slug, page_num, total_pages, page_posts)
         end
       end
