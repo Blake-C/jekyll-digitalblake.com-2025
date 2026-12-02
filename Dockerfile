@@ -1,7 +1,7 @@
-# Node 24 post-dates Alpine 3.23 so we copy the binary from the official Node image
-FROM node:24.21.0-alpine3.23 AS node
+# Copy Node from the official Node image so the Node version is pinned exactly.
+FROM node:24.22.3-alpine3.24 AS node
 
-FROM ruby:3.4.11-alpine3.23
+FROM ruby:3.4.13-alpine3.24
 
 # Bring in Node 24 from the node stage
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
@@ -44,15 +44,15 @@ ENV PATH="/opt/fonttools/bin:$PATH"
 # Store Corepack cache in a global path accessible to all users
 ENV COREPACK_HOME=/usr/local/share/corepack
 
-# Enable Corepack and activate pnpm 12.3.4.
+# Enable Corepack and activate pnpm 12.23.0.
 # pnpm 12 splits out a platform-native binary that corepack fetches on first run
 # rather than during `prepare`. appuser cannot write to COREPACK_HOME, so without
 # a warm-up here the first pnpm command in the container dies with EACCES trying
 # to save pnpm-native.tgz. Running the CLI once as root caches it for every user.
-RUN corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm --version
+RUN corepack enable && corepack prepare pnpm@12.23.0 --activate && pnpm --version
 
 # Install Bundler matching Gemfile.lock
-RUN gem install bundler:4.0.15 --no-document
+RUN gem install bundler:4.1.1 --no-document
 
 WORKDIR /app
 
