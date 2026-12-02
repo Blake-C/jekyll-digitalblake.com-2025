@@ -6,11 +6,7 @@
 
 // The "All Posts" grid on the night background.
 .post-listing {
-	padding: fn.rem-calc(40) 0 fn.rem-calc(60);
-
-	@include bp.breakpoint(large) {
-		padding-top: fn.rem-calc(80);
-	}
+	padding: fn.rem-calc(16) 0 fn.rem-calc(60);
 
 	&__inner {
 		@include mx.content-frame;
@@ -46,6 +42,73 @@
 
 		@include bp.breakpoint(large) {
 			margin-top: fn.rem-calc(52);
+		}
+	}
+}
+
+// Category links under the "All Posts" heading. On phones the row scrolls
+// sideways instead of wrapping.
+.category-filter {
+	margin-top: fn.rem-calc(20);
+
+	@include bp.breakpoint(large) {
+		margin-top: fn.rem-calc(24);
+	}
+
+	&__list {
+		display: flex;
+		gap: fn.rem-calc(8);
+		list-style: none;
+		margin: 0;
+		overflow-x: auto;
+		padding: fn.rem-calc(4);
+
+		@include bp.breakpoint(medium) {
+			flex-wrap: wrap;
+			gap: fn.rem-calc(10);
+			overflow-x: visible;
+		}
+	}
+
+	&__link {
+		align-items: center;
+		backdrop-filter: blur(fn.rem-calc(12));
+		background-color: v.$glass-night-chip;
+		border: 1.5px solid v.$glass-night-button-border;
+		border-radius: v.$radius-pill;
+		color: v.$night-text;
+		display: inline-flex;
+		font-size: fn.rem-calc(13);
+		font-weight: 700;
+		gap: fn.rem-calc(8);
+		line-height: 1.25rem;
+		min-height: fn.rem-calc(40);
+		padding: fn.rem-calc(8) fn.rem-calc(18);
+		text-decoration: none;
+		white-space: nowrap;
+
+		@include bp.breakpoint(medium) {
+			font-size: fn.rem-calc(14);
+		}
+
+		&:hover,
+		&:focus {
+			background-color: v.$glass-night-border;
+			color: v.$pure-white;
+			text-decoration: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: 2px;
+		}
+
+		&--current,
+		&--current:hover,
+		&--current:focus {
+			background-color: v.$pure-white;
+			border-color: v.$pure-white;
+			color: v.$day-ink;
 		}
 	}
 }

@@ -1,7 +1,7 @@
 {%- comment -%}
 	Links to every post and to each category, with post counts, largest first.
-	include.active is the category name to mark as current, blank for "All",
-	or a value that matches no category, as tag pages pass, to mark none.
+	include.active is the slug of the category to mark as current, blank for
+	"All", or a value that matches no category, as tag pages pass, to mark none.
 	Categories are sorted by prefixing each name with 1000 minus its count, so a
 	plain string sort puts the largest first and ties in alphabetical order.
 {%- endcomment -%}
@@ -27,7 +27,7 @@
 			{%- assign name = key | split: '|' | last -%}
 			{%- assign slug = name | slugify -%}
 			{%- assign is_current = false -%}
-			{%- if include.active == name -%}{%- assign is_current = true -%}{%- endif -%}
+			{%- if include.active == slug -%}{%- assign is_current = true -%}{%- endif -%}
 			<li>
 				<a
 					class="category-filter__link{% if is_current %} category-filter__link--current{% endif %}"

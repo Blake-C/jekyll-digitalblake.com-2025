@@ -6,4 +6,9 @@ hero: archive
 {%- if base_url contains '/page/' -%}
 	{%- assign base_url = base_url | split: '/page/' | first | append: '/' -%}
 {%- endif -%}
-{%- include post-listing.html posts=paginator.posts offset=0 total_posts=paginator.total_posts base_url=base_url -%}
+{%- comment -%}
+	A tag page passes 'none', which matches no category, so no filter link is
+	marked current.
+{%- endcomment -%}
+{%- assign active = page.pagination.category | slugify | default: 'none' -%}
+{%- include post-listing.html posts=paginator.posts offset=0 total_posts=paginator.total_posts base_url=base_url active=active -%}

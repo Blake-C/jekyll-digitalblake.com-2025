@@ -26,18 +26,6 @@
 				<p class="page-hero__eyebrow">{{ kind }}</p>
 			{%- endif -%}
 			<h1 class="page-hero__title">{{ name }}</h1>
-			<p class="page-hero__intro">
-				{{ paginator.total_posts }}
-				{% if paginator.total_posts == 1 %}post{% else %}posts{% endif %}
-				{%- if paginator.total_pages > 1 -%}
-					, page {{ paginator.page }} of {{ paginator.total_pages -}}
-				{%- endif -%}
-			</p>
-			{%- if kind == 'Category' -%}
-				{%- include category-filter.html active=name -%}
-			{%- else -%}
-				{%- include category-filter.html active='none' -%}
-			{%- endif -%}
 		</div>
 	</div>
 </div>

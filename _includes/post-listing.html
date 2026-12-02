@@ -3,8 +3,9 @@
 	end in #all-posts, so a full page load lands on this heading, and
 	theme_components/js/modules/_pager.js swaps in the next page in place.
 
-	include.offset is how many of the newest posts the pagination skips, and
-	include.total_posts is the count the "Posts 8 to 13 of 43" line reports.
+	include.offset is how many of the newest posts the pagination skips,
+	include.total_posts is the count the "Posts 8 to 13 of 43" line reports, and
+	include.active is passed to the category filter.
 {%- endcomment -%}
 {%- assign per_page = site.pagination.per_page -%}
 {%- assign first_post = paginator.page | minus: 1 | times: per_page | plus: 1 | plus: include.offset -%}
@@ -24,6 +25,8 @@
 				{%- endif -%}
 			</p>
 		</div>
+
+		{%- include category-filter.html active=include.active -%}
 
 		<ul class="post-listing__grid">
 			{%- for post in include.posts -%}
