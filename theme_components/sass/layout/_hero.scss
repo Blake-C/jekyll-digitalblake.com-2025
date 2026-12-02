@@ -124,7 +124,8 @@
 
 // The headshot in its ring, with the sun behind it. The portrait sets no
 // z-index, so the sun's z-index of -2 places it in the sky's stacking context,
-// behind the sky decor's hills and clouds and in front of the sky gradient.
+// behind the sky decor's hills and clouds and in front of the sky gradient. The
+// cloud's z-index of -1 keeps it behind the hero text as it drifts across.
 .portrait {
 	height: fn.rem-calc(240);
 	position: relative;
@@ -157,6 +158,7 @@
 		position: absolute;
 		top: fn.rem-calc(-80);
 		width: fn.rem-calc(197);
+		z-index: -1;
 
 		@include bp.breakpoint(medium) {
 			left: fn.rem-calc(289);
