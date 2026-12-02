@@ -36,21 +36,41 @@ const isGuide = url => /^\/guides\/[^/]+\/$/.test(url)
 const isArchive = url => /^\/(category|tag|author)\//.test(url)
 const isPaged = url => url.includes('/page/')
 
+const frontMatter = file => {
+	const match = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)
+	return match ? (load(match[1]) ?? {}) : null
+}
+
+const markdownIn = dir => readdirSync(join(ROOT, dir)).filter(name => name.endsWith('.md'))
+
+const SITE_TITLE = load(readFileSync(join(ROOT, '_config.yml'), 'utf8')).title
+
 /** Read from source, so adding a profile_schema page does not mean editing this
  *  file. */
 const profileUrls = new Set(
-	readdirSync(ROOT)
-		.filter(name => name.endsWith('.md'))
+	markdownIn('.')
 		.map(name => {
-			const match = readFileSync(join(ROOT, name), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)
-			if (!match) return null
-			const data = load(match[1]) ?? {}
-			return data.profile_schema ? data.permalink : null
+			const data = frontMatter(join(ROOT, name))
+			return data?.profile_schema ? data.permalink : null
 		})
 		.filter(Boolean),
 )
 
-const countSource = dir => readdirSync(join(ROOT, dir)).filter(name => name.endsWith('.md')).length
+/** Matches the `permalink: /:year/:month/:day/:title/` pattern in _config.yml. */
+const postUrl = name => {
+	const [, year, month, day, slug] = name.match(/^(\d{4})-(\d{2})-(\d{2})-(.+)\.md$/)
+	return `/${year}/${month}/${day}/${slug}/`
+}
+
+const countSource = dir => markdownIn(dir).length
+
+const decodeEntities = text =>
+	text
+		.replace(/&#39;/g, "'")
+		.replace(/&quot;/g, '"')
+		.replace(/&lt;/g, '<')
+		.replace(/&gt;/g, '>')
+		.replace(/&amp;/g, '&')
 
 const all = pages()
 
@@ -131,6 +151,44 @@ test('every page has a title, a description, an og:image, and a CSP', () => {
 		assert.ok(csp, `${url}: no Content-Security-Policy meta`)
 		assert.match(attr(csp, 'content'), /default-src 'self'/, `${url}: CSP lost its default-src`)
 	}
+})
+
+test('the title and share titles use seo_title when a page sets one, and title otherwise', () => {
+	const sources = [
+		...markdownIn('_case_studies').map(name => ({
+			data: frontMatter(join(ROOT, '_case_studies', name)),
+			url: `/case-studies/${name.slice(0, -'.md'.length)}/`,
+		})),
+		...markdownIn('_posts').map(name => ({
+			data: frontMatter(join(ROOT, '_posts', name)),
+			url: postUrl(name),
+		})),
+		...markdownIn('.')
+			.map(name => ({ data: frontMatter(join(ROOT, name)) }))
+			.filter(({ data }) => data?.permalink)
+			.map(({ data }) => ({ data, url: data.permalink })),
+	]
+	assert.ok(
+		sources.some(({ data }) => data.seo_title),
+		'no page sets seo_title, so this test checks nothing',
+	)
+
+	const wrong = []
+	for (const { data, url } of sources) {
+		const page = all.find(p => p.url === url)
+		if (!page) continue
+		const name = data.seo_title ?? data.title
+		const expected = name ? `${name} - ${SITE_TITLE}` : SITE_TITLE
+		const title = decodeEntities(page.html.match(/<title>([\s\S]*?)<\/title>/)[1].trim())
+		for (const [label, actual] of [
+			['title', title],
+			['og:title', decodeEntities(metaProperty(page.html, 'og:title') ?? '')],
+			['twitter:title', decodeEntities(metaName(page.html, 'twitter:title') ?? '')],
+		]) {
+			if (actual !== expected) wrong.push(`${url}: ${label} is "${actual}", expected "${expected}"`)
+		}
+	}
+	assert.deepEqual(wrong, [], `wrong titles:\n  ${wrong.join('\n  ')}`)
 })
 
 test('every image carries dimensions and alt text', () => {

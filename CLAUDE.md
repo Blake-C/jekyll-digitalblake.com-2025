@@ -234,6 +234,8 @@ In a block with line numbers the `<code>` element scrolls sideways and the `<pre
 
 The values are sequenced newest first by the `year:` in each entry's front matter, so the two grids read as one descending timeline. A range like `2022 to 2025` sorts on its end year, and entries sharing a year keep the relative order they already had. Seismic is the one exception, held above Teleport Atlas so it leads the featured row even though Teleport Atlas is the more recent entry. Adding a case study means picking the `order` that puts it in its chronological slot and renumbering the entries below it, since the sort is on `order` and not on `year`. Case study filenames are just the slug (e.g. `teleport-atlas.md`), with no numeric prefix.
 
+**`seo_title`** is optional on any page. `_includes/head.html` uses it in `<title>`, `og:title`, and `twitter:title` in place of `title`, still followed by " - DigitalBlake", and nothing else reads it, so the cards, the hero, the breadcrumb, and the JSON-LD keep the short `title`. Every case study sets one, because a client's name alone does not tell a searcher what the page is about, and the home page sets one in place of `Home`. `test/site-contract.test.mjs` checks all three titles on each post, each case study, and each root page with a `permalink`.
+
 `year:` is a string, rendered as the meta line above the card title in every case study grid. It is optional in the templates, so an entry without one renders a card with no year. Write it as `2021` or `2021 to 2022`, since `_includes/year-range.html` reads the first and last four characters as the years.
 
 ### Post front matter
@@ -242,6 +244,7 @@ The values are sequenced newest first by the `year:` in each entry's front matte
 ---
 layout: post
 title: 'Title'
+seo_title: 'Title in search results' # optional, see seo_title above
 description: 'SEO description'
 date: YYYY-MM-DD HH:MM:SS -0500
 modified_date: YYYY-MM-DD HH:MM:SS -0500 # optional
