@@ -80,7 +80,9 @@
 		line-height: 1.3333;
 		padding: fn.rem-calc(5) fn.rem-calc(14);
 		text-decoration: none;
+	}
 
+	&__link {
 		&:hover,
 		&:focus {
 			background-color: v.$glass-night-border;

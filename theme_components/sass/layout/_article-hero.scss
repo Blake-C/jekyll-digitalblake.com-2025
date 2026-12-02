@@ -52,8 +52,10 @@
 		padding: fn.rem-calc(6) fn.rem-calc(14);
 		text-decoration: none;
 
-		&:hover,
-		&:focus {
+		// A post's category is a link. A case study's year uses the same chip as
+		// plain text, so it gets no hover.
+		&:any-link:hover,
+		&:any-link:focus {
 			color: v.$day-ink;
 			text-decoration: underline;
 		}
