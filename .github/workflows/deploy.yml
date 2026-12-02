@@ -68,7 +68,7 @@ jobs:
             # Pinned, and to a release at least 7 days old, to match minimumReleaseAge in
             # pnpm-workspace.yaml. npm install -g does not read that setting.
             - name: Install Snyk CLI
-              run: npm install -g snyk@1.1307.4
+              run: npm install -g snyk@1.1309.0
 
             - name: Snyk SCA – Node production dependencies
               run: snyk test --file=package.json --severity-threshold=high
