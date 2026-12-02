@@ -66,10 +66,28 @@
 				border: 1.5px solid v.$day-ink;
 				border-radius: v.$radius-pill;
 				padding-inline: fn.rem-calc(24);
+				transition:
+					background-color 0.2s ease-out,
+					box-shadow 0.2s ease-out,
+					color 0.2s ease-out;
+
+				@media (prefers-reduced-motion: no-preference) {
+					transition:
+						background-color 0.2s ease-out,
+						box-shadow 0.2s ease-out,
+						color 0.2s ease-out,
+						transform 0.2s ease-out;
+				}
+
+				&:hover,
+				&:focus {
+					background-color: v.$day-ink;
+					box-shadow: v.$shadow-button;
+					color: v.$pure-white;
+				}
 
 				&:hover {
-					background-color: v.$pure-white;
-					color: v.$day-ink;
+					transform: translateY(-2px);
 				}
 			}
 
