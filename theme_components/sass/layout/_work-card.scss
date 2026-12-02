@@ -86,9 +86,9 @@
 		background-color: v.$day-violet-tint;
 		border-radius: v.$radius-pill;
 		color: v.$day-violet-deep;
-		font-size: fn.rem-calc(12);
+		font-size: fn.rem-calc(11);
 		font-weight: 600;
-		line-height: 1.3333;
+		line-height: fn.rem-calc(16);
 		padding: fn.rem-calc(6) fn.rem-calc(12);
 	}
 
