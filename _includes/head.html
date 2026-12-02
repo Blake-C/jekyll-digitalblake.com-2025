@@ -48,6 +48,10 @@
 		JavaScript, and with it the footer's pause button, nothing moves. It runs
 		before first paint so a visitor who paused never sees a frame of motion.
 		localStorage throws when storage is blocked, which leaves them running.
+		data-intro plays the hero hills' entrance on a top-level page, one with at
+		most one path segment such as /case-studies/, the first time it is opened
+		in a browser session. Inner pages never play it. When sessionStorage is
+		blocked it never plays, since it would otherwise replay on every visit.
 	{%- endcomment -%}
 	<script>
 		var motion = 'running'
@@ -55,6 +59,15 @@
 			if (localStorage.getItem('motion') === 'paused') motion = 'paused'
 		} catch (e) {}
 		document.documentElement.dataset.motion = motion
+		try {
+			var path = location.pathname.replace(/index\.html$/, '')
+			var key = 'intro:' + path
+			var topLevel = path.split('/').filter(Boolean).length <= 1
+			if (motion === 'running' && topLevel && !sessionStorage.getItem(key)) {
+				sessionStorage.setItem(key, '1')
+				document.documentElement.dataset.intro = ''
+			}
+		} catch (e) {}
 	</script>
 
 	<!-- Page Title & SEO -->
