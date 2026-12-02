@@ -4,6 +4,8 @@
 @use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
 
+$modal-header-gap: fn.rem-calc(20);
+
 // The featured quotes on /recommendations/, in the sky.
 .featured-quotes {
 	padding: fn.rem-calc(40) 0 fn.rem-calc(8);
@@ -274,7 +276,7 @@
 	}
 
 	&__panel {
-		background: v.$night-gradient;
+		background: v.$night-start;
 		border: 1px solid v.$glass-night-border;
 		border-radius: v.$radius-card;
 		box-shadow: v.$shadow-card-night;
@@ -298,7 +300,7 @@
 		// has-more-below is toggled in theme_components/js/modules/_recommendation-modal.js.
 		// Fades the text out at the bottom edge while more of the quote is below.
 		&::after {
-			background: linear-gradient(to top, v.$night-end 15%, rgb(42 36 112 / 0%) 100%);
+			background: linear-gradient(to top, v.$night-start 15%, transparent 100%);
 			bottom: 0;
 			content: '';
 			height: fn.rem-calc(48);
@@ -322,13 +324,17 @@
 		border-bottom: 1px solid v.$glass-night-border;
 		flex: none;
 		margin-bottom: fn.rem-calc(20);
-		padding-bottom: fn.rem-calc(20);
+		padding-bottom: $modal-header-gap;
 		padding-right: fn.rem-calc(52);
 		position: relative;
 	}
 
 	&__person .recommendation-wall__attribution {
 		margin-bottom: 0;
+	}
+
+	&__person .recommendation-wall__date {
+		align-self: center;
 	}
 
 	// min-height is what makes this scroll. As a flex item it defaults to
@@ -348,16 +354,20 @@
 		}
 	}
 
+	// top, bottom, and margin-block: auto center the button on the attribution
+	// row above the header's bottom padding, level with the date.
 	&__close {
 		align-items: center;
 		background: transparent;
 		border: 1.5px solid v.$pure-white;
 		border-radius: 50%;
+		bottom: $modal-header-gap;
 		color: v.$pure-white;
 		cursor: pointer;
 		display: flex;
 		height: fn.rem-calc(36);
 		justify-content: center;
+		margin-block: auto;
 		position: absolute;
 		right: 0;
 		top: 0;
