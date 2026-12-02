@@ -5,8 +5,7 @@
 
 // A coding project card on the night background.
 .project-card {
-	backdrop-filter: v.$glass-night-blur;
-	background-color: v.$glass-night;
+	background: linear-gradient(v.$glass-night, v.$glass-night), v.$night-panel-base;
 	border: 1px solid v.$glass-night-border;
 	border-radius: v.$radius-card-large;
 	box-shadow: v.$shadow-card-night;
@@ -87,8 +86,7 @@
 	}
 
 	&--day {
-		backdrop-filter: blur(fn.rem-calc(24));
-		background-color: v.$glass-day;
+		background-color: v.$glass-day-solid;
 		border-color: v.$glass-day-border;
 		box-shadow: v.$shadow-card-day;
 
@@ -128,8 +126,7 @@
 
 	&__profile {
 		align-items: center;
-		backdrop-filter: v.$glass-night-blur;
-		background-color: v.$glass-night-panel;
+		background: linear-gradient(v.$glass-night-panel, v.$glass-night-panel), v.$night-panel-base;
 		border: 1px solid v.$glass-night-border;
 		border-radius: fn.rem-calc(20);
 		color: v.$night-text;
@@ -145,8 +142,7 @@
 }
 
 .project-row {
-	backdrop-filter: v.$glass-night-blur;
-	background-color: v.$glass-night;
+	background: linear-gradient(v.$glass-night, v.$glass-night), v.$night-panel-base;
 	border: 1px solid v.$glass-night-border;
 	border-radius: v.$radius-card;
 	box-shadow: v.$shadow-card-night;

@@ -96,8 +96,7 @@
 	}
 
 	&--disclosure {
-		backdrop-filter: v.$glass-night-blur;
-		background-color: v.$glass-night;
+		background: linear-gradient(v.$glass-night, v.$glass-night), v.$night-panel-base;
 		border: 1px solid v.$glass-night-border;
 		border-radius: fn.rem-calc(20);
 

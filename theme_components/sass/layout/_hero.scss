@@ -222,8 +222,7 @@
 
 .stat-chip {
 	align-items: center;
-	backdrop-filter: blur(fn.rem-calc(18));
-	background-color: v.$glass-day-strong;
+	background-color: v.$glass-day-solid;
 	border: 1px solid v.$pure-white;
 	border-radius: v.$radius-stat;
 	box-shadow: v.$shadow-chip;

@@ -25,8 +25,7 @@ $wall-gap: fn.rem-calc(24);
 }
 
 .quote-tile {
-	backdrop-filter: blur(fn.rem-calc(24));
-	background-color: v.$glass-day;
+	background-color: v.$glass-day-solid;
 	border: 1px solid v.$glass-day-border;
 	border-radius: v.$radius-card;
 	box-shadow: v.$shadow-card-day;
@@ -157,8 +156,7 @@ $wall-gap: fn.rem-calc(24);
 	&__card {
 		@include cards.clickable('.recommendation-wall__expand');
 
-		backdrop-filter: v.$glass-night-blur;
-		background-color: v.$glass-night;
+		background: linear-gradient(v.$glass-night, v.$glass-night), v.$night-panel-base;
 		border: 1px solid v.$glass-night-border;
 		border-radius: v.$radius-card;
 		box-shadow: v.$shadow-card-night;

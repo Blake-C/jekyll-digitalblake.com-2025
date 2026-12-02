@@ -44,8 +44,7 @@
 
 // A short quote on a night glass card.
 .quote-card {
-	backdrop-filter: v.$glass-night-blur;
-	background-color: v.$glass-night-chip;
+	background: linear-gradient(v.$glass-night-chip, v.$glass-night-chip), v.$night-panel-base;
 	border: 1px solid v.$glass-night-border;
 	border-radius: v.$radius-card;
 	box-shadow: 0 fn.rem-calc(20) fn.rem-calc(40) rgb(10 8 36 / 25%);

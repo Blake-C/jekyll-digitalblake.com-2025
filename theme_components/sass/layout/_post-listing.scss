@@ -72,8 +72,7 @@
 
 	&__link {
 		align-items: center;
-		backdrop-filter: blur(fn.rem-calc(12));
-		background-color: v.$glass-night-chip;
+		background: linear-gradient(v.$glass-night-chip, v.$glass-night-chip), v.$night-panel-base;
 		border: 1.5px solid v.$glass-night-button-border;
 		border-radius: v.$radius-pill;
 		color: v.$night-text;
@@ -93,7 +92,7 @@
 
 		&:hover,
 		&:focus {
-			background-color: v.$glass-night-border;
+			background: linear-gradient(v.$glass-night-border, v.$glass-night-border), v.$night-panel-base;
 			color: v.$pure-white;
 			text-decoration: none;
 		}
@@ -118,8 +117,7 @@
 .post-tile {
 	@include cards.clickable('.post-tile__link', '.post-tile__title');
 
-	backdrop-filter: v.$glass-night-blur;
-	background-color: v.$glass-night;
+	background: linear-gradient(v.$glass-night, v.$glass-night), v.$night-panel-base;
 	border: 1px solid v.$glass-night-border;
 	border-radius: fn.rem-calc(20);
 	box-shadow: 0 fn.rem-calc(16) fn.rem-calc(40) rgb(10 8 36 / 35%);

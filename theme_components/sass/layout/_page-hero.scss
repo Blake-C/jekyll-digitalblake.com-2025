@@ -82,8 +82,7 @@
 .latest-post {
 	@include cards.clickable('.latest-post__link', '.latest-post__title');
 
-	backdrop-filter: blur(fn.rem-calc(24));
-	background-color: v.$glass-day-strong;
+	background-color: v.$glass-day-solid;
 	border: 1px solid v.$glass-day-border;
 	border-radius: v.$radius-card;
 	box-shadow: v.$shadow-card-day;

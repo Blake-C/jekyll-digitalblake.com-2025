@@ -8,8 +8,7 @@
 .work-card {
 	@include cards.clickable('.work-card__link', '.work-card__title');
 
-	backdrop-filter: blur(fn.rem-calc(24));
-	background-color: v.$glass-day;
+	background-color: v.$glass-day-solid;
 	border: 1px solid v.$glass-day-border;
 	border-radius: v.$radius-card-large;
 	box-shadow: v.$shadow-card-day;
@@ -129,8 +128,7 @@
 	}
 
 	&--night {
-		backdrop-filter: v.$glass-night-blur;
-		background-color: v.$glass-night;
+		background: linear-gradient(v.$glass-night, v.$glass-night), v.$night-panel-base;
 		border-color: v.$glass-night-border;
 		box-shadow: v.$shadow-card-night;
 		color: v.$pure-white;

@@ -69,9 +69,13 @@ $glass-night-panel: rgb(255 255 255 / 6%);
 $glass-night-border: rgb(255 255 255 / 18%);
 $glass-night-divider: rgb(255 255 255 / 12%);
 $glass-night-button-border: rgb(255 255 255 / 25%);
-// Night panels blur the starfield behind them, so no star sits beside their
-// text.
-$glass-night-blur: blur(1rem);
+// Night panels sit on this base with their glass tint on top, so the
+// starfield shows through at 10% and no star sits beside their text. Panels use
+// no backdrop-filter, here or on the sky cards below: the browser redraws a
+// backdrop blur on every frame while the clouds move, a button animates, or the
+// page scrolls.
+$night-panel-base: rgb(28 25 82 / 90%);
+$glass-day-solid: rgb(255 255 255 / 82%);
 
 $sky-gradient: linear-gradient(180deg, #ffdce4 0%, #f6c8e4 30%, #dcc0f4 60%, #b4a6f0 100%);
 $night-start: #2b2477;
