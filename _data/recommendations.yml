@@ -6,6 +6,29 @@
 #          Required. Use 'Colleague' if no title is known.
 # avatar:  omit to render initials. Add a path only with that person's permission.
 
+- name: Simeon Awosan
+  role: Design Team Lead
+  company: Seismic
+  date: 2026-11-15
+  linkedin: https://www.linkedin.com/in/simeon-awosan
+  avatar: /assets/uploads/2026/12/simeon-awosan.webp # permission given 2026-12-02
+  quote:
+      - >-
+          I had the pleasure of working closely with Blake when I was a Design Team Lead at Seismic. We partnered
+          on several major web projects, including the 2022 and 2025 seismic.com rebrands, redesigns of the blog
+          and enablement explainers, the Magnitude Customer Hub, and interactive tools like the ROI calculator.
+      - >-
+          As a designer, you quickly appreciate developers who care about the details and the user experience.
+          Blake is one of them. We worked well together from the first Figma specs and animations through launch.
+          In early handoff reviews, he quickly spotted technical constraints and suggested practical solutions
+          that kept the design on track without slowing delivery. Whether we were refining interactive states,
+          launching The Enablement Edge podcast experience, or coordinating with external developers, he treated
+          QA and design revisions as shared work.
+      - >-
+          Blake is technically strong, easy to collaborate with, and a real asset to both product and marketing
+          teams. Any team looking for a web developer who can bring design and engineering together would be
+          lucky to have him.
+
 - name: Rachel Saltsgaver
   role: Senior SEO Manager
   company: Seismic
