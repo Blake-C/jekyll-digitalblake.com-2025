@@ -23,11 +23,23 @@
 		<ul class="featured-quotes__grid">
 			{%- for person in featured -%}
 				<li>
-					<figure class="quote-tile">
+					<figure class="quote-tile quote-tile--clickable">
 						<span class="quote-tile__mark" aria-hidden="true">“</span>
 						<blockquote class="quote-tile__text">
 							<p>{{ person.excerpt }}</p>
 						</blockquote>
+						{%- comment -%}
+							Links to the same recommendation in full further down the page. Its
+							text is for screen readers only, and its ::before covers the tile,
+							so a click anywhere on the tile follows it.
+							With JavaScript it opens that card's modal instead, in
+							theme_components/js/modules/_recommendation-modal.js.
+						{%- endcomment -%}
+						<a class="quote-tile__expand" href="#recommendation-{{ person.name | slugify }}"
+							><span class="show-for-sr"
+								>Read the full recommendation from {{ person.name | escape -}}
+							</span></a
+						>
 						<figcaption class="person person--small person--day">
 							{%- include avatar.html person=person size="small" -%}
 							<span class="person__text">

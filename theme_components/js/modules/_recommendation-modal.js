@@ -46,7 +46,8 @@ function openModal(card, button) {
 
 	person.replaceChildren(attribution.cloneNode(true))
 	body.replaceChildren(quote.cloneNode(true))
-	modal.setAttribute('aria-label', button.dataset.recommendationLabel || 'Recommendation')
+	const label = card.querySelector('.recommendation-wall__expand')?.dataset.recommendationLabel
+	modal.setAttribute('aria-label', label || 'Recommendation')
 
 	trigger = button
 	modal.classList.remove('is-closing')
@@ -97,6 +98,16 @@ export default function initRecommendationModal() {
 		const button = event.target.closest('.recommendation-wall__expand')
 		if (!button) return
 		openModal(button.closest('.recommendation-wall__card'), button)
+	})
+
+	// A featured quote links to its card further down the page. Opening the
+	// modal shows the same text without moving the reader away from the quote.
+	document.querySelector('.featured-quotes')?.addEventListener('click', event => {
+		const link = event.target.closest('.quote-tile__expand')
+		const card = link && document.getElementById(decodeURIComponent(link.hash.substring(1)))
+		if (!card) return
+		event.preventDefault()
+		openModal(card, link)
 	})
 
 	modal.querySelector('.recommendation-modal__close')?.addEventListener('click', closeModal)

@@ -10,7 +10,7 @@
 <ul class="recommendation-wall">
 	{%- for recommendation in site.data.recommendations -%}
 		<li class="recommendation-wall__item">
-			<figure class="recommendation-wall__card">
+			<figure class="recommendation-wall__card" id="recommendation-{{ recommendation.name | slugify }}">
 				<figcaption class="recommendation-wall__attribution">
 					{%- include avatar.html person=recommendation size="small" -%}
 					<span class="recommendation-wall__person">

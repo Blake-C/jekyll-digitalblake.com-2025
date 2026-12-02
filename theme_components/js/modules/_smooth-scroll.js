@@ -5,7 +5,7 @@
 document.body.addEventListener('click', event => {
 	const link = event.target.closest('a[href]')
 
-	if (!link || !isInPageLink(link)) {
+	if (event.defaultPrevented || !link || !isInPageLink(link)) {
 		return
 	}
 

@@ -58,6 +58,27 @@ $modal-header-gap: fn.rem-calc(20);
 	.person {
 		margin-top: auto;
 	}
+
+	// The person's name links to LinkedIn, so it sits above the stretched link
+	// that makes the rest of the tile open the full recommendation.
+	.person__name {
+		position: relative;
+		z-index: 2;
+	}
+}
+
+.quote-tile--clickable {
+	@include cards.clickable('.quote-tile__expand');
+
+	// The link has no visible size, so its focus ring is drawn on the tile.
+	&:has(.quote-tile__expand:focus-visible) {
+		outline: 2px solid v.$day-ink;
+		outline-offset: 2px;
+	}
+}
+
+.quote-tile__expand:focus-visible {
+	outline: none;
 }
 
 // A person's name and role on the day sky.
