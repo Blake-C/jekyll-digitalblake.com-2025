@@ -324,17 +324,23 @@
 	}
 
 	// The TL;DR and "Additional Reading" asides, with the gradient bar on the
-	// left edge.
+	// left edge. The text size is set here rather than on its p and li, because
+	// the body's list rules give each li `font: inherit` at a higher specificity.
 	.callout {
 		background: linear-gradient(v.$glass-night, v.$glass-night), v.$night-panel-base;
 		border: 1px solid v.$glass-night-border;
 		border-radius: v.$radius-card;
 		box-shadow: v.$shadow-card-night;
+		color: v.$night-text;
+		font-size: fn.rem-calc(15);
+		line-height: 1.6667;
 		margin: 0 0 fn.rem-calc(48);
 		padding: fn.rem-calc(24) fn.rem-calc(20) fn.rem-calc(24) fn.rem-calc(28);
 		position: relative;
 
 		@include bp.breakpoint(medium) {
+			font-size: fn.rem-calc(16);
+			line-height: 1.625;
 			padding: fn.rem-calc(32) fn.rem-calc(36);
 		}
 
@@ -355,22 +361,11 @@
 		}
 
 		&__title {
-			@include mx.type(eyebrow);
+			@include mx.type(heading-3);
 
 			color: v.$accent-cyan;
-			margin: 0 0 fn.rem-calc(20);
-		}
-
-		p,
-		li {
-			color: v.$night-text;
-			font-size: fn.rem-calc(15);
-			line-height: 1.7333;
-
-			@include bp.breakpoint(medium) {
-				font-size: fn.rem-calc(16);
-				line-height: 1.75;
-			}
+			margin: 0 0 fn.rem-calc(16);
+			text-transform: none;
 		}
 
 		p:last-child,
