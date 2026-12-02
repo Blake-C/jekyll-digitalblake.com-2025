@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import yaml from 'js-yaml'
+import { load } from 'js-yaml'
 import {
 	ROOT,
 	SITE_DIR,
@@ -44,7 +44,7 @@ const profileUrls = new Set(
 		.map(name => {
 			const match = readFileSync(join(ROOT, name), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)
 			if (!match) return null
-			const data = yaml.load(match[1]) ?? {}
+			const data = load(match[1]) ?? {}
 			return data.profile_schema ? data.permalink : null
 		})
 		.filter(Boolean),

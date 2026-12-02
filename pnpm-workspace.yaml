@@ -49,6 +49,18 @@ minimumReleaseAge: 10080
 # Verified against all 374 lockfile entries before turning it on.
 trustPolicy: no-downgrade
 
+# chromium-bidi 10.x to 17.x were published through GitHub Actions trusted publishing.
+# Since September 2026 its releases use Chrome version numbers and are published by
+# Google's chrome-devtools-npm maintainer account with no trusted publisher or
+# provenance, which fails no-downgrade. The new releases list the same GoogleChromeLabs
+# repository, carry registry signatures, and have no install scripts.
+# puppeteer-core 25.17 and later, which is trusted-published, pins this exact version,
+# and chromium-bidi reaches the tree only through lighthouse, which runs locally for
+# test:lighthouse. The exclusion was added on 2026-12-02 and names the exact version,
+# so pnpm still checks any later chromium-bidi release.
+trustPolicyExclude:
+    - chromium-bidi@157.0.8090-0
+
 # node-releases is a low-risk data package (list of Node.js release dates) — excluded so autoprefixer
 # subdependency resolution isn't blocked when browserslist pulls in a fresh node-releases patch.
 minimumReleaseAgeExclude:
@@ -68,16 +80,18 @@ allowBuilds:
 
 # Force patched transitive dependencies across the tree (each has a single version in the tree,
 # so a blanket override is safe). Flagged by Snyk or pnpm audit.
-#   js-yaml <4.3.2:            maxTotalMergeKeys does not bound CPU for empty merge sources, high
-#                              (GHSA-2883-xcg3-v3hh), which bypasses the earlier GHSA-5p4m-2wfm-xmqj fix
 #   nanoid <3.3.18:            custom generators loop indefinitely when size is zero, high
 #                              (GHSA-2v37-7h3g-55p8); reaches the tree through postcss
 #   brace-expansion <5.0.12:   stack exhaustion from nested brace groups and from parseCommaParts, high
 #                              (GHSA-qhr7-859c-m2p7, GHSA-6j4f-fj2g-mc7p), and quadratic expansion of
 #                              `{a},b}`, moderate (GHSA-q2hr-2g5m-vwhr); each bypasses the fix before it
-#   fast-uri <3.1.8:           inconsistent host case normalization via percent-encoded octets, moderate
-#                              (GHSA-hrr3-gc8f-f4qj), after the SSRF and host confusion fixes in 3.1.6
-#                              (GHSA-jqff-g426-hqxp and three siblings)
+#   fast-uri <3.1.9:           scheme spoofing via percent-encoded schemes
+#                              (GHSA-w74x-v6f9-j3xg) and host confusion via WHATWG
+#                              host canonicalization (GHSA-wjr9-j795-jxcr), both
+#                              moderate, after the host case normalization fix in
+#                              3.1.8 (GHSA-hrr3-gc8f-f4qj) and the SSRF and host
+#                              confusion fixes in 3.1.6 (GHSA-jqff-g426-hqxp and
+#                              three related advisories)
 #   postcss-selector-parser <7.1.6: quadratic flat selector parsing, moderate (GHSA-rj75-hqrm-r3gf),
 #                              after the uncontrolled recursion fix in 7.1.2 (CVE-2026-9358)
 #   source-map-js <1.2.2:      event-loop DoS through indexed source-map section offsets, high
@@ -91,14 +105,10 @@ allowBuilds:
 #                              (GHSA-w5vr-8v7q-w6rv); reaches the tree through browserslist
 #   colord <2.9.4:             slow rejection of oversized malformed color strings, moderate
 #                              (GHSA-2wm5-q62r-hmrv); reaches the tree through stylelint
-#
-# braces 3.0.3 (GHSA-vfj7-8cjw-p6xm, high) has no patched release. It reaches the tree only through
-# stylelint's file globbing over this repo's own SCSS, so it is left in place.
 overrides:
-    js-yaml: '^4.3.2'
     nanoid: '^3.3.18'
     brace-expansion: '^5.0.12'
-    fast-uri: '^3.1.8'
+    fast-uri: '^3.1.9'
     postcss-selector-parser: '^7.1.6'
     source-map-js: '^1.2.2'
     immutable: '^5.1.8'
@@ -111,9 +121,9 @@ catalog:
     prismjs: 1.30.0
 
     # Dev dependencies — build tools and linters most exposed to supply chain risk
-    eslint: 10.12.0
-    stylelint: 17.16.0
+    eslint: 10.15.0
+    stylelint: 18.1.0
     esbuild: 0.28.2
-    sass: 1.105.1
+    sass: 1.108.2
     husky: 9.1.7
-    lint-staged: 17.6.0
+    lint-staged: 17.6.2

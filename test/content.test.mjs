@@ -7,7 +7,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import yaml from 'js-yaml'
+import { load } from 'js-yaml'
 import { ROOT } from './lib/site.mjs'
 
 const POST_FILENAME = /^(\d{4}-\d{2}-\d{2})-[a-z0-9-]+\.md$/
@@ -22,7 +22,7 @@ function frontMatter(file) {
 	const source = readFileSync(file, 'utf8')
 	const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)
 	assert.ok(match, `${file}: no front matter block`)
-	return { data: yaml.load(match[1]) ?? {}, raw: match[1] }
+	return { data: load(match[1]) ?? {}, raw: match[1] }
 }
 
 const collect = (dir, filter = () => true) =>
@@ -32,8 +32,8 @@ const collect = (dir, filter = () => true) =>
 
 const posts = collect('_posts')
 const caseStudies = collect('_case_studies')
-const pillars = yaml.load(readFileSync(join(ROOT, '_data/pillars.yml'), 'utf8'))
-const authors = yaml.load(readFileSync(join(ROOT, '_data/authors.yml'), 'utf8'))
+const pillars = load(readFileSync(join(ROOT, '_data/pillars.yml'), 'utf8'))
+const authors = load(readFileSync(join(ROOT, '_data/authors.yml'), 'utf8'))
 
 const rootPages = new Map(
 	readdirSync(ROOT)
