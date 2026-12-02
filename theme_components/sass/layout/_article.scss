@@ -27,7 +27,6 @@
 	margin: 0;
 	padding: 0;
 
-	&__link,
 	&__chip {
 		background-color: v.$glass-night-chip;
 		border: 1px solid v.$glass-night-border;
@@ -39,20 +38,6 @@
 		line-height: 1.3333;
 		padding: fn.rem-calc(5) fn.rem-calc(14);
 		text-decoration: none;
-	}
-
-	&__link {
-		&:hover,
-		&:focus {
-			background-color: v.$glass-night-border;
-			color: v.$pure-white;
-			text-decoration: none;
-		}
-
-		&:focus-visible {
-			outline: 2px solid v.$accent-cyan;
-			outline-offset: 2px;
-		}
 	}
 }
 

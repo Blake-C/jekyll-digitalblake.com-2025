@@ -33,25 +33,6 @@ reading: true
 		</article>
 
 		<aside class="article-layout__aside" aria-label="About this article">
-			{%- if page.tags.size > 0 -%}
-				<section class="side-box" aria-labelledby="tags-title">
-					<h2 class="side-box__title" id="tags-title">Tags</h2>
-					<ul class="tag-list">
-						{%- for tag in page.tags -%}
-							{%- assign tag_slug = tag | slugify -%}
-							<li>
-								<a
-									class="tag-list__link"
-									href="{{ '/tag/' | append: tag_slug | append: '/' | relative_url }}"
-								>
-									{{- tag -}}
-								</a>
-							</li>
-						{%- endfor -%}
-					</ul>
-				</section>
-			{%- endif -%}
-
 			{%- include on-this-page.html content=body variant="box" -%}
 		</aside>
 	</div>
