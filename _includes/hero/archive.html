@@ -1,32 +1,14 @@
 {%- comment -%}
-	A category or tag page. Both are built by jekyll-paginate-v2's autopages,
-	which pass the slug, so the name as written in the posts is looked up here.
+	A category or tag page.
 {%- endcomment -%}
-{%- assign kind = '' -%}
-{%- assign name = page.title -%}
-{%- if page.pagination.category -%}
-	{%- assign kind = 'Category' -%}
-	{%- assign wanted = page.pagination.category | slugify -%}
-	{%- for entry in site.categories -%}
-		{%- assign slug = entry[0] | slugify -%}
-		{%- if slug == wanted -%}{%- assign name = entry[0] -%}{%- endif -%}
-	{%- endfor -%}
-	{%- assign name = site.data.category_labels[name] | default: name -%}
-{%- elsif page.pagination.tag -%}
-	{%- assign kind = 'Tag' -%}
-	{%- assign wanted = page.pagination.tag | slugify -%}
-	{%- for entry in site.tags -%}
-		{%- assign slug = entry[0] | slugify -%}
-		{%- if slug == wanted -%}{%- assign name = entry[0] -%}{%- endif -%}
-	{%- endfor -%}
-{%- endif -%}
+{%- include archive-name.html -%}
 <div class="page-hero">
 	<div class="page-hero__inner">
 		<div class="page-hero__text">
-			{%- if kind != '' -%}
-				<p class="page-hero__eyebrow">{{ kind }}</p>
+			{%- if archive_kind != '' -%}
+				<p class="page-hero__eyebrow">{{ archive_kind }}</p>
 			{%- endif -%}
-			<h1 class="page-hero__title">{{ name }}</h1>
+			<h1 class="page-hero__title">{{ archive_name }}</h1>
 		</div>
 	</div>
 </div>

@@ -12,6 +12,7 @@ import initMotionToggle from './modules/_motion-toggle'
 import initPager from './modules/_pager'
 import initStickyToc from './modules/_sticky-toc'
 import initMasonry from './modules/_masonry'
+import initCategoryMenu from './modules/_category-menu'
 
 const hamburger = document.querySelector('.nav-hamburger')
 if (hamburger) {
@@ -35,3 +36,4 @@ initMotionToggle()
 initPager()
 initStickyToc()
 initMasonry()
+initCategoryMenu()

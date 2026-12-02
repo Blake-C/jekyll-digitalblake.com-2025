@@ -4,6 +4,13 @@
 	"All", or a value that matches no category, as tag pages pass, to mark none.
 	Categories are sorted by prefixing each name with 1000 minus its count, so a
 	plain string sort puts the largest first and ties in alphabetical order.
+
+	The links render twice, as a row of chips from the medium breakpoint and as
+	a dropdown styled like a select on phones. CSS displays one of the two, so
+	only one is ever in the accessibility tree. The dropdown is a <details> of
+	links because it works without JavaScript, and because a <select> that
+	loaded a page when its option changed would fail WCAG 3.2.2, which counts
+	changing a list's option as changing a setting.
 {%- endcomment -%}
 {%- assign keyed = '' | split: '' -%}
 {%- for category in site.categories -%}
@@ -11,35 +18,68 @@
 	{%- assign keyed = keyed | push: key -%}
 {%- endfor -%}
 {%- assign keyed = keyed | sort -%}
-<nav class="category-filter" aria-label="Post categories">
-	<ul class="category-filter__list">
+
+{%- assign current_label = '' -%}
+{%- assign current_count = '' -%}
+{%- unless include.active -%}
+	{%- assign current_label = 'All' -%}
+	{%- assign current_count = site.posts.size -%}
+{%- endunless -%}
+
+{%- capture items -%}
+	<li>
+		<a
+			class="category-filter__link{% unless include.active %} category-filter__link--current{% endunless %}"
+			href="{{ '/articles/' | relative_url }}"
+			{% unless include.active %}
+				aria-current="page"
+			{% endunless %}
+			>All <span class="category-filter__count">{{ site.posts.size }}</span></a
+		>
+	</li>
+	{%- for key in keyed -%}
+		{%- assign name = key | split: '|' | last -%}
+		{%- assign slug = name | slugify -%}
+		{%- assign label = site.data.category_labels[name] | default: name -%}
+		{%- assign is_current = false -%}
+		{%- if include.active == slug -%}
+			{%- assign is_current = true -%}
+			{%- assign current_label = label -%}
+			{%- assign current_count = site.categories[name].size -%}
+		{%- endif -%}
 		<li>
 			<a
-				class="category-filter__link{% unless include.active %} category-filter__link--current{% endunless %}"
-				href="{{ '/articles/' | relative_url }}"
-				{% unless include.active %}
+				class="category-filter__link{% if is_current %} category-filter__link--current{% endif %}"
+				href="{{ '/category/' | append: slug | append: '/' | relative_url }}"
+				{% if is_current %}
 					aria-current="page"
-				{% endunless %}
-				>All <span class="category-filter__count">{{ site.posts.size }}</span></a
+				{% endif %}
+			>
+				{{- label }}
+				<span class="category-filter__count">{{ site.categories[name].size }}</span></a
 			>
 		</li>
-		{%- for key in keyed -%}
-			{%- assign name = key | split: '|' | last -%}
-			{%- assign slug = name | slugify -%}
-			{%- assign is_current = false -%}
-			{%- if include.active == slug -%}{%- assign is_current = true -%}{%- endif -%}
-			<li>
-				<a
-					class="category-filter__link{% if is_current %} category-filter__link--current{% endif %}"
-					href="{{ '/category/' | append: slug | append: '/' | relative_url }}"
-					{% if is_current %}
-						aria-current="page"
-					{% endif %}
+	{%- endfor -%}
+{%- endcapture -%}
+
+<nav class="category-filter" aria-label="Post categories">
+	<details class="category-filter__menu">
+		<summary class="category-filter__summary">
+			<span class="show-for-sr">Category: </span>
+			{%- if current_label != '' -%}
+				<span class="category-filter__selected">
+					{{- current_label }}
+					<span class="category-filter__count">{{ current_count }}</span></span
 				>
-					{{- site.data.category_labels[name] | default: name }}
-					<span class="category-filter__count">{{ site.categories[name].size }}</span></a
-				>
-			</li>
-		{%- endfor -%}
+			{%- else -%}
+				<span class="category-filter__selected">Choose a category</span>
+			{%- endif -%}
+		</summary>
+		<ul class="category-filter__options">
+			{{- items -}}
+		</ul>
+	</details>
+	<ul class="category-filter__list">
+		{{- items -}}
 	</ul>
 </nav>

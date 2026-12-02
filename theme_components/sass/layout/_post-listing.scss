@@ -46,8 +46,8 @@
 	}
 }
 
-// Category links under the "All Posts" heading. On phones the row scrolls
-// sideways instead of wrapping.
+// Category links under the "All Posts" heading: a dropdown on phones and a
+// row of chips from the medium breakpoint.
 .category-filter {
 	margin-top: fn.rem-calc(20);
 
@@ -55,18 +55,102 @@
 		margin-top: fn.rem-calc(24);
 	}
 
-	&__list {
+	&__menu {
+		position: relative;
+
+		@include bp.breakpoint(medium) {
+			display: none;
+		}
+	}
+
+	// A chevron that points down when closed and up when open, as on the
+	// "On this page" disclosure.
+	&__summary {
+		align-items: center;
+		background: linear-gradient(v.$glass-night-chip, v.$glass-night-chip), v.$night-panel-base;
+		border: 1.5px solid v.$glass-night-button-border;
+		border-radius: v.$radius-pill;
+		box-sizing: border-box;
+		color: v.$pure-white;
+		cursor: pointer;
 		display: flex;
-		gap: fn.rem-calc(8);
+		font-size: fn.rem-calc(15);
+		font-weight: 700;
+		justify-content: space-between;
+		line-height: 1.25rem;
+		list-style: none;
+		min-height: fn.rem-calc(48);
+		padding: fn.rem-calc(12) fn.rem-calc(22);
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			border-bottom: 2px solid v.$accent-cyan;
+			border-right: 2px solid v.$accent-cyan;
+			content: '';
+			flex: none;
+			height: fn.rem-calc(8);
+			transform: translateY(-25%) rotate(45deg);
+			width: fn.rem-calc(8);
+		}
+
+		&:focus-visible {
+			outline: 2px solid v.$accent-cyan;
+			outline-offset: 2px;
+		}
+	}
+
+	&__menu[open] &__summary::after {
+		transform: translateY(25%) rotate(-135deg);
+	}
+
+	// Opaque, unlike the night panels, since it opens over the post tiles.
+	&__options {
+		background: linear-gradient(v.$glass-night, v.$glass-night), v.$night-end;
+		border: 1px solid v.$glass-night-border;
+		border-radius: fn.rem-calc(20);
+		box-shadow: v.$shadow-card-night;
+		display: grid;
+		gap: fn.rem-calc(4);
+		inset: calc(100% + #{fn.rem-calc(8)}) 0 auto;
 		list-style: none;
 		margin: 0;
-		overflow-x: auto;
+		padding: fn.rem-calc(8);
+		position: absolute;
+		z-index: 10;
+
+		.category-filter__link {
+			border-color: transparent;
+			box-sizing: border-box;
+			display: flex;
+			font-size: fn.rem-calc(15);
+			justify-content: space-between;
+			min-height: fn.rem-calc(44);
+			width: 100%;
+
+			&:not(.category-filter__link--current) {
+				background: none;
+
+				&:hover,
+				&:focus {
+					background: v.$glass-night-chip;
+				}
+			}
+		}
+	}
+
+	&__list {
+		display: none;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(10);
+		list-style: none;
+		margin: 0;
 		padding: fn.rem-calc(4);
 
 		@include bp.breakpoint(medium) {
-			flex-wrap: wrap;
-			gap: fn.rem-calc(10);
-			overflow-x: visible;
+			display: flex;
 		}
 	}
 

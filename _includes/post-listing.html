@@ -4,8 +4,9 @@
 	theme_components/js/modules/_pager.js swaps in the next page in place.
 
 	include.offset is how many of the newest posts the pagination skips,
-	include.total_posts is the count the "Posts 8 to 13 of 43" line reports, and
-	include.active is passed to the category filter.
+	include.total_posts is the count the "Posts 8 to 13 of 43" line reports,
+	include.active is passed to the category filter, and include.title replaces
+	the "All Posts" heading on a category or tag page.
 {%- endcomment -%}
 {%- assign per_page = site.pagination.per_page -%}
 {%- assign first_post = paginator.page | minus: 1 | times: per_page | plus: 1 | plus: include.offset -%}
@@ -15,7 +16,9 @@
 		<div class="post-listing__head">
 			<header class="section-head section-head--night">
 				<p class="section-head__eyebrow">Newest first</p>
-				<h2 class="section-head__title" id="all-posts-title" tabindex="-1">All Posts</h2>
+				<h2 class="section-head__title" id="all-posts-title" tabindex="-1">
+					{{- include.title | default: 'All Posts' -}}
+				</h2>
 			</header>
 			<p class="post-listing__count">
 				{%- if paginator.page > 1 -%}
