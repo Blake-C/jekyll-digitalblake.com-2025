@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'A tale of caution using LLMs to refactor dot files'
+title: 'A Tale of Caution Using LLMs to Refactor Dot Files'
 description: 'An LLM refactor of my dotfiles sourced my workspace files, so every new shell launched more shells. I fixed it from macOS Recovery Mode with diskutil.'
 date: 2026-04-23 06:14:09 CDT -0500
 categories: ['Articles']

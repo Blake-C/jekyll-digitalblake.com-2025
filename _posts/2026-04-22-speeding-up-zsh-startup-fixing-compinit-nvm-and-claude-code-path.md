@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Faster Zsh Startup: compinit, NVM, and Claude Code PATH'
+title: 'Faster Zsh Startup: compinit, nvm, and Claude Code PATH'
 description: 'My zsh prompt took a second to appear, with compinit running three times. Profiling with zprof, fixing NVM, and stopping Claude Code losing Node.'
 date: 2026-04-22 03:07:47 -0500
 categories: ['Articles']

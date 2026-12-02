@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Setting up PHPCS in Sublime Text 3'
+title: 'Setting Up PHPCS in Sublime Text 3'
 description: 'Learn how to install the Sublime Text 3 PHPCS linter packages and view errors/warnings while you type your code.'
 date: 2018-08-05 04:36:21 -0500
 modified_date: 2020-10-02 21:09:55 -0500
@@ -11,7 +11,7 @@ pillar_section: standards
 image: '/assets/uploads/2018/08/output-sublimelinter.webp'
 ---
 
-Install the [sublime-linter](https://packagecontrol.io/packages/SublimeLinter) plugin and the [sublime-linter-phpcs](https://packagecontrol.io/packages/SublimeLinter-phpcs) plugin through the Sublime Text package manager. This article assumes that you have already installed PHPCS globally on your machine, if not, follow the instructions on the [PHPCS github page](https://github.com/squizlabs/PHP_CodeSniffer). Or checkout my article on [Setting up WordPress Coding Standards (WPCS) Globally]({% post_url 2018-08-05-setting-up-wordpress-coding-standards-wpcs %}).
+Install the [sublime-linter](https://packagecontrol.io/packages/SublimeLinter) plugin and the [sublime-linter-phpcs](https://packagecontrol.io/packages/SublimeLinter-phpcs) plugin through the Sublime Text package manager. This article assumes that you have already installed PHPCS globally on your machine, if not, follow the instructions on the [PHPCS github page](https://github.com/squizlabs/PHP_CodeSniffer). Or checkout my article on [Setting Up WordPress Coding Standards (WPCS) Globally]({% post_url 2018-08-05-setting-up-wordpress-coding-standards-wpcs %}).
 
 Once both plugins are installed go to Sublime Text > Preferences > Package Settings > SublimeLinter > Settings. These instructions are assuming you’re running macOS.
 

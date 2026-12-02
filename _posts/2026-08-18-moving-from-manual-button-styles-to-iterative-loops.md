@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Moving From Manual Button Styles to Iterative Loops and the Issues That Followed'
+title: 'Moving from Manual Button Styles to Iterative Loops and the Issues That Followed'
 description: 'How about 500 lines of hand-written CTA styles became four nested SCSS loops, what the generated test page caught, and the four problems found later in the compiled CSS.'
 date: 2026-08-18 04:37:00 CDT -0500
 categories: ['Articles']
