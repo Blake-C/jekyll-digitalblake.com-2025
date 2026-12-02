@@ -341,11 +341,15 @@
 		width: 46%;
 	}
 
+	// The cursor is violet so it looks like part of the drawing and not like
+	// the reader's own pointer. layout/_motion.scss moves it up to the top
+	// edge, the way a visitor's pointer leaves through the top of a page, which
+	// is what triggers an exit-intent popup.
 	&__cursor {
-		fill: v.$pure-white;
+		fill: v.$day-violet;
 		left: 80.25%;
 		position: absolute;
-		stroke: v.$day-ink;
+		stroke: v.$pure-white;
 		stroke-linejoin: round;
 		stroke-width: 1.6;
 		top: 3.57%;

@@ -34,6 +34,31 @@ $cloud-overshoot: 15rem;
 	}
 }
 
+// The popup drawing's cursor rises from beside the modal to its resting place
+// at the top edge, which is where it stays without motion, then moves up and
+// fades out before the loop starts again.
+@keyframes cursor-exit {
+	0% {
+		opacity: 0;
+		transform: translate(-180%, 260%);
+	}
+
+	15% {
+		opacity: 1;
+	}
+
+	70% {
+		opacity: 1;
+		transform: translate(0, 0);
+	}
+
+	85%,
+	100% {
+		opacity: 0;
+		transform: translate(0, -60%);
+	}
+}
+
 @mixin drift($seconds) {
 	animation: cloud-drift #{$seconds}s linear #{-0.5 * $seconds}s infinite;
 }
@@ -68,6 +93,10 @@ $cloud-overshoot: 15rem;
 		.orb--lilac {
 			@include bob(8, -5);
 		}
+
+		.popup-art__cursor {
+			animation: cursor-exit 6s ease-in-out infinite;
+		}
 	}
 
 	[data-motion='paused'] {
@@ -75,6 +104,12 @@ $cloud-overshoot: 15rem;
 		.portrait__cloud,
 		.orb {
 			animation-play-state: paused;
+		}
+
+		// A paused animation could leave the cursor faded out, so the paused
+		// rule removes the animation and the cursor shows at its resting place.
+		.popup-art__cursor {
+			animation: none;
 		}
 	}
 }
