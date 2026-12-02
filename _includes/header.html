@@ -38,6 +38,16 @@
 			<button class="nav-modal__close" type="button" aria-label="Close navigation menu"></button>
 		</div>
 		{% include nav-items.html variant="modal" %}
+		<p class="nav-modal__contact">
+			<a
+				class="pill pill--light"
+				href="https://www.linkedin.com/in/blakecerecero/"
+				target="_blank"
+				rel="noreferrer noopener"
+				>LinkedIn<span class="show-for-sr"> (opens in a new tab)</span></a
+			>
+			{%- include email-link.html label="Email me" class="pill pill--outline-light" -%}
+		</p>
 		<div class="nav-modal__decor" aria-hidden="true">
 			{%- include night-decor.html item="sparkle" class="nav-modal__sparkle" -%}
 			{%- include night-decor.html item="moon" class="nav-modal__moon" -%}

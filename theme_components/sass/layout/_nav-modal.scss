@@ -109,6 +109,13 @@
 		}
 	}
 
+	&__contact {
+		display: flex;
+		flex-wrap: wrap;
+		gap: fn.rem-calc(12);
+		margin: fn.rem-calc(40) 0 0;
+	}
+
 	&__decor {
 		height: fn.rem-calc(110);
 		margin-top: auto;
