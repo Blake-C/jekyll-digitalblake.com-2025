@@ -66,7 +66,7 @@ Inter shipped four weights and only SemiBold 600 was used, so the other three we
 
 A Latin-only subset has no glyphs for text outside that range.
 
-Ranges map to scripts and regions. `latin` (U+0000-00FF) covers English and the accented letters used in most Western European languages, which sit in the [Latin-1 Supplement block](https://www.unicode.org/charts/nameslist/n_0080.html). `latin-ext` adds the Central and Eastern European characters from [Latin Extended-A](https://www.unicode.org/charts/nameslist/n_0100.html) and [Latin Extended-B](https://www.unicode.org/charts/nameslist/n_0180.html), including:
+Ranges map to scripts and regions. `latin` (U+0000-00FF) covers English and the accented letters used in most Western European languages, which sit in the [Latin-1 Supplement block](https://www.unicode.org/charts/PDF/U0080.pdf). `latin-ext` adds the Central and Eastern European characters from [Latin Extended-A](https://www.unicode.org/charts/PDF/U0100.pdf) and [Latin Extended-B](https://www.unicode.org/charts/PDF/U0180.pdf), including:
 
 - Polish ł
 - Czech č

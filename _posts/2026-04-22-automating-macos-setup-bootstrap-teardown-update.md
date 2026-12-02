@@ -223,11 +223,11 @@ The cause was a race condition with launchd. yabai runs as a launchd service who
 
 The fix is to stop yabai first, which is what the `yabai --stop-service` and `yabai --start-service` calls around the brew commands in the `update_cli` example above do.
 
-`--stop-service` [calls `launchctl bootout`](https://github.com/koekeishiya/yabai/blob/master/src/misc/service.h), which unloads the service. The `rm -f` on the lock file is there in case the old process left it behind.
+`--stop-service` [calls `launchctl bootout`](https://github.com/asmvik/yabai/blob/master/src/misc/service.h), which unloads the service. The `rm -f` on the lock file is there in case the old process left it behind.
 
 ## Three yabairc Commands That yabai v7.0.0 Removed
 
-The logs also showed an error on every yabai startup for three config commands that [v7.0.0 removed](https://github.com/koekeishiya/yabai/blob/master/CHANGELOG.md):
+The logs also showed an error on every yabai startup for three config commands that [v7.0.0 removed](https://github.com/asmvik/yabai/blob/master/CHANGELOG.md):
 
 - `window_topmost`
 - `window_border`

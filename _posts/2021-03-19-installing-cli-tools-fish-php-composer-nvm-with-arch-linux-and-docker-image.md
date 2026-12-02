@@ -136,5 +136,5 @@ end
 - [https://linoxide.com/add-user-to-sudoers-or-sudo-group-arch-linux/](https://linoxide.com/add-user-to-sudoers-or-sudo-group-arch-linux/)
 - [How to install, configure and use Fish Shell in Linux](https://web.archive.org/web/20201223185908/https://www.2daygeek.com/linux-fish-shell-friendly-interactive-shell/), archived. 2daygeek.com no longer responds.
 - [https://linuxhint.com/list_installed_packages_pacman_arch_linux/](https://linuxhint.com/list_installed_packages_pacman_arch_linux/)
-- [https://community.chakralinux.org/t/how-to-use-pacman-to-search-for-install-upgrade-and-uninstall-packages/7205](https://community.chakralinux.org/t/how-to-use-pacman-to-search-for-install-upgrade-and-uninstall-packages/7205)
+- [How to use pacman to search for, install, upgrade, and uninstall packages](https://web.archive.org/web/20211104155536/https://community.chakralinux.org/t/how-to-use-pacman-to-search-for-install-upgrade-and-uninstall-packages/7205) (Chakra community forum, Internet Archive copy from November 2021)
 - [https://itsfoss.com/pacman-command/](https://itsfoss.com/pacman-command/)
