@@ -29,6 +29,11 @@ tech:
     - Gravity Forms
     - WP Rocket
     - Cloudflare
+stats:
+    - value: 'Under 2s'
+      label: 'page loads, down from 5s'
+    - value: '0'
+      label: 'duplicate entry of case data, which stays in Legal Server'
 ---
 
 San Antonio Legal Services Association (SALSA) connects pro bono legal volunteers with individuals across San Antonio who cannot afford representation. I handled the implementation engagement at Gray Digital Group: wire-framing, design, and development, with direct client communication as needed. The core challenge was building a single platform that could surface both internal clinic events and third-party case listings without asking SALSA staff to maintain the same data in two places.

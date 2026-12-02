@@ -29,6 +29,15 @@ tech:
     - Calconic
     - Google Maps
     - WCAG 2.1 AA
+stats:
+    - value: '6'
+      label: 'forms customers complete and sign online instead of printing a PDF'
+    - value: '17'
+      label: 'steps in the Residential Loan Application, none of it stored in WordPress'
+    - value: '10'
+      label: 'branch pages with structured markup'
+    - value: '2.1 AA'
+      label: 'WCAG conformance, a regulatory requirement for the bank'
 ---
 
 TXN Bank is a community bank with ten branches in central Texas, running west of San Antonio out to Uvalde. It exists because of a local bank merger between Hondo National Bank, which was chartered in 1901 as First National Bank of Hondo, and Community National Bank, which opened in 1984. The merged bank needed a site on a new domain, so it was a new build, not a redesign of either bank's site. I built it at Gray Digital Group between December 2021 and January 2022, ahead of [February 22, 2022](https://www.txn.bank/txn-bank/), the date customers of both banks started being sent to the TXN Bank site. It was the last deployed project I worked on at the agency. I did the design, the development, and the QA, with Aurora Ramirez as the account executive and Richard Baugh as the production director.

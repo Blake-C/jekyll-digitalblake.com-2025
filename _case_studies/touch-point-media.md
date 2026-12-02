@@ -31,6 +31,13 @@ tech:
     - Superfish
     - WP Rocket
     - Cloudflare
+stats:
+    - value: '15+'
+      label: 'shows on the same architecture, up from four at launch'
+    - value: '0'
+      label: 'engineering work needed to add a show'
+    - value: 'Under 1s'
+      label: 'page loads with WP Rocket and Cloudflare'
 ---
 
 Touch Point Media is a healthcare podcast network that started as an internal project at Gray Digital Group, where I was the developer on the build. The designer was Josephine Medel, and I think she did a terrific job on the layout. The base framework was Foundation for Sites paired with my WP Foundation 6 starter, which meant any other developer who came onto the project got the same development environment I had without any setup friction.

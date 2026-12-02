@@ -4,6 +4,15 @@ featured: true
 order: 130
 year: '2026'
 meta_tech: ['Next.js', 'Sanity']
+stats:
+    - value: '100'
+      label: 'Lighthouse mobile score in performance, accessibility, best practices, and SEO'
+    - value: '2.1 AA'
+      label: 'WCAG target, with zero issues in the axe audit'
+    - value: '~950KB'
+      label: 'page weight, down from about 2.5MB'
+    - value: '~12 hrs'
+      label: 'from nothing to a working page with canvas animations'
 summary: 'A Teleport front-end coding challenge: the Atlas landing page rebuilt from a Figma spec in Next.js, with Canvas animations, a perfect axe score, and a 100 Lighthouse mobile run.'
 permalink: /case-studies/teleport-atlas/
 title: Teleport Atlas

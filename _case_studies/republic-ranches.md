@@ -28,6 +28,15 @@ tech:
     - SCSS
     - ACF
     - AWS S3
+stats:
+    - value: '10%'
+      label: 'more property tour bookings after the relaunch'
+    - value: '1 to 2s'
+      label: 'page loads, down from 3 to 5s'
+    - value: '8GB'
+      label: 'image library, down from 20GB'
+    - value: '200KB'
+      label: 'cap on new uploads, converted to WebP and stored on AWS S3'
 ---
 
 Republic Ranches is one of Texas's largest land and ranch brokerages, with listings across the US and international partner properties. I built the site at Gray Digital Group through a full redesign engagement that began with several rounds of wireframes before locking in a direction. The first challenge was infrastructure: the client handed us a hard drive with twenty gigabytes of listing images. I wrote a batch optimization script to process the backlog, set a 200KB cap with automatic WebP conversion for all new uploads, and offloaded the entire media library to AWS S3 using a WordPress plugin that routes uploads there automatically. That kept the server lean with just WordPress and its database, so new listings could go live without touching file size or server capacity.
