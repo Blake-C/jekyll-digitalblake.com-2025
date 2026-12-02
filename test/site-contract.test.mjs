@@ -153,6 +153,28 @@ test('every page has a title, a description, an og:image, and a CSP', () => {
 	}
 })
 
+test('the sitemap lists every indexable page and nothing else', () => {
+	const sitemap = readFileSync(join(SITE_DIR, 'sitemap.xml'), 'utf8')
+	const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(SITE_URL, ''))
+	const indexable = all.filter(({ html }) => metaName(html, 'robots') === INDEXABLE).map(p => p.url)
+
+	assert.deepEqual(
+		listed.filter((url, i) => listed.indexOf(url) !== i),
+		[],
+		'URLs listed in the sitemap more than once',
+	)
+	assert.deepEqual(
+		indexable.filter(url => !listed.includes(url)),
+		[],
+		'indexable pages missing from the sitemap',
+	)
+	assert.deepEqual(
+		listed.filter(url => !indexable.includes(url)),
+		[],
+		'sitemap URLs that are not indexable pages',
+	)
+})
+
 test('the title and share titles use seo_title when a page sets one, and title otherwise', () => {
 	const sources = [
 		...markdownIn('_case_studies').map(name => ({
