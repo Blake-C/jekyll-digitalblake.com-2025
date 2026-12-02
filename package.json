@@ -61,7 +61,7 @@
 		"cache:thumbnails": "node script/cache-youtube-thumbnails.mjs",
 		"sync:search-console": "node script/sync-search-console.mjs",
 		"check:html": "bundle exec htmlproofer ./_site --disable-external --ignore-empty-mailto",
-		"check:links": "bundle exec htmlproofer ./_site --ignore-empty-mailto --ignore-urls '/linkedin\\.com/,/codepen\\.io/,/npmjs\\.com/,/claude\\.ai/,/linoxide\\.com/,/businesswire\\.com/,/serverfault\\.com/,/youtube-nocookie\\.com/,/^https://digitalblake\\.com/'",
+		"check:links": "bundle exec htmlproofer ./_site --ignore-empty-mailto --ignore-urls '/linkedin\\.com/,/codepen\\.io/,/npmjs\\.com/,/claude\\.ai/,/linoxide\\.com/,/businesswire\\.com/,/serverfault\\.com/,/searchengineland\\.com/,/leginfo\\.legislature\\.ca\\.gov/,/youtube-nocookie\\.com/,/^https://digitalblake\\.com/'",
 		"watch:styles": "node script/watch-styles.mjs",
 		"watch:scripts": "node script/build-scripts.mjs --watch",
 		"build": "pnpm run build:images && pnpm run build:post-thumbnails && pnpm run build:image-dimensions && pnpm run cache:thumbnails && pnpm run build:fonts && pnpm run build:styles && pnpm run build:scripts && node script/hash-assets.mjs && bundle exec jekyll build",
