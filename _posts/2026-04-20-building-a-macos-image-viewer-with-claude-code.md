@@ -65,7 +65,7 @@ The slideshow steps through images in whatever sort order the gallery is using, 
 
 I wrote a `project.md` file before touching any code. It is a plain-language description of what the app should do and why, and I kept updating it as the project moved forward. Claude could read that file at the start of each session and maintain coherent context on what we were building and what decisions had already been made.
 
-Claude wrote the structural Swift quickly, including the SwiftUI view scaffolding, the file system watcher, the thumbnail cache, and the settings persistence model. It did not make the product decisions. When I wanted the Ken Burns effect, I had to work out what panning and timing meant for this app before Claude could build any of it.
+Claude wrote the structural Swift quickly, including the [SwiftUI](/2026/04/28/swiftui-vs-appkit-macos-ui-performance/) view scaffolding, the file system watcher, the thumbnail cache, and the settings persistence model. It did not make the product decisions. When I wanted the Ken Burns effect, I had to work out what panning and timing meant for this app before Claude could build any of it.
 
 Debugging took multiple rounds on some things. Describing what I was seeing on screen and pointing at the part of the code I thought was responsible got most of them. When the first pass came back with nothing, widening the search to the surrounding code usually turned it up. Answering "I can't reproduce that" with a more specific account of the symptoms worked better than accepting it.
 

@@ -6,6 +6,8 @@ date: 2026-04-28 06:53:39 CDT -0500
 modified_date: 2026-07-29 20:04:04 -0500
 categories: ['Articles']
 tags: ['swift', 'macos', 'swiftui', 'appkit', 'performance']
+pillar: claude-code-ai
+pillar_section: apps
 image: '/assets/uploads/2025/04/swiftui-vs-appkit-on-macos-layout-models-performance-and-trade-offs-og.webp'
 thumbnail: '/assets/uploads/2025/04/swiftui-vs-appkit-on-macos-layout-models-performance-and-trade-offs-social-share-image.webp'
 ---
