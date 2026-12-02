@@ -205,6 +205,8 @@ The sidebar panel is the last item in the aside on posts, case studies, and cont
 
 Code blocks keep Prism's okaidia layout, line-numbers, and toolbar plugins. `prism-styles.scss` replaces the colors with the 2027 palette, each at least 4.5:1 on the panel, and turns the toolbar into an always-visible header bar with the language on the left and Copy on the right, with no fade. `pre.line-numbers` sets its own left padding again because the panel's padding shorthand replaces the plugin's, which is where the gutter sits.
 
+In a block with line numbers the `<code>` element scrolls sideways and the `<pre>` does not, so the numbers stay in place beside their lines. The plugin puts the gutter inside `<code>`, and `<code>` is set to `position: static` so the gutter's containing block is the `<pre>`, which is outside the scroller. Setting `position: relative` back on `<code>` makes the numbers scroll away with the code again.
+
 ### Content collections
 
 | Directory           | Purpose                                                                                             | Jekyll output |

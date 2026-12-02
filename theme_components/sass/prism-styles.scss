@@ -25,6 +25,7 @@ pre[class*='language-'],
 $code-text: v.$night-text;
 $code-muted: #8a84c2;
 $code-header-height: fn.rem-calc(48);
+$code-padding-top: calc(#{$code-header-height} + #{fn.rem-calc(20)});
 
 pre[class*='language-'] {
 	background: linear-gradient(180deg, v.$code-panel-top 0%, v.$code-panel-bottom 100%);
@@ -32,7 +33,7 @@ pre[class*='language-'] {
 	border-radius: fn.rem-calc(18);
 	font-size: fn.rem-calc(14);
 	margin: 0;
-	padding: calc(#{$code-header-height} + #{fn.rem-calc(20)}) fn.rem-calc(24) fn.rem-calc(24);
+	padding: $code-padding-top fn.rem-calc(24) fn.rem-calc(24);
 }
 
 code[class*='language-'],
@@ -47,12 +48,27 @@ pre[class*='language-'] {
 
 // The shorthand padding above replaces the plugin's left padding, which is
 // where the gutter sits.
+// With line numbers, the <code> element scrolls sideways instead of the <pre>,
+// so the gutter stays in place and the numbers stay beside their lines. The
+// gutter is inside <code>, and taking position: relative off <code> makes the
+// <pre> its containing block, which is outside the scroller and does not move.
 pre[class*='language-'].line-numbers {
+	overflow: hidden;
 	padding-left: 3.8em;
+	padding-right: 0;
+
+	> code {
+		display: block;
+		overflow-x: auto;
+		padding-right: fn.rem-calc(24);
+		position: static;
+	}
 }
 
 .line-numbers .line-numbers-rows {
 	border-right: 0;
+	left: 0;
+	top: $code-padding-top;
 }
 
 .line-numbers-rows > span::before {
