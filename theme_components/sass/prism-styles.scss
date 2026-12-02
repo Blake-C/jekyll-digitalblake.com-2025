@@ -26,6 +26,9 @@ $code-text: v.$night-text;
 $code-muted: #8a84c2;
 $code-header-height: fn.rem-calc(48);
 $code-padding-top: calc(#{$code-header-height} + #{fn.rem-calc(20)});
+$code-fade-width: fn.rem-calc(56);
+// The plugin's gutter width, in em of the code's font size.
+$gutter-width: 3.8em;
 
 pre[class*='language-'] {
 	background: linear-gradient(180deg, v.$code-panel-top 0%, v.$code-panel-bottom 100%);
@@ -46,20 +49,21 @@ pre[class*='language-'] {
 	background: v.$glass-night-chip;
 }
 
-// The shorthand padding above replaces the plugin's left padding, which is
-// where the gutter sits.
 // With line numbers, the <code> element scrolls sideways instead of the <pre>,
 // so the gutter stays in place and the numbers stay beside their lines. The
 // gutter is inside <code>, and taking position: relative off <code> makes the
 // <pre> its containing block, which is outside the scroller and does not move.
+// <code> starts at the left edge of the <pre> and pads its text past the
+// gutter, so scrolled code passes under the gutter's translucent background.
 pre[class*='language-'].line-numbers {
 	overflow: hidden;
-	padding-left: 3.8em;
+	padding-left: 0;
 	padding-right: 0;
 
 	> code {
 		display: block;
 		overflow-x: auto;
+		padding-left: $gutter-width;
 		padding-right: fn.rem-calc(24);
 		position: static;
 
@@ -69,24 +73,41 @@ pre[class*='language-'].line-numbers {
 		}
 	}
 
-	// Set by theme_components/js/modules/_code-scroll.js while a line runs past
-	// the right edge.
-	&.code-scroll--more::after {
-		background: linear-gradient(90deg, rgba(v.$code-panel-bottom, 0) 0%, v.$code-panel-bottom 100%);
+	// Set by theme_components/js/modules/_code-scroll.js: --more while a line
+	// runs past the right edge, and --scrolled once the code is scrolled away
+	// from its start.
+	&.code-scroll--more::after,
+	&.code-scroll--scrolled::before {
 		bottom: 0;
 		content: '';
 		pointer-events: none;
 		position: absolute;
-		right: 0;
 		top: $code-header-height;
-		width: fn.rem-calc(56);
+		width: $code-fade-width;
+	}
+
+	&.code-scroll--more::after {
+		background: linear-gradient(90deg, rgba(v.$code-panel-bottom, 0) 0%, v.$code-panel-bottom 100%);
+		right: 0;
+	}
+
+	&.code-scroll--scrolled::before {
+		background: linear-gradient(90deg, v.$code-panel-bottom 0%, rgba(v.$code-panel-bottom, 0) 100%);
+		left: $gutter-width;
 	}
 }
 
+// The gutter spans the full gutter width, with the plugin's 0.8em gap kept on
+// its right, so its background covers everything left of the code. The
+// background is 90% opaque, so code scrolled under it still shows faintly.
 .line-numbers .line-numbers-rows {
-	border-right: 0;
+	background-color: rgba(v.$code-panel-bottom, 0.9);
+	border-right: 1px solid v.$glass-night-divider;
+	box-sizing: border-box;
 	left: 0;
+	padding-right: 0.8em;
 	top: $code-padding-top;
+	width: $gutter-width;
 }
 
 .line-numbers-rows > span::before {

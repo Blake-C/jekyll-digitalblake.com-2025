@@ -3,11 +3,14 @@
  * scroller (see prism-styles.scss). Chrome makes a scroller with nothing
  * focusable in it reachable by keyboard only from version 132, and the
  * browserslist floor is Chrome 109, so an overflowing one gets tabindex="0",
- * role="region", and a name (WCAG 2.1.1). `code-scroll--more` shows a fade on the
- * right edge until the reader has scrolled to the end of the longest line.
+ * role="region", and a name (WCAG 2.1.1). `code-scroll--more` shows a fade on
+ * the right edge until the reader has scrolled to the end of the longest line,
+ * and `code-scroll--scrolled` shows one on the left once they scroll away from
+ * the start.
  */
 
 const MORE_CLASS = 'code-scroll--more'
+const SCROLLED_CLASS = 'code-scroll--scrolled'
 
 function labelFor(pre) {
 	const language = pre.parentElement?.querySelector('.toolbar-item > span')?.textContent?.trim()
@@ -30,6 +33,7 @@ function update(code) {
 
 	const atEnd = code.scrollLeft + code.clientWidth >= code.scrollWidth - 1
 	pre.classList.toggle(MORE_CLASS, overflows && !atEnd)
+	pre.classList.toggle(SCROLLED_CLASS, overflows && code.scrollLeft > 1)
 }
 
 export default function initCodeScroll() {
