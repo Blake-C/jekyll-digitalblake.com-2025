@@ -11,6 +11,7 @@ import initRecommendationModal from './modules/_recommendation-modal'
 import initMotionToggle from './modules/_motion-toggle'
 import initPager from './modules/_pager'
 import initStickyToc from './modules/_sticky-toc'
+import initMasonry from './modules/_masonry'
 
 const hamburger = document.querySelector('.nav-hamburger')
 if (hamburger) {
@@ -33,3 +34,4 @@ initRecommendationModal()
 initMotionToggle()
 initPager()
 initStickyToc()
+initMasonry()

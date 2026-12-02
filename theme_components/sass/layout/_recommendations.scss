@@ -5,6 +5,9 @@
 @use '../helpers/variables' as v;
 
 $modal-header-gap: fn.rem-calc(20);
+$masonry-row: fn.rem-calc(8);
+$quote-line-height: 1.7;
+$wall-gap: fn.rem-calc(24);
 
 // The featured quotes on /recommendations/, in the sky.
 .featured-quotes {
@@ -123,7 +126,7 @@ $modal-header-gap: fn.rem-calc(20);
 // recommendations at the top of column two.
 .recommendation-wall {
 	display: grid;
-	gap: fn.rem-calc(24);
+	gap: $wall-gap;
 	grid-template-columns: 1fr;
 	list-style: none;
 	margin: 0;
@@ -135,6 +138,20 @@ $modal-header-gap: fn.rem-calc(20);
 
 	&__item {
 		display: flex;
+	}
+
+	// theme_components/js/modules/_masonry.js sets is-masonry and gives each
+	// item a row span that matches its card's height, so a card fills the
+	// shorter column the way the mockup stacks them. Without the script the
+	// cards stay in rows of equal height.
+	&.is-masonry {
+		grid-auto-rows: $masonry-row;
+		row-gap: 0;
+	}
+
+	&.is-masonry &__item {
+		align-self: start;
+		padding-bottom: $wall-gap;
 	}
 
 	&__card {
@@ -205,7 +222,7 @@ $modal-header-gap: fn.rem-calc(20);
 	&__quote {
 		color: v.$night-text;
 		font-size: fn.rem-calc(15);
-		line-height: 1.7;
+		line-height: $quote-line-height;
 		margin: 0;
 
 		p {
@@ -221,9 +238,18 @@ $modal-header-gap: fn.rem-calc(20);
 	// Clipping the quote only makes sense once the script that opens the modal is
 	// running, otherwise the text is unreachable. Scoped to __card because the
 	// modal clones the blockquote with its class and this would clip the copy too.
+	// The clamp length cycles through a pattern, so the cards differ in height
+	// as they do in the mockup. A recommendation shorter than its clamp shows
+	// in full.
 	.has-js &__card &__quote {
-		max-height: 17em;
+		max-height: calc(var(--clamp-lines, 10) * #{$quote-line-height}em);
 		overflow: hidden;
+	}
+
+	@each $index, $lines in (1: 6, 2: 10, 3: 12, 4: 8) {
+		&__item:nth-child(4n + #{$index}) {
+			--clamp-lines: #{$lines};
+		}
 	}
 
 	// is-clamped is set in theme_components/js/modules/_recommendation-modal.js.
