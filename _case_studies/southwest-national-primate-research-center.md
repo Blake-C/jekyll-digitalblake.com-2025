@@ -5,6 +5,7 @@ order: 50
 year: '2016'
 permalink: /case-studies/southwest-national-primate-research-center/
 title: Southwest National Primate Research Center
+seo_title: 'Southwest National Primate Research Center: WordPress Rebuild'
 description: 'A WordPress rebuild for the sister site to Texas Biomedical Research Institute, featuring a CSS-only slanted navigation, section-based inner page architecture, and a platform migration that brought page loads to 1-2 seconds.'
 thumbnail: /assets/uploads/2025/05/snprc-thumbnail.webp
 image: /assets/uploads/2025/05/snprc-full-screenshot.webp

@@ -5,6 +5,7 @@ order: 120
 year: '2021 to 2022'
 permalink: /case-studies/txn-bank/
 title: TXN Bank
+seo_title: 'TXN Bank: WordPress Site and DocuSign Loan Forms'
 description: 'A new WordPress site for a Texas community bank formed by a two-bank merger, with loan applications that merge into a PDF and route to DocuSign without any personal data being stored in WordPress.'
 thumbnail: /assets/uploads/2026/08/txn-bank-thumbnail.webp
 image: /assets/uploads/2026/08/txn-bank-home-page-carousel.webp

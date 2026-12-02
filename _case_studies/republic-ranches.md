@@ -5,6 +5,7 @@ order: 110
 year: '2021'
 permalink: /case-studies/republic-ranches/
 title: Republic Ranches
+seo_title: 'Republic Ranches: WordPress Land Brokerage Site'
 description: "A WordPress site for one of Texas's largest land brokerages, built with an interactive Google Maps property search, location-based SEO architecture, and load times cut from 3 to 5 seconds down to 1 to 2 seconds."
 thumbnail: /assets/uploads/2025/05/republic-ranches-thumbnail.webp
 image: /assets/uploads/2025/05/republic-ranches-full-screenshot.webp

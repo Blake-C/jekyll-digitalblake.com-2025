@@ -5,6 +5,7 @@ order: 90
 year: '2020'
 permalink: /case-studies/covenant-physician-partners/
 title: Covenant Physician Partners
+seo_title: 'Covenant Physician Partners: WordPress and SVG Map'
 description: 'A WordPress site for a national physician network, featuring an interactive SVG state map with static-JSON-backed filtering, a custom heart-letter carousel, and a live position/location directory powered by MixItUp.'
 thumbnail: /assets/uploads/2025/05/covenant-physician-partners-thumbnail.webp
 image: /assets/uploads/2025/05/covenant-physician-partners-homepage.webp
