@@ -1,8 +1,16 @@
+@use 'sass:list';
+@use 'sass:map';
 @use '../helpers/breakpoints' as bp;
 @use '../helpers/cards';
 @use '../helpers/functions' as fn;
 @use '../helpers/mixins' as mx;
 @use '../helpers/variables' as v;
+
+// The phone size of a page title, and how many of its em a title's longest
+// word may span before --fit shrinks it. "Recommendations" is about 10em in
+// Montserrat 800.
+$page-title-phone-size: list.nth(map.get(map.get(v.$type-scale, page-title), size), 1);
+$fit-word-width: 10.5;
 
 // The title area of an inner page, in the sky.
 .page-hero {
@@ -31,6 +39,17 @@
 		color: v.$day-ink;
 		margin: fn.rem-calc(6) 0 0;
 		text-transform: none;
+
+		// For a title with one long word, which would otherwise break mid-word
+		// on a phone.
+		&--fit {
+			@include bp.breakpoint(small only) {
+				font-size: min(
+					#{fn.rem-calc($page-title-phone-size)},
+					calc((100vw - #{fn.rem-calc(40)}) / #{$fit-word-width})
+				);
+			}
+		}
 	}
 
 	&__intro {
