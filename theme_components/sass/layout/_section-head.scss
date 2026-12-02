@@ -37,12 +37,13 @@
 	font-size: fn.rem-calc(15);
 	font-weight: 700;
 	line-height: 1.4667;
-	text-decoration: underline;
+	text-decoration: none;
 	text-underline-offset: 0.2em;
 
 	&:hover,
 	&:focus {
 		color: v.$day-ink;
+		text-decoration: underline;
 	}
 
 	&:focus-visible {
