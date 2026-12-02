@@ -191,6 +191,27 @@ test('the title and share titles use seo_title when a page sets one, and title o
 	assert.deepEqual(wrong, [], `wrong titles:\n  ${wrong.join('\n  ')}`)
 })
 
+test('every post in a guide is linked from another post in Related Posts', () => {
+	const linked = new Set()
+	for (const { url, html } of all) {
+		if (!isPost(url)) continue
+		const section = html.match(/<section class="keep-reading"[\s\S]*?<\/section>/)?.[0] ?? ''
+		for (const [, href] of section.matchAll(/href="([^"]+)"/g)) linked.add(href)
+	}
+
+	const byGuide = new Map()
+	for (const name of markdownIn('_posts')) {
+		const { pillar } = frontMatter(join(ROOT, '_posts', name))
+		if (pillar) byGuide.set(pillar, [...(byGuide.get(pillar) ?? []), postUrl(name)])
+	}
+
+	const unlinked = [...byGuide.values()]
+		.filter(urls => urls.length > 1)
+		.flat()
+		.filter(url => !linked.has(url))
+	assert.deepEqual(unlinked, [], `guide posts no other post links to:\n  ${unlinked.join('\n  ')}`)
+})
+
 test('every image carries dimensions and alt text', () => {
 	const bad = []
 	for (const { url, html } of all) {

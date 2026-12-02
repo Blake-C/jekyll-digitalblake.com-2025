@@ -258,6 +258,8 @@ author: 'author_slug' # optional, defaults to site.author.id
 
 `image` is the social share image. Post tiles and cards show `thumbnail` when it is set and `image` otherwise, through `_includes/post-image.html`. Set `thumbnail` when `image` is a share card with the title set in it, since a tile crops the card and shows pieces of the words. The three posts that have a `thumbnail` use the photo that `script/render-article-og.mjs` rendered their share card from. When `_data/image_dimensions.json` lists the 640px copy from `build:post-thumbnails`, the include loads it and offers the full file through `srcset`. Otherwise it loads the full file.
 
+Related Posts under a post in a guide shows the guide posts published just before and after it, one older and two newer, or the three nearest at either end of the guide. Tag matches, newest first, fill any slots left over, and they fill all three for a post in no guide. When Related Posts showed only the newest tag matches, 12 of the 21 posts from before 2022 got no Related Posts link from any other post, and Google had not crawled several of them. `test/site-contract.test.mjs` fails if any post in a guide with two or more posts gets no Related Posts link from another post.
+
 New post filenames follow the pattern `YYYY-MM-DD-slug.md`. Use the current date/time in America/Chicago (CT) for both the filename and `date` field.
 
 ### Pillar pages (topic clusters)
