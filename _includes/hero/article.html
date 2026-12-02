@@ -19,7 +19,7 @@
 					class="article-hero__category"
 					href="{{ '/category/' | append: category_slug | append: '/' | relative_url }}"
 				>
-					{{- category -}}
+					{{- site.data.category_labels[category] | default: category -}}
 				</a>
 			{%- endif -%}
 			<span class="article-hero__dates">

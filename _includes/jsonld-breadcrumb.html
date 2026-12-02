@@ -6,7 +6,7 @@
 	{%- if page.categories.size > 0 -%}
 		{%- assign first_cat = page.categories | first -%}
 		{%- capture cat_url -%}{{ site.url }}/category/{{ first_cat | slugify }}/{%- endcapture -%}
-		{%- capture cat_item -%}{"@type":"ListItem","position":2,"name":{{ first_cat | jsonify }},"item":"{{ cat_url }}"}{%- endcapture -%}
+		{%- capture cat_item -%}{"@type":"ListItem","position":2,"name":{{ site.data.category_labels[first_cat] | default: first_cat | jsonify }},"item":"{{ cat_url }}"}{%- endcapture -%}
 		{%- assign crumbs = crumbs | push: cat_item -%}
 		{%- capture post_item -%}{"@type":"ListItem","position":3,"name":{{ page.title | escape | jsonify }},"item":"{{ page.url | absolute_url }}"}{%- endcapture -%}
 		{%- assign crumbs = crumbs | push: post_item -%}

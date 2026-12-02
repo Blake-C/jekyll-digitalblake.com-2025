@@ -20,7 +20,10 @@
 		</div>
 	{%- endif -%}
 	<div class="latest-post__body">
-		<p class="latest-post__meta">Latest · {{ post.categories.first }}</p>
+		{%- assign latest_category = post.categories.first -%}
+		<p class="latest-post__meta">
+			Latest · {{ site.data.category_labels[latest_category] | default: latest_category }}
+		</p>
 		<h2 class="latest-post__title">
 			<a class="latest-post__link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
 		</h2>

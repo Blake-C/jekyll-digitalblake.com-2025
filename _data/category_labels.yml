@@ -1,0 +1,5 @@
+# The name a reader sees for a category, where it differs from the name in post
+# front matter. Articles shows as Posts because the whole listing is titled
+# Articles. The front matter cannot say Posts: jekyll-paginate-v2 reserves the
+# category key "posts" for every post, so /category/posts/ would list every post.
+Articles: Posts

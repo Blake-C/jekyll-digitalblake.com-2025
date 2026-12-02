@@ -11,6 +11,7 @@
 		{%- assign slug = entry[0] | slugify -%}
 		{%- if slug == wanted -%}{%- assign name = entry[0] -%}{%- endif -%}
 	{%- endfor -%}
+	{%- assign name = site.data.category_labels[name] | default: name -%}
 {%- elsif page.pagination.tag -%}
 	{%- assign kind = 'Tag' -%}
 	{%- assign wanted = page.pagination.tag | slugify -%}

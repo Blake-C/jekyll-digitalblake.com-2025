@@ -36,7 +36,7 @@
 						aria-current="page"
 					{% endif %}
 				>
-					{{- name }}
+					{{- site.data.category_labels[name] | default: name }}
 					<span class="category-filter__count">{{ site.categories[name].size }}</span></a
 				>
 			</li>

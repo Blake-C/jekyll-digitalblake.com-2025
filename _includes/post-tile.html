@@ -23,7 +23,10 @@
 	<div class="post-tile__body">
 		<p class="post-tile__meta">
 			{%- if post.categories.first -%}
-				<span class="post-tile__category">{{ post.categories.first }} · </span>
+				{%- assign tile_category = post.categories.first -%}
+				<span class="post-tile__category">
+					{{- site.data.category_labels[tile_category] | default: tile_category }} ·
+				</span>
 			{%- endif -%}
 			<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
 		</p>
