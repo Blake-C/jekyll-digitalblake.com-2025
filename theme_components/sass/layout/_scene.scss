@@ -102,16 +102,18 @@ $hills-tile-width: fn.rem-calc(2880);
 			}
 		}
 
+		// Hidden on phones, where the hero is one column and the cloud lands
+		// behind whatever content reaches its fixed offset.
 		&--small {
+			display: none;
 			height: fn.rem-calc(64);
-			left: fn.rem-calc(-60);
+			left: fn.rem-calc(-190);
 			opacity: 0.55;
-			top: fn.rem-calc(640);
+			top: fn.rem-calc(310);
 			width: fn.rem-calc(159);
 
 			@include bp.breakpoint(medium) {
-				left: fn.rem-calc(-190);
-				top: fn.rem-calc(310);
+				display: block;
 			}
 		}
 	}

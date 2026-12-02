@@ -63,8 +63,10 @@
 		}
 	}
 
+	// The fill is strong enough that the sun and clouds behind the button do
+	// not show through its label.
 	&--outline-dark {
-		background-color: v.$glass-day;
+		background-color: v.$glass-day-strong;
 		border-color: v.$day-ink;
 		color: v.$day-ink;
 
