@@ -175,6 +175,23 @@ test('the sitemap lists every indexable page and nothing else', () => {
 	)
 })
 
+test('og:image width and height match the image', () => {
+	const dimensions = JSON.parse(readFileSync(join(ROOT, '_data/image_dimensions.json'), 'utf8'))
+	const wrong = []
+	for (const { url, html } of all) {
+		const image = metaProperty(html, 'og:image')
+		if (!image) continue
+		const size = dimensions[decodeURIComponent(image.replace(SITE_URL, ''))]
+		const width = metaProperty(html, 'og:image:width')
+		const height = metaProperty(html, 'og:image:height')
+		const expected = size ? [String(size.width), String(size.height)] : [null, null]
+		if (width !== expected[0] || height !== expected[1]) {
+			wrong.push(`${url}: says ${width}x${height}, ${image} is ${expected.join('x')}`)
+		}
+	}
+	assert.deepEqual(wrong, [], `og:image sizes that do not match:\n  ${wrong.join('\n  ')}`)
+})
+
 test('the title and share titles use seo_title when a page sets one, and title otherwise', () => {
 	const sources = [
 		...markdownIn('_case_studies').map(name => ({
