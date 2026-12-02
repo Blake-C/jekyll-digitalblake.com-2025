@@ -77,10 +77,12 @@ nav_pages:
     - title: Case Studies
       url: '/case-studies/'
       home_href: '#case-studies'
-    - title: Recs
+    - title: References
+      menu_title: Recommendations # the hamburger menu has room for the full word
       url: '/recommendations/'
       home_href: '#recommendations'
-    - title: Code
+    - title: Projects
+      menu_title: Coding Projects
       url: '/coding-projects/'
       home_href: '#code-samples'
     - title: Articles

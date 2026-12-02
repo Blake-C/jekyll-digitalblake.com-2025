@@ -1,5 +1,7 @@
 {%- comment -%}
-	include.variant is "header" or "modal".
+	include.variant is "header" or "modal". The modal shows an item's
+	`menu_title` when it has one, since the modal has room for a longer label
+	than the desktop header.
 {%- endcomment -%}
 <ul class="nav-menu nav-menu--{{ include.variant }}">
 	{%- for nav in site.nav_pages -%}
@@ -25,7 +27,11 @@
 					aria-current="page"
 				{% endif %}
 			>
-				{{- nav.title -}}
+				{%- if include.variant == 'modal' -%}
+					{{- nav.menu_title | default: nav.title -}}
+				{%- else -%}
+					{{- nav.title -}}
+				{%- endif -%}
 			</a>
 		</li>
 	{%- endfor -%}
