@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 'The Impacts of Regression Testing'
-description: 'Adding Playwright and Lighthouse to my own site found missing JSON-LD on 14 case studies, WCAG violations axe missed, a layout shift, and an SVG dropping performance score to 57.'
+description: 'Playwright and Lighthouse found missing JSON-LD on 14 of my case studies, WCAG violations axe missed, a layout shift, and an SVG that cut performance to 57.'
 date: 2026-09-08 14:30:39 CDT -0500
 categories: ['Articles']
 tags: ['testing', 'regression-testing', 'playwright', 'lighthouse', 'accessibility', 'performance', 'jekyll']

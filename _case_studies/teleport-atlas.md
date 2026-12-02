@@ -17,7 +17,7 @@ summary: 'A Teleport front-end coding challenge: the Atlas landing page rebuilt 
 permalink: /case-studies/teleport-atlas/
 title: Teleport Atlas
 seo_title: 'Teleport Atlas: Next.js and Sanity Landing Page'
-description: 'A Teleport front-end coding challenge: the Atlas product landing page rebuilt from a Figma spec in Next.js, with Canvas product animations, a perfect axe score, and a 100 Lighthouse mobile run.'
+description: 'A Teleport front-end coding challenge: the Atlas landing page rebuilt from a Figma spec in Next.js, with a perfect axe score and a 100 Lighthouse mobile run.'
 thumbnail: /assets/uploads/2026/07/teleport-atlas-thumbnail.webp
 image: /assets/uploads/2026/07/teleport-atlas-demo-product-for-sale-full-page-screenshot.webp
 hero_image: /assets/uploads/2026/07/teleport-atlas-hero.webp

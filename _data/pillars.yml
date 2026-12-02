@@ -4,7 +4,7 @@
 claude-code-ai:
     title: Building with Claude Code
     url: /guides/building-with-claude-code/
-    description: 'How I build, debug, and customize real software with Claude Code, including native macOS apps in a language I do not know.'
+    description: "How I build, debug, and customize real software with Claude Code, including macOS apps in a new language I'm exploring."
 wordpress-php:
     title: WordPress and PHP Development
     url: /guides/wordpress-and-php/

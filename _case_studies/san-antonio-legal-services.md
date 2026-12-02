@@ -6,7 +6,7 @@ year: '2021'
 permalink: /case-studies/san-antonio-legal-services/
 title: San Antonio Legal Services Association
 seo_title: 'San Antonio Legal Services Association: WordPress Migration'
-description: "A WordPress platform built for one of San Antonio's largest pro bono legal organizations, with dual API integration, an authenticated resource library, and a public events calendar."
+description: "A WordPress site for one of San Antonio's largest pro bono legal groups, with two API integrations, a login-protected resource library, and an events calendar."
 thumbnail: /assets/uploads/2025/05/salsa-thumbnail.webp
 image: /assets/uploads/2025/05/salsa-full-screenshot.webp
 hero_image: /assets/uploads/2025/05/salsa-hero.webp

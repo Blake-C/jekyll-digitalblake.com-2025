@@ -18,7 +18,7 @@ summary: 'A ground-up WordPress rebuild of seismic.com, followed by a migration 
 permalink: /case-studies/seismic/
 title: Seismic
 seo_title: 'Seismic: WordPress Rebuild and Sitecore Migration'
-description: 'A ground-up WordPress rebuild of seismic.com, from about 40 pages at the phase one launch to about 1,000 pages after the blog and enablement explainers were rebuilt, followed by a migration to Sitecore in 2025. The 2022 launch drove a 50% traffic increase within the first year.'
+description: 'A ground-up WordPress rebuild of seismic.com that grew from about 40 pages to about 1,000, raised traffic 50% in its first year, and moved to Sitecore in 2025.'
 thumbnail: /assets/uploads/2025/05/seismic-thumbnail.webp
 image: /assets/uploads/2025/05/seismic-full-screenshot.webp
 hero_image: /assets/uploads/2025/05/seismic-hero.webp

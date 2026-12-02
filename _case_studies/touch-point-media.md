@@ -6,7 +6,7 @@ year: '2018'
 permalink: /case-studies/touch-point-media/
 title: Touch Point Media
 seo_title: 'Touch Point Media: WordPress Podcast Network'
-description: 'A WordPress podcast network for healthcare shows, built with Seriously Simple Podcasting and a custom post type architecture that scaled from four shows to fifteen without per-show engineering.'
+description: 'A WordPress podcast network for healthcare shows, built on Seriously Simple Podcasting with a custom post type setup that grew from four shows to fifteen.'
 thumbnail: /assets/uploads/2025/05/touch-point-media-thumbnail.webp
 image: /assets/uploads/2025/05/touch-point-media-full-screenshot.webp
 hero_image: /assets/uploads/2025/05/touch-point-media-hero.webp

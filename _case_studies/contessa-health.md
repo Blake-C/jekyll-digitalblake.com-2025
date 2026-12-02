@@ -6,7 +6,7 @@ year: '2015'
 permalink: /case-studies/contessa-health/
 title: Contessa Health
 seo_title: 'Contessa Health: WordPress Site for Bundled Care'
-description: 'A 2015 WordPress build for a surgical bundled-care company: an asymmetric split layout with a sticky contact CTA, SVG-driven feature sections, an animated multi-step logo carousel, and the first flip-card implementation from Gray Digital Group.'
+description: 'A 2015 WordPress build for a surgical bundled-care company, with a sticky contact CTA, SVG feature sections, an animated logo carousel, and flip cards.'
 thumbnail: /assets/uploads/2025/05/contessa-health-thumbnail.webp
 image: /assets/uploads/2025/05/contessa-health-full-screenshot.webp
 hero_image: /assets/uploads/2025/05/contessa-health-hero.webp

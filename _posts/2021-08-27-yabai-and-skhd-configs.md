@@ -3,7 +3,7 @@ layout: post
 title: 'My yabai and skhd Config for macOS Tiling Window Management'
 date: 2021-08-27 22:24:57 -0500
 modified_date: 2026-07-21 20:04:04 -0500
-description: 'My complete yabai setup for tiling window management on macOS, with the Karabiner Elements bindings (and the archived skhd config) that drive it: rules, scripts, keybindings, and mouse buttons you can copy and adapt.'
+description: 'My yabai setup for tiling window management on macOS, with the Karabiner Elements bindings and archived skhd config that power it, ready to copy and adapt.'
 categories: ['Snippets']
 tags: ['command-line', 'learning', 'shell-script']
 pillar: shell-macos

@@ -6,7 +6,7 @@ year: '2016'
 permalink: /case-studies/texas-biomedical-research-institute/
 title: Texas Biomedical Research Institute
 seo_title: 'Texas Biomedical Research Institute: WordPress Rebuild'
-description: "A WordPress rebuild for one of the nation's leading biomedical research institutions, migrating off Sitefinity onto a responsive Foundation for Sites base with a CSS-only slanted nav and a static-JSON scientist filtering system."
+description: 'A WordPress rebuild for a leading biomedical research institute, moved off Sitefinity onto Foundation for Sites, with a static-JSON scientist filter.'
 thumbnail: /assets/uploads/2025/05/texas-biomedical-research-institute-thumbnail.webp
 image: /assets/uploads/2025/05/texas-biomedical-research-institute-full-screenshot.webp
 hero_image: /assets/uploads/2025/05/texas-biomedical-research-institute-hero.webp

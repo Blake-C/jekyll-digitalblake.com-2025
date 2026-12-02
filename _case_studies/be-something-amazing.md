@@ -6,7 +6,7 @@ year: '2018'
 permalink: /case-studies/be-something-amazing/
 title: Be Something Amazing
 seo_title: 'Be Something Amazing: Drupal 7 Career Site'
-description: 'A Drupal 7 career exploration site with a full visual redesign and an interactive JavaScript filterable grid for discovering skilled-trade career paths, loading in under 1 second on launch.'
+description: 'A Drupal 7 career exploration site with a visual redesign and a filterable JavaScript grid of skilled-trade careers, loading in under 1 second at launch.'
 thumbnail: /assets/uploads/2025/05/besomethingamazing-thumbnail.webp
 image: /assets/uploads/2025/05/besomethingamazing-full-screenshot.webp
 hero_image: /assets/uploads/2025/05/besomethingamazing-hero.webp

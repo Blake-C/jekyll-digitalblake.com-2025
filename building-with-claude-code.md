@@ -2,7 +2,7 @@
 layout: content-page
 title: Building with Claude Code
 permalink: /guides/building-with-claude-code/
-description: 'How I build, debug, and customize real software with Claude Code, including native macOS apps in a language I do not know. A running index of the projects and write-ups.'
+description: "How I build, debug, and customize real software with Claude Code, including macOS apps in a new language I'm exploring."
 pillar: claude-code-ai
 toc:
     - label: Brief

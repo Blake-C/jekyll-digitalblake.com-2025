@@ -6,7 +6,7 @@ year: '2015'
 permalink: /case-studies/martin-ventures/
 title: Martin Ventures
 seo_title: 'Martin Ventures: Static Site to WordPress'
-description: "Gray Digital Group's first WordPress build for Martin Ventures in 2015, migrated from a 2014 static site, featuring a rotating logo grid, a section-scoped modal system built on Remodal, and a team page with an inline banner-swap pattern driven by scroll anchors."
+description: "Gray Digital Group's first WordPress build for Martin Ventures in 2015, moved off a 2014 static site, with a rotating logo grid and modals built on Remodal."
 thumbnail: /assets/uploads/2025/05/martin-ventures-thumbnail.webp
 image: /assets/uploads/2025/05/martin-ventures-homepage.webp
 hero_image: /assets/uploads/2025/05/martin-ventures-hero.webp

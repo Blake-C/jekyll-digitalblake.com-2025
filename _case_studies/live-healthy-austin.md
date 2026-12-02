@@ -6,7 +6,7 @@ year: '2015'
 permalink: /case-studies/live-healthy-austin/
 title: Live Healthy Austin
 seo_title: "Live Healthy Austin: WordPress Blog for St. David's"
-description: "A mobile-responsive WordPress blog for St. David's HealthCare, built at Gray Digital Group in 2015 with a card-based home page, animated category navigation, and sub-one-second load times."
+description: "A mobile-responsive WordPress blog for St. David's HealthCare, built in 2015 with a card-based home page, animated category navigation, and sub-second loads."
 thumbnail: /assets/uploads/2025/05/live-healthy-austin-thumbnail.webp
 image: /assets/uploads/2025/05/live-healthy-austin-saint-david-s-healthcare-home-page.webp
 hero_image: /assets/uploads/2025/05/live-healthy-austin-hero.webp
