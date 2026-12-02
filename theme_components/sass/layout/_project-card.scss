@@ -148,8 +148,12 @@
 	box-shadow: v.$shadow-card-night;
 	display: grid;
 	gap: fn.rem-calc(16) fn.rem-calc(24);
-	grid-template-columns: fn.rem-calc(56) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr);
 	padding: fn.rem-calc(24);
+
+	@include bp.breakpoint(medium) {
+		grid-template-columns: fn.rem-calc(56) minmax(0, 1fr);
+	}
 
 	@include bp.breakpoint(large) {
 		align-items: center;
@@ -205,11 +209,15 @@
 		max-width: fn.rem-calc(620);
 	}
 
+	// Under the text from the medium breakpoint, and beside it from large.
 	&__actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: fn.rem-calc(12);
-		grid-column: 1 / -1;
+
+		@include bp.breakpoint(medium) {
+			grid-column: 2;
+		}
 
 		@include bp.breakpoint(large) {
 			grid-column: auto;
