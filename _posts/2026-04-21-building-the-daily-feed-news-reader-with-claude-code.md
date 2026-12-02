@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 'Building The Daily Feed News Reader with Claude Code'
+seo_title: 'Building a macOS RSS Reader in Swift with Claude Code'
 description: 'How I built The Daily Feed, a native macOS RSS reader, in Swift with Claude Code, with SQLite full-text search and Ollama-generated reading quizzes.'
 date: 2026-04-21 21:45:48 -0500
 categories: ['Articles']

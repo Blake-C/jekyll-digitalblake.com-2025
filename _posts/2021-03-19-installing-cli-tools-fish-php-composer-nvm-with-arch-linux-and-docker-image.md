@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 'Installing fish, PHP, Composer, and nvm on Arch Linux (with Docker)'
+seo_title: 'Install fish Shell on Arch Linux, with nvm, PHP, and Composer'
 description: 'How to install the fish shell, PHP, Composer, and nvm on Arch Linux, with a Docker image setup. Step-by-step commands and config notes.'
 date: 2021-03-19 01:38:13 -0500
 modified_date: 2026-07-21 20:04:04 -0500

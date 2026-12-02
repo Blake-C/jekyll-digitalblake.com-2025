@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 'Automating macOS Setup with Bootstrap and Teardown Scripts'
+seo_title: 'Automating macOS Setup with Homebrew and Shell Scripts'
 description: 'How I replaced an afternoon of new-Mac setup with bootstrap.sh, and why the teardown script has to be written at the same time.'
 date: 2026-04-22 17:44:08 CDT -0500
 modified_date: 2026-07-29 20:04:04 -0500
