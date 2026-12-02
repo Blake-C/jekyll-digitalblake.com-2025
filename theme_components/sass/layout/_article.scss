@@ -106,6 +106,13 @@
 
 	color: v.$night-text;
 
+	// A heading reached from "On this page" or a #fragment in the URL stops this
+	// far below the top of the window, clear of the 8px reading progress bar
+	// fixed there. _smooth-scroll.js uses scrollIntoView, which honors it.
+	[id] {
+		scroll-margin-top: fn.rem-calc(40);
+	}
+
 	p:not([class]) {
 		font: inherit;
 		margin: 0 0 fn.rem-calc(24);
