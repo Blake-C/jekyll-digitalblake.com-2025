@@ -8,7 +8,7 @@
 		"alternateName": {{ site.title | jsonify }},
 		"url": "{{ site.url }}",
 		"jobTitle": {{ default_author.jobTitle | jsonify }},
-		"image": "{{ site.url }}/assets/icons/apple-touch-icon-180x180.png",
+		"image": {{ default_author.avatar | absolute_url | jsonify }},
 		"description": {{ default_author.description | jsonify }},
 		{%- if default_author.location %}
 		"address": {
