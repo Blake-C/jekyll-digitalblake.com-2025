@@ -8,7 +8,7 @@ categories: ['Notes']
 tags: ['arch', 'command-line', 'docker', 'linux']
 pillar: docker-linux
 pillar_section: linux
-image: '/assets/uploads/2021/03/Installing-CLI-Tools-fish-php-composer-nvm-with-Arch-Linux-and-Docker-Image-1200x630-facebook-share.webp'
+image: '/assets/uploads/2021/03/installing-cli-tools-fish-php-composer-nvm-with-arch-linux-and-docker-image.webp'
 ---
 
 I wanted to try [fish](https://fishshell.com/) because I kept reading how fast it was, and eventually the curiosity got the better of me. What I did not want was to tear up the shell setup on my main machine to find out. So I set the whole thing up inside a Docker container instead: something I could spin up, break, and throw away, pre-configure once, and re-run on another machine later if I needed to. That is why everything below runs in a container rather than on the host.

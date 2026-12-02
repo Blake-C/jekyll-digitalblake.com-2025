@@ -8,7 +8,7 @@ categories: ['Tutorials']
 tags: ['command-line', 'docker', 'ubuntu', 'windows']
 pillar: docker-linux
 pillar_section: linux
-image: '/assets/uploads/2021/01/random-1-1200x630-facebook-share.webp'
+image: '/assets/uploads/2021/01/install-ubuntu-and-docker-desktop-for-windows-10-early-2021.webp'
 render_with_liquid: false
 ---
 

@@ -8,7 +8,7 @@ categories: ['Notes']
 tags: ['php', 'php7', 'phpcs', 'wordpress']
 pillar: wordpress-php
 pillar_section: language
-image: '/assets/uploads/2019/02/features-new-to-php7-1200x630-facebook-share.webp'
+image: '/assets/uploads/2019/02/features-new-to-php7.webp'
 ---
 
 These notes are from [PHP 7 New Features](https://www.linkedin.com/learning/php-7-new-features), a LinkedIn Learning course by Kevin Skoglund.

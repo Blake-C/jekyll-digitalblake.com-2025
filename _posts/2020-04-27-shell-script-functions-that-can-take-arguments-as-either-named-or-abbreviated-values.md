@@ -8,7 +8,7 @@ categories: ['Snippets']
 tags: ['command-line', 'learning', 'macos', 'shell-script']
 pillar: shell-macos
 pillar_section: scripting
-image: '/assets/uploads/2020/04/facebook.webp'
+image: '/assets/uploads/2020/04/shell-script-functions-that-can-take-arguments-as-either-named-or-abbreviated-values.webp'
 ---
 
 ```bash

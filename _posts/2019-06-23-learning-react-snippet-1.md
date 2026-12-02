@@ -6,7 +6,7 @@ modified_date: 2020-10-02 21:09:52 -0500
 description: 'Snippet from React learning course.'
 categories: ['Snippets']
 tags: ['javascript', 'react']
-image: '/assets/uploads/2019/06/react-screen-facebook.webp'
+image: '/assets/uploads/2019/06/learning-react-snippet-1.webp'
 ---
 
 ## Notes for myself

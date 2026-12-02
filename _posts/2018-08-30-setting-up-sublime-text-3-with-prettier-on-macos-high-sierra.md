@@ -6,7 +6,7 @@ date: 2018-08-30 23:50:53 -0500
 modified_date: 2020-10-02 21:09:54 -0500
 categories: ['Tutorials']
 tags: ['javascript', 'prettier', 'sublime-text', 'wordpress']
-image: '/assets/uploads/2018/08/prettier-sublime-facebook.webp'
+image: '/assets/uploads/2018/08/setting-up-sublime-text-3-with-prettier-on-macos-high-sierra.webp'
 ---
 
 > Prettier is an opinionated code formatter. It enforces a consistent style by parsing your code and re-printing

@@ -8,7 +8,7 @@ categories: ['Notes']
 tags: ['docker']
 pillar: docker-linux
 pillar_section: docker
-image: '/assets/uploads/2018/08/docker-notes-1200x630-facebook-share.webp'
+image: '/assets/uploads/2018/08/docker-notes.webp'
 ---
 
 ### Resources

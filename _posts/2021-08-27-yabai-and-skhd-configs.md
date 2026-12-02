@@ -8,7 +8,7 @@ categories: ['Snippets']
 tags: ['command-line', 'learning', 'shell-script']
 pillar: shell-macos
 pillar_section: macos
-image: '/assets/uploads/2021/08/random-1-1200x630-facebook-share-1.webp'
+image: '/assets/uploads/2021/08/yabai-and-skhd-configs.webp'
 ---
 
 [Yabai](https://github.com/koekeishiya/yabai) is a tiling window manager for macOS, and [skhd](https://github.com/koekeishiya/skhd) is a keyboard hotkey daemon from the same author that drives it. I have been running this setup for years and I do not see myself going back. The point of it, for me, is not having to rearrange windows by hand as I open and close them. I open a browser, then I need a document or a second page beside it, I hit command-N, and yabai picks up the new window and drops it into place on its own.

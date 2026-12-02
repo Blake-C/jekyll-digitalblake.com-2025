@@ -8,7 +8,7 @@ categories: ['Articles']
 tags: ['command-line', 'learning', 'macos', 'shell-script']
 pillar: shell-macos
 pillar_section: scripting
-image: '/assets/uploads/2020/04/facebook-1.webp'
+image: '/assets/uploads/2020/04/how-to-quickly-convert-multiple-word-documents-to-pdfs-on-macos.webp'
 ---
 
 If you need to convert a single word document to a pdf it’s easy enough to open the file in Microsoft Word or Adobe Acrobat and save it out as a PDF. However, what if you have multiple documents you need to convert to a PDF, we’re talking about tens or even hundreds of Word Documents that need to be converted. This could be articles you’ve written that you now want to share through a website archive linking out the PDF documents or HR documents that need to be saved in less editable file format for archive purposes.

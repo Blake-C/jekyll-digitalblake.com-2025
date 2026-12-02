@@ -8,7 +8,7 @@ categories: ['Snippets']
 tags: ['command-line', 'macos', 'shell-script']
 pillar: shell-macos
 pillar_section: macos
-image: '/assets/uploads/2020/02/facebook-hide-desktop-icons-in-macos.webp'
+image: '/assets/uploads/2020/02/hide-desktop-icons-in-macos.webp'
 ---
 
 When I need to hold a training through a screen share with my desktop in full display I usually don’t want the people I am training to see any current projects, research, and notes that might be sitting on my desktop. There are several reasons why you might want to hide your desktop while doing a screen share:

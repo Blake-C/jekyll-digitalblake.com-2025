@@ -6,7 +6,7 @@ date: 2019-10-10 01:52:05 -0500
 modified_date: 2020-10-02 21:09:52 -0500
 categories: ['Tutorials']
 tags: ['build-systems', 'command-line', 'foundation', 'foundation-for-emails']
-image: '/assets/uploads/2019/10/facebook.webp'
+image: '/assets/uploads/2019/10/fixing-foundation-for-emails-on-node-10-15-3-in-october-2019.webp'
 ---
 
 If you have been wanting to use Foundation for Emails, you’ll notice that the email building framework has not been updated since 2016. That’s over 3 years ago.

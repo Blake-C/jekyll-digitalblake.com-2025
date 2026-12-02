@@ -8,7 +8,7 @@ categories: ['Snippets']
 tags: ['docker', 'shell-script']
 pillar: docker-linux
 pillar_section: docker
-image: '/assets/uploads/2018/08/helpful-docker-shell-script-aliases-and-functions-1200x630-facebook-share.webp'
+image: '/assets/uploads/2018/08/helpful-docker-shell-script-aliases-and-functions.webp'
 render_with_liquid: false
 ---
 

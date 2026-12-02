@@ -8,7 +8,7 @@ categories: ['Notes']
 tags: ['command-line', 'linux', 'ubuntu']
 pillar: docker-linux
 pillar_section: linux
-image: '/assets/uploads/2021/02/random-1-1200x630-facebook-share.webp'
+image: '/assets/uploads/2021/02/creating-user-through-command-line-on-linux-ubuntu-20-04.webp'
 ---
 
 ![Decorative header image for a Linux Ubuntu 20.04 guide](/assets/uploads/2021/02/random-1.webp)

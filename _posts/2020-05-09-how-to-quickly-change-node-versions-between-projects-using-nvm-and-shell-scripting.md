@@ -8,7 +8,7 @@ categories: ['Snippets']
 tags: ['command-line', 'learning', 'macos', 'node', 'shell-script']
 pillar: shell-macos
 pillar_section: scripting
-image: '/assets/uploads/2020/05/facebook.webp'
+image: '/assets/uploads/2020/05/how-to-quickly-change-node-versions-between-projects-using-nvm-and-shell-scripting.webp'
 ---
 
 I switch between projects that use different versions of node very often. What I typically have to do is open the package.json and find the node version then use nvm to switch to that node version. I do this often enough that I wanted to automate this process to save some time.

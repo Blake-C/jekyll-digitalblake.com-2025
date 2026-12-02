@@ -8,7 +8,7 @@ categories: ['Tutorials']
 tags: ['composer', 'homebrew', 'phpcs', 'wordpress', 'wpcs']
 pillar: wordpress-php
 pillar_section: standards
-image: '/assets/uploads/2018/08/setting-up-wordpress-coding-standards-wpcs-1200x630-facebook-share.webp'
+image: '/assets/uploads/2018/08/setting-up-wordpress-coding-standards-wpcs.webp'
 ---
 
 ### Install Homebrew

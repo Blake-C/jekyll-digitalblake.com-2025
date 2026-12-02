@@ -8,7 +8,7 @@ categories: ['Snippets']
 tags: ['macos', 'shell-script']
 pillar: shell-macos
 pillar_section: macos
-image: '/assets/uploads/2018/08/adding-empty-spaces-to-macos-dock-1200x630-facebook-share.webp'
+image: '/assets/uploads/2018/08/adding-empty-spaces-to-macos-dock.webp'
 ---
 
 ### Shell Script Function
