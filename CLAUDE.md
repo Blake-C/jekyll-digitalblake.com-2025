@@ -191,6 +191,8 @@ The header sits in normal flow on the sky and does not stick, since its dark tex
 
 `script/build-starfield.mjs` writes the two star tiles from a seeded generator, so it is deterministic like `build:fonts`. The tiles are 641 and 967 px, both prime, so the two layers do not line up and the pattern does not visibly repeat.
 
+The post, case study, and content page layouts set `reading: true` in their front matter, which gives the night block `night--reading`. On those pages each star tile is its own pseudo-element with its own mask, which dims the 641 px tile to half and removes the 967 px tile behind the main column of `.article-layout`, so a star does not land between letters, where it reads as a period. A content page with `wide: true` also gets `night--reading-wide`, which widens the masked column to the full content width. The mask's column edges in `layout/_scene-images.scss` repeat the widths in `layout/_article-layout.scss`, so a change to the `.article-layout` columns has to be made in both files.
+
 ### Articles listing
 
 `/articles/` uses `_layouts/articles.html`, and the category and tag pages built by jekyll-paginate-v2's autopages use `_layouts/archive.html`. Both render the same `_includes/post-listing.html` grid and `_includes/pager.html`. Page 1 of `/articles/` shows the newest post as a large card in the sky, so `articles/index.html` sets `offset: 1` in its own `pagination:` front matter and the grid starts at the second post; the category and tag pages keep 0 and list every post. The intro paragraph is the `intro` front matter field on that page rather than its body, since the hero is rendered from `base.html` and only sees the page's unrendered content. Its links are root-relative because `baseurl` is empty.

@@ -1,3 +1,4 @@
+@use '../helpers/breakpoints' as bp;
 @use '../helpers/variables' as v;
 
 // Only the external stylesheet loads this partial. Critical CSS is inlined
@@ -6,6 +7,63 @@
 
 .night {
 	background: url('../images/2027/stars-a.svg'), url('../images/2027/stars-b.svg'), v.$night-gradient;
+}
+
+// On a page of long text the stars behind the reading column are thinned, so
+// a dot does not land between letters and read as a period. Each tile is a
+// layer of its own so the two can be masked differently: one is dimmed in the
+// column and the other is removed from it. The column edges match the main
+// column of .article-layout.
+$column-fade: 2rem;
+
+.night--reading {
+	--column-start: 1.25rem;
+	--column-end: calc(100% - 1.25rem);
+
+	background: v.$night-gradient;
+	isolation: isolate;
+	position: relative;
+
+	@include bp.breakpoint(large) {
+		--column-start: max(1.25rem, 50% - 35rem);
+		--column-end: min(50% + 10rem, 1.25rem + (100% - 5rem) * 2 / 3);
+	}
+
+	&::before,
+	&::after {
+		content: '';
+		inset: 0;
+		mask-image: linear-gradient(
+			90deg,
+			#000 calc(var(--column-start) - #{$column-fade}),
+			rgb(0 0 0 / var(--column-alpha)) var(--column-start),
+			rgb(0 0 0 / var(--column-alpha)) var(--column-end),
+			#000 calc(var(--column-end) + #{$column-fade})
+		);
+		pointer-events: none;
+		position: absolute;
+		z-index: -1;
+	}
+
+	&::before {
+		--column-alpha: 0.5;
+
+		background-image: url('../images/2027/stars-a.svg');
+	}
+
+	&::after {
+		--column-alpha: 0;
+
+		background-image: url('../images/2027/stars-b.svg');
+	}
+}
+
+// A content page with `wide: true` has no sidebar, so its column runs the full
+// content width.
+.night--reading-wide {
+	@include bp.breakpoint(large) {
+		--column-end: min(50% + 35rem, 100% - 1.25rem);
+	}
 }
 
 .hills {

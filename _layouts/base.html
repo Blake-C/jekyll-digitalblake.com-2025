@@ -27,7 +27,7 @@
 			>
 				{%- include sky.html hero=hero -%}
 
-				<div class="night">
+				<div class="night{% if layout.reading %} night--reading{% if page.wide %} night--reading-wide{% endif %}{% endif %}">
 					{{ content }}
 
 					{%- if page.show_recommendations -%}
