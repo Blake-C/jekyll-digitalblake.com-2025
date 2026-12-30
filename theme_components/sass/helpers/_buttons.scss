@@ -1,4 +1,12 @@
+@use 'sass:list';
 @use 'variables' as v;
+
+// Read by _liquid-fill.js.
+@mixin liquid($colors) {
+	--liquid-deep: #{list.nth($colors, 1)};
+	--liquid-light: #{list.nth($colors, 2)};
+	--liquid-shine: #{list.nth($colors, 3)};
+}
 
 // The rounded buttons from the 2027 design. --dark and --outline-dark sit on
 // the day sky, --light and --outline-light on the night background.
@@ -54,6 +62,8 @@
 	}
 
 	&--dark {
+		@include liquid(v.$liquid-violet);
+
 		background-color: v.$day-ink;
 		background-image: v.$glaze-dark;
 		box-shadow: v.$rim-button-dark, v.$shadow-button;
@@ -68,6 +78,8 @@
 	}
 
 	&--outline-dark {
+		@include liquid(v.$liquid-lilac);
+
 		background-image: v.$glaze-day;
 		border-color: v.$day-ink;
 		box-shadow: v.$rim-button-day;
@@ -81,6 +93,8 @@
 	}
 
 	&--light {
+		@include liquid(v.$liquid-cyan);
+
 		background-color: v.$pure-white;
 		background-image: v.$glaze-light;
 		box-shadow: v.$rim-button-light, v.$glow-button-night;
@@ -94,6 +108,8 @@
 	}
 
 	&--outline-light {
+		@include liquid(v.$liquid-violet);
+
 		background-image: v.$glaze-night;
 		border-color: v.$pure-white;
 		box-shadow: v.$rim-button-night;
@@ -119,5 +135,31 @@
 		min-height: 2.875rem;
 		min-width: 0;
 		padding-inline: 1.375rem;
+	}
+
+	// Set by _liquid-fill.js while the liquid can run. The fill color holds
+	// still on hover because the liquid covers it.
+	&--liquid {
+		isolation: isolate;
+		overflow: hidden;
+		position: relative;
+
+		&.pill--dark {
+			background-color: v.$day-ink;
+		}
+
+		&.pill--outline-dark,
+		&.pill--outline-light {
+			background-color: transparent;
+		}
+	}
+
+	&__liquid {
+		height: 100%;
+		inset: 0;
+		pointer-events: none;
+		position: absolute;
+		width: 100%;
+		z-index: -1;
 	}
 }

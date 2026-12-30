@@ -13,6 +13,7 @@ import initPager from './modules/_pager'
 import initStickyToc from './modules/_sticky-toc'
 import initMasonry from './modules/_masonry'
 import initCategoryMenu from './modules/_category-menu'
+import initLiquidFill from './modules/_liquid-fill'
 
 const hamburger = document.querySelector('.nav-hamburger')
 if (hamburger) {
@@ -37,3 +38,4 @@ initPager()
 initStickyToc()
 initMasonry()
 initCategoryMenu()
+initLiquidFill()

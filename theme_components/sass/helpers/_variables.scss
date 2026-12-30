@@ -119,6 +119,12 @@ $glaze-day: linear-gradient(rgb(255 255 255 / 90%), rgb(255 255 255 / 60%));
 $glaze-light: linear-gradient($pure-white, #ede4ff);
 $glaze-night: linear-gradient(rgb(255 255 255 / 18%), rgb(255 255 255 / 5%));
 
+// Each list is the deepest color, the lightest color, and the highlight of the
+// liquid that fills a large button. A label has to reach 4.5:1 on the first two.
+$liquid-violet: #43209a #7d54d4 #d9caff;
+$liquid-lilac: #b79ef8 #f1ebff $pure-white;
+$liquid-cyan: #7fe0ec #dcfcff $pure-white;
+
 $radius-pill: 999px;
 $radius-card-large: 28px;
 $radius-card: 24px;
