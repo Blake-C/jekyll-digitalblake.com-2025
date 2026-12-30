@@ -61,13 +61,14 @@
 			</p>
 		{%- endif -%}
 	</div>
-	{%- if page.image -%}
-		{%- assign dims = site.data.image_dimensions[page.image] -%}
+	{%- assign hero_src = page.thumbnail | default: page.image -%}
+	{%- if hero_src -%}
+		{%- assign dims = site.data.image_dimensions[hero_src] -%}
 		<div class="article-hero__media">
 			<div class="article-hero__frame">
 				<img
 					class="article-hero__img"
-					src="{{ page.image | relative_url }}"
+					src="{{ hero_src | relative_url }}"
 					alt=""
 					{% if dims %}
 						width="{{ dims.width }}" height="{{ dims.height }}"
