@@ -11,15 +11,23 @@
 	color: v.$pure-white;
 
 	&__media {
-		aspect-ratio: 640 / 336;
+		background-color: v.$glass-day;
+		border: 1px solid v.$glass-day-border;
 		border-radius: v.$radius-card;
 		box-shadow: 0 fn.rem-calc(24) fn.rem-calc(56) rgb(10 8 36 / 40%);
-		overflow: hidden;
+		padding: fn.rem-calc(8);
+
+		@include bp.breakpoint(large) {
+			border-radius: v.$radius-card-large;
+			padding: fn.rem-calc(12);
+		}
 	}
 
 	&__img {
+		aspect-ratio: 640 / 336;
+		border-radius: v.$radius-media;
 		display: block;
-		height: 100%;
+		height: auto;
 		object-fit: cover;
 		width: 100%;
 	}
