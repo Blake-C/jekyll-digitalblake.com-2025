@@ -2,8 +2,11 @@
 
 // The rounded buttons from the 2027 design. --dark and --outline-dark sit on
 // the day sky, --light and --outline-light on the night background.
+// The header's Resume button does not use .pill. It repeats --outline-dark, and
+// --dark on the Resume page, in layout/_menu.scss, so update it with these.
 .pill {
 	align-items: center;
+	background-origin: border-box;
 	border: 1.5px solid transparent;
 	border-radius: v.$radius-pill;
 	cursor: pointer;
@@ -52,55 +55,54 @@
 
 	&--dark {
 		background-color: v.$day-ink;
-		box-shadow: v.$shadow-button;
+		background-image: v.$glaze-dark;
+		box-shadow: v.$rim-button-dark, v.$shadow-button;
 		color: v.$pure-white;
 
 		&:hover,
 		&:focus {
-			background-color: v.$day-violet;
-			box-shadow: v.$shadow-button-hover;
+			background-color: v.$day-violet-deep;
+			box-shadow: v.$rim-button-dark, v.$shadow-button-hover;
 			color: v.$pure-white;
 		}
 	}
 
-	// The fill is strong enough that the sun and clouds behind the button do
-	// not show through its label.
 	&--outline-dark {
-		background-color: v.$glass-day-strong;
+		background-image: v.$glaze-day;
 		border-color: v.$day-ink;
+		box-shadow: v.$rim-button-day;
 		color: v.$day-ink;
 
 		&:hover,
 		&:focus {
-			background-color: v.$day-ink;
-			box-shadow: v.$shadow-button;
-			color: v.$pure-white;
+			background-color: v.$pure-white;
+			color: v.$day-ink;
 		}
 	}
 
 	&--light {
 		background-color: v.$pure-white;
-		box-shadow: v.$glow-button-night;
+		background-image: v.$glaze-light;
+		box-shadow: v.$rim-button-light, v.$glow-button-night;
 		color: v.$day-ink;
 
 		&:hover,
 		&:focus {
-			background-color: v.$accent-cyan;
-			border-color: v.$accent-cyan;
-			box-shadow: v.$glow-button-night-hover;
+			box-shadow: v.$rim-button-light-hover, v.$glow-button-night-hover;
 			color: v.$day-ink;
 		}
 	}
 
 	&--outline-light {
+		background-image: v.$glaze-night;
 		border-color: v.$pure-white;
+		box-shadow: v.$rim-button-night;
 		color: v.$pure-white;
 
 		&:hover,
 		&:focus {
-			background-color: v.$pure-white;
-			box-shadow: v.$glow-button-night;
-			color: v.$day-ink;
+			background-color: rgb(255 255 255 / 14%);
+			color: v.$pure-white;
 		}
 	}
 

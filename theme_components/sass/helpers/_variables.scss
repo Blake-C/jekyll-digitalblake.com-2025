@@ -61,7 +61,6 @@ $timeline-dot: #1d1747;
 
 // Glass surfaces. Day glass sits on the sky, night glass on the navy body.
 $glass-day: rgb(255 255 255 / 50%);
-$glass-day-strong: rgb(255 255 255 / 70%);
 $glass-day-badge: rgb(255 255 255 / 60%);
 $glass-day-button: rgb(255 255 255 / 55%);
 $glass-day-border: rgb(255 255 255 / 85%);
@@ -105,7 +104,20 @@ $shadow-chip: 0 14px 32px rgb(122 63 160 / 20%);
 $shadow-portrait: 0 24px 48px rgb(122 63 160 / 25%);
 $glow-button-night: 0 8px 28px rgb(127 231 242 / 25%);
 $glow-button-night-hover: 0 10px 32px rgb(127 231 242 / 50%);
+$rim-button-dark:
+	inset 0 1px 2px rgb(255 255 255 / 60%),
+	inset 0 -5px 10px rgb(169 140 242 / 40%);
+$rim-button-day: inset 0 2px 3px $pure-white;
+$rim-button-light: inset 0 -5px 10px rgb(169 140 242 / 30%);
+$rim-button-light-hover: inset 0 -5px 10px rgb(79 211 232 / 50%);
+$rim-button-night: inset 0 1px 2px rgb(255 255 255 / 40%);
 $glow-moon: 0 0 40px rgb(255 243 201 / 60%);
+
+// The milky sheen laid over each button's fill color.
+$glaze-dark: linear-gradient(rgb(255 255 255 / 22%), rgb(255 255 255 / 6%) 55%, rgb(255 255 255 / 12%));
+$glaze-day: linear-gradient(rgb(255 255 255 / 90%), rgb(255 255 255 / 60%));
+$glaze-light: linear-gradient($pure-white, #ede4ff);
+$glaze-night: linear-gradient(rgb(255 255 255 / 18%), rgb(255 255 255 / 5%));
 
 $radius-pill: 999px;
 $radius-card-large: 28px;

@@ -62,9 +62,11 @@
 			margin-left: fn.rem-calc(10);
 
 			.nav-menu__link {
-				background-color: v.$glass-day-button;
+				background-image: v.$glaze-day;
+				background-origin: border-box;
 				border: 1.5px solid v.$day-ink;
 				border-radius: v.$radius-pill;
+				box-shadow: v.$rim-button-day;
 				padding-inline: fn.rem-calc(24);
 				transition:
 					background-color 0.2s ease-out,
@@ -81,9 +83,8 @@
 
 				&:hover,
 				&:focus {
-					background-color: v.$day-ink;
-					box-shadow: v.$shadow-button;
-					color: v.$pure-white;
+					background-color: v.$pure-white;
+					color: v.$day-ink;
 				}
 
 				&:hover {
@@ -94,7 +95,16 @@
 			// The current page is marked by a filled pill instead of the bar.
 			.nav-menu__link--active {
 				background-color: v.$day-ink;
+				background-image: v.$glaze-dark;
+				box-shadow: v.$rim-button-dark, v.$shadow-button;
 				color: v.$pure-white;
+
+				&:hover,
+				&:focus {
+					background-color: v.$day-violet-deep;
+					box-shadow: v.$rim-button-dark, v.$shadow-button-hover;
+					color: v.$pure-white;
+				}
 
 				&::before {
 					display: none;
