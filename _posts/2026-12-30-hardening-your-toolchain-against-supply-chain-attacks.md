@@ -66,9 +66,9 @@ By far, the best advice anyone can give this year to vendors and developers is t
 
 If it's something that's simple, recreate it yourself and get rid of the supply chain attack vector. Do not rely on packages that provide little value without providing a good justification for it.
 
-These are some of the tools I removed because macOS already had what I needed:
+I realized I had several utilities that macOS provided me for free that I had installed via Homebrew for past projects. These are the ones I removed or replaced:
 
-| What I had installed | What replaced it                                      |
+| Installed Before     | Replaced With                                         |
 | -------------------- | ----------------------------------------------------- |
 | `coreutils`          | The `readlink` and `awk` that come with macOS         |
 | `curl` from Homebrew | `/usr/bin/curl`                                       |
@@ -82,7 +82,7 @@ When going through this process myself, and this process truly never really ends
 
 ## Waiting periods and pinning
 
-Another aspect of your threat model is when you actually run the updates. Using npm, one of the best things you can do is set a waiting period so that no packages get updated without first waiting some "X" number of seconds. For some devs, this can be a number of days.
+Another aspect of your threat model is when you actually run the updates. Using npm, one of the best things you can do is set a waiting period so that no packages get updated without first waiting some "X" number of minutes. For some devs, this can be a number of days.
 
 For others, it can be a number of hours. For me, I wait a couple of days so that if any compromised packages do get discovered, I can be notified of it before I update. If you look at the history of these compromises, you can see that they occurred and got caught within a number of hours. Waiting just 3 days before updating your packages could protect you from a compromise. Think about how much time you need, and how quickly you'd want a security fix.
 
@@ -104,7 +104,7 @@ npm counts in days, in `.npmrc`:
 min-release-age=4
 ```
 
-I even put in a stopgap on my host system updates via some scripts that check the last commit to a package and see if it occurred within the last 4 days. If it's below that 4-day period, I don't update, but I do have the ability to override it if I do know that a security vulnerability has been found and needs to be patched.
+I even put in a stopgap on my host system updates via scripts that check the last commit to a package and see if it occurred within the last 4 days. If it's below that 4-day period, I don't update, but I do have the ability to override it if I do know that a security vulnerability has been found and needs to be patched.
 
 This is a short version for Homebrew that reads the date of the last commit to a package from GitHub:
 
@@ -150,9 +150,9 @@ Containerizing with something like Docker would be the best tool if you're doing
 
 ### Collection of tools containerization
 
-For containerization, one option I would suggest is a bulk option where you take a set of tools and stick them inside a Docker container that is locked down. I've been going through all of my Homebrew packages and making sure that I do the first few steps to make sure nothing is installed that I don't need or don't actively use, and then isolating things that can be isolated depending on the use case.
+For containerization, one option I would suggest is a bulk option where you take a set of tools and stick them inside a Docker container that is locked down. I've been going through all of my Homebrew packages and making sure that I do the first few steps to make sure nothing is installed that I don't need or don't actively use, and then isolating code that can be isolated depending on the use case.
 
-For example, I occasionally use Vim, but I don't always use it regularly. It's something I like to pop in and out of rather infrequently. One of the things I did was I put Vim itself plus all of its plugins inside of a container that doesn't have network access and has limited read/write ability and reduced permissions. I also exclude particular directories from being writable inside of the container, such as `.git/hooks` and `.git/config`, or any directories that, if executed on the host machine, could potentially create compromises. Look through your own projects for other files that run on your host machine, such as `package.json` scripts or `.vscode/tasks.json`.
+For example, I occasionally use Vim, but I don't always use it regularly. It's something I like to pop in and out of rather infrequently. One of the things I did was I put Vim itself plus all of its plugins inside of a container that doesn't have network access and has limited read-write capabilities and reduced permissions. I also exclude particular directories from being writable inside of the container, such as `.git/hooks` and `.git/config`, or any directories that, if executed on the host machine, could potentially create compromises. Look through your own projects for other files that run on your host machine, such as `package.json` scripts or `.vscode/tasks.json`.
 
 A basic `Dockerfile` for Vim, without plugins, looks like this, saved in a folder such as `~/vim`:
 
@@ -166,7 +166,7 @@ ENTRYPOINT ["vim"]
 
 The `sha256` digest pins the exact Alpine image, because a tag like `3.24` can be moved. You can look up the current digest with `docker buildx imagetools inspect alpine:3.24`.
 
-Docker applies the network, permission, and folder limits when a container starts, so they can't go in the `Dockerfile`. A `compose.yaml` file in the same folder stores them instead:
+Docker applies the network, permission, and directory limits when a container starts, so they can't go in the `Dockerfile`. You can use a `compose.yaml` file in the same directory to organize all the settings needed on the container to lock it down:
 
 ```yaml
 services:
@@ -197,7 +197,7 @@ alias vim='docker compose -f ~/vim/compose.yaml run --rm vim'
 - `cap_drop` and `no-new-privileges` remove the extra Linux permissions a container gets by default and stop a process from gaining more.
 - The volumes ending in `:ro` make the git hooks and config read-only, while the rest of the project stays writable.
 
-And there's a separate script that I run when I update my host machine that goes ahead and updates Vim inside the container, so that whenever I run Vim in my host machine shell, what it's effectively doing is taking whatever directory I'm on top of, putting the git root inside a container, and then executing Vim inside the container.
+There's a different script that I run when I update my host machine that updates Vim and its plugins in the container. The end result is that whenever I run Vim in my host machine shell, what it's effectively doing is taking whatever directory I'm on top of, putting the git root inside a container, and then executing Vim inside.
 
 It works the same on my end, but it restricts Vim itself plus all the plugins I use, so just in case any of them get compromised, they don't have access to the host machine. They would have access to the project that I'm hovering on top of, but that's a far less severe incident than it having access to my SSH keys, my browser cookies, or my passwords.
 
@@ -211,7 +211,7 @@ The only annoying part of this process that I've found so far is making sure tha
 
 ## Isolating off your host machine
 
-If you truly want to protect your host machine, one of the best things you can do is to isolate it into a virtual machine. So you can imagine that perhaps you have your code base on your host machine, and inside that VM is where you have all your tooling. Try not to share a directory into the VM. Instead, clone a new copy of your project into the VM to keep it isolated inside. If you share a directory, anything that's written into that directory can then be executed on your host machine.
+If you truly want to protect your host machine, one of the best things you can do is to isolate it into a virtual machine. Try not to share a directory into the VM from the host. Instead, clone a new copy of your project into the VM to keep it isolated inside. If you share a directory, anything that's written into that directory can then be executed on your host machine. All of your tooling, and thus potential supply chain vulnerabilities, would exist inside the virtual machine.
 
 There are several options for running a virtual machine:
 
@@ -222,7 +222,28 @@ There are several options for running a virtual machine:
 
 Don't allow keys or credentials to be stored inside the VM. They'll get stored on the host machine. You go through your development lifecycle inside the virtual machine. All of your testing and developing happens inside of it, and only when you're done developing do you run a security tool against your supply chain inside the VM. Once you're happy with the results and there are no supply chain vectors, you can then use the host machine to `git fetch` from the VM copy. The caveat is that any tools that test against supply chain vectors only know what they know, so if a tool has been compromised but not reported, they might not find it.
 
-This can also be where you introduce AI tools so that they're off your host machine and cannot compromise your security model. This is something I ran into this year, where I wanted to re-engineer the tiling manager that I use on my host machine. But instead of giving the AI tool I was using control over my host machine, I stuck it into a VM where it had more ability to manipulate the operating system inside the VM to troubleshoot and to iterate over ideas before moving the application out of the VM onto my host machine when I was done with development.
+Homebrew and npm both have a check built in. This one checks the Homebrew formulae you have installed:
+
+```bash
+brew vulns
+```
+
+This one checks a project's npm dependencies, and `pnpm audit` does the same for pnpm:
+
+```bash
+npm audit
+```
+
+These are other tools you can use to check for vulnerabilities:
+
+- **[OSV-Scanner](https://google.github.io/osv-scanner/):** Checks a project's dependencies against the OSV database, which `brew vulns` also uses.
+- **[pip-audit](https://github.com/pypa/pip-audit):** Checks Python packages.
+- **[Docker Scout](https://docs.docker.com/scout/):** Checks what's inside your Docker images.
+- **[Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts):** Notifies you when a dependency in your GitHub repository has a known vulnerability.
+- **[Snyk](https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-open-source):** Checks your open source dependencies, including the ones your packages bring in.
+- **[Socket](https://docs.socket.dev/docs/faq):** Looks at what a package does, such as running install scripts or making network requests, so it can flag malware that hasn't been reported yet.
+
+The VM can also be where you introduce AI tools so that they're off your host machine and cannot compromise your security model. This is something I ran into this year, where I wanted to re-engineer the tiling manager that I use on my host machine. But instead of giving the AI tool I was using control over my host machine, I stuck it into a VM where it had more ability to manipulate the operating system inside the VM to troubleshoot and to iterate over ideas before moving the application out of the VM onto my host machine when I was done with development.
 
 ## OS sandboxing
 
@@ -235,7 +256,7 @@ Here are some options, depending on your operating system:
 - **[Flatpak](https://docs.flatpak.org/en/latest/sandbox-permissions.html) on Linux:** By default, apps have no network access and can't read your personal files. Each app lists the extra access it needs.
 - **[Claude Code's Bash sandbox](https://code.claude.com/docs/en/sandboxing) on macOS and Linux:** Running `/sandbox` limits where the agent's shell commands can write and which sites they can connect to. Those commands can still read most of your files by default, and Anthropic says it isn't a security boundary.
 
-So if a particular application has been compromised by its supply chain, the impact would be less severe. There would still be an impact, but it would be reduced. This is something that can be done on a per-application basis, but it shouldn't be relied upon to protect your SSH keys, passwords, or browser cookies, as its scope being limited to applications wouldn't do much for your development toolchain.
+This way, if a particular application has been compromised by its supply chain, the impact would be less severe. There would still be an impact, but it would be reduced. This is something that can be done on a per-application basis, but it shouldn't be relied upon to protect your SSH keys, passwords, or browser cookies, as its scope being limited to applications wouldn't do much for your development toolchain.
 
 But if you have applications that you develop yourself and want to then isolate within a sandbox, you can do so by, in my instance, creating a Swift application that is isolated and only does its one job. I did this for my notifier application that replaces a third-party utility that I used to install via Homebrew. My own application is sandboxed in my own environment and no longer relies on third-party code.
 
