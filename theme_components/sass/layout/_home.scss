@@ -187,9 +187,8 @@
 		@include bp.breakpoint(large) {
 			align-items: start;
 			column-gap: fn.rem-calc(56);
-			grid-template-areas: 'head feature' 'more feature' 'compact feature';
-			grid-template-columns: minmax(0, 424fr) mx.$wide-col;
-			grid-template-rows: auto auto 1fr;
+			grid-template-areas: 'head .' 'more .' 'feature compact';
+			grid-template-columns: mx.$wide-col minmax(0, 424fr);
 			row-gap: fn.rem-calc(16);
 		}
 	}
@@ -205,13 +204,16 @@
 
 	&__feature {
 		grid-area: feature;
+
+		@include bp.breakpoint(large) {
+			margin-top: fn.rem-calc(24);
+		}
 	}
 
 	&__compact {
+		display: grid;
+		gap: fn.rem-calc(56);
 		grid-area: compact;
-
-		@include bp.breakpoint(large) {
-			margin-top: fn.rem-calc(48);
-		}
+		margin-top: fn.rem-calc(24);
 	}
 }

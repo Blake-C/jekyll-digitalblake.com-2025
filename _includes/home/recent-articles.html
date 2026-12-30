@@ -1,5 +1,4 @@
 {%- assign lead = site.posts[0] -%}
-{%- assign second = site.posts[1] -%}
 <section class="home-writing" id="recent-writing" aria-labelledby="recent-writing-title">
 	<div class="home-writing__inner">
 		<header class="section-head section-head--night home-writing__head">
@@ -14,6 +13,10 @@
 		</p>
 
 		{%- include post-card.html post=lead size="feature" class="home-writing__feature" -%}
-		{%- include post-card.html post=second size="compact" class="home-writing__compact" -%}
+		<div class="home-writing__compact">
+			{%- for post in site.posts offset: 1 limit: 2 -%}
+				{%- include post-card.html post=post size="compact" -%}
+			{%- endfor -%}
+		</div>
 	</div>
 </section>
