@@ -31,11 +31,18 @@ $hills-tile-width: fn.rem-calc(2880);
 	overflow-x: clip;
 }
 
+// Safari can stop the mountains image one device pixel short of the sky's
+// bottom edge. The strip of night color keeps the light end of the gradient
+// from showing there as a line.
+$seam-cover-height: 2px;
+
 // z-index makes the sky a stacking context, so the decor's z-index of -1 puts
 // it above the sky gradient and behind the hero. The negative margin pulls the
 // sky up behind the header, which comes before <main> in the markup.
 .sky {
-	background: v.$sky-gradient;
+	background:
+		linear-gradient(v.$night-start, v.$night-start) 0 100% / 100% $seam-cover-height no-repeat,
+		v.$sky-gradient;
 	margin-top: calc(-1 * #{v.$header-height});
 	padding-top: v.$header-height;
 	position: relative;
