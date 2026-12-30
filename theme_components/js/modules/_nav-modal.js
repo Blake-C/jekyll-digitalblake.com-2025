@@ -3,7 +3,6 @@ import { setScrollLock } from './_scroll-lock.js'
 const ANIMATION_FALLBACK_MS = 400
 
 let initialized = false
-let pendingScrollTarget = null
 
 const dialog = () => document.getElementById('nav-modal')
 const hamburger = () => document.querySelector('.nav-hamburger')
@@ -52,30 +51,10 @@ export function initNavModal() {
 		closeNavModal()
 	})
 
-	// Scrolling has to wait for close, because the dialog is a top-layer element
-	// and the target sits behind it.
 	modal.addEventListener('close', () => {
 		setExpanded(false)
 		setScrollLock(false)
-
-		// Returning focus normally scrolls the hamburger into view. When an
-		// in-page link is queued that would fight the smooth scroll below, so
-		// suppress it in that case only: with nothing queued, scrolling focus
-		// back into view is the accessible behavior and should stay.
-		hamburger()?.focus({ preventScroll: Boolean(pendingScrollTarget) })
-
-		if (!pendingScrollTarget) return
-		const target = document.querySelector(pendingScrollTarget)
-		if (target) target.scrollIntoView({ behavior: 'smooth' })
-		pendingScrollTarget = null
-	})
-
-	modal.addEventListener('click', event => {
-		const link = event.target.closest('a[href^="#"]')
-		if (!link) return
-		event.preventDefault()
-		pendingScrollTarget = link.getAttribute('href')
-		closeNavModal()
+		hamburger()?.focus()
 	})
 
 	return true

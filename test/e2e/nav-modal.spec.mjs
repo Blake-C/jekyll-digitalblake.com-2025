@@ -75,19 +75,26 @@ test('the close button closes the dialog', async ({ page }) => {
 	await expect(modal(page)).toBeHidden()
 })
 
-test('an in-page link closes the dialog first, then scrolls to the target', async ({ page }) => {
+test('every menu link on the home page opens a page and not a section', async ({ page }) => {
+	for (const variant of ['header', 'modal']) {
+		const hrefs = await page
+			.locator(`.nav-menu--${variant} a`)
+			.evaluateAll(links => links.map(link => link.getAttribute('href')))
+
+		expect(hrefs, variant).toEqual([
+			'/case-studies/',
+			'/recommendations/',
+			'/coding-projects/',
+			'/articles/',
+			'/resume/',
+		])
+	}
+})
+
+test('a menu link on the home page loads its page', async ({ page }) => {
 	await hamburger(page).click()
-	await modal(page).locator('a[href="#case-studies"]').click()
-
-	// The dialog is a top-layer element, so the scroll has to wait for close.
-	await expect(modal(page)).toBeHidden()
-
-	await expect
-		.poll(() => page.evaluate(() => window.scrollY), { message: 'page never scrolled to the section' })
-		.toBeGreaterThan(0)
-
-	const heading = page.locator('#case-studies')
-	await expect(heading).toBeInViewport()
+	await modal(page).getByRole('link', { name: 'Case Studies' }).click()
+	await expect(page).toHaveURL(/\/case-studies\/$/)
 })
 
 test('a stray click on the backdrop does not dismiss the menu', async ({ page }) => {
