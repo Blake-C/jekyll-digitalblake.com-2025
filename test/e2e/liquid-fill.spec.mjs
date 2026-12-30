@@ -81,6 +81,8 @@ test('reduced motion gets the color change with no liquid', async ({ page }) => 
 
 test('labels reach 4.5:1 on the deepest and lightest liquid', async ({ page }) => {
 	await page.goto('/')
+	await page.locator(LARGE).hover()
+	await expect(page.locator('.pill--liquid').first()).toBeAttached()
 	const ratios = await page.evaluate(() => {
 		const luminance = color => {
 			const context = document.createElement('canvas').getContext('2d')

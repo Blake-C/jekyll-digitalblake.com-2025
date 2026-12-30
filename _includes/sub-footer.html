@@ -1,7 +1,8 @@
 {%- assign manifest = site.data.asset_manifest -%}
 {%- assign main_js = manifest['main-js'] | default: '/assets/js/main.min.js' -%}
 {%- assign prism_js = manifest['prism-js'] | default: '/assets/js/prism.min.js' -%}
-<script src="{{ main_js | relative_url }}" defer></script>
+{%- assign fluid_js = manifest['fluid-js'] | default: '/assets/js/fluid.min.js' -%}
+<script src="{{ main_js | relative_url }}" data-fluid-src="{{ fluid_js | relative_url }}" defer></script>
 {%- if page.content contains '<pre' -%}
 	<script src="{{ prism_js | relative_url }}" defer></script>
 {%- endif -%}

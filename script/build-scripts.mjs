@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Bundles the two front-end entry points with esbuild.
+ * Bundles the front-end entry points with esbuild. The fluid simulations are a
+ * module, since _fluid.js loads them with import() when a page first needs them.
  *
  * The output filenames are a contract: script/hash-assets.mjs discovers
  * assets/js/*.min.js and the templates read the manifest it writes. Note that
@@ -37,6 +38,12 @@ const options = {
 	logLevel: 'info',
 }
 
+const fluidOptions = {
+	...options,
+	entryPoints: { fluid: 'theme_components/js/fluid-scripts.js' },
+	format: 'esm',
+}
+
 // Resets the manifest to unhashed filenames after each watch rebuild, undoing a
 // production build that ran while the dev server was up. Same on the CSS side,
 // in script/watch-styles.mjs.
@@ -54,9 +61,11 @@ const devManifestPlugin = {
 }
 
 if (isWatch) {
-	const ctx = await context({ ...options, plugins: [devManifestPlugin] })
-	await ctx.watch()
+	for (const entry of [options, fluidOptions]) {
+		const ctx = await context({ ...entry, plugins: [devManifestPlugin] })
+		await ctx.watch()
+	}
 	console.log('Watching theme_components/js for changes...')
 } else {
-	await build(options)
+	await Promise.all([build(options), build(fluidOptions)])
 }
