@@ -4,8 +4,13 @@
 @use '../helpers/variables' as v;
 
 // A glossy ball: a radial gradient lit from the upper left, a white highlight
-// across the top, and on the larger two a soft glow.
+// across the top, and on the larger two a soft glow. The custom properties color
+// the liquid in _liquid-orb.js, which repeats this gradient.
 @mixin orb-fill($stops) {
+	--orb-light: #{list.nth($stops, 1)};
+	--orb-middle: #{list.nth($stops, 2)};
+	--orb-deep: #{list.nth($stops, 3)};
+
 	background: radial-gradient(
 		75% 75% at 35% 30%,
 		list.nth($stops, 1) 0%,
@@ -27,6 +32,15 @@
 		position: absolute;
 		top: 8%;
 		width: 58%;
+	}
+
+	// The canvas _liquid-orb.js draws between the ball and its highlight.
+	&__liquid {
+		border-radius: 50%;
+		height: 100%;
+		inset: 0;
+		position: absolute;
+		width: 100%;
 	}
 
 	&--aqua {

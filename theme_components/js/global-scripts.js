@@ -14,6 +14,7 @@ import initStickyToc from './modules/_sticky-toc'
 import initMasonry from './modules/_masonry'
 import initCategoryMenu from './modules/_category-menu'
 import initLiquidFill from './modules/_liquid-fill'
+import initLiquidOrbs from './modules/_liquid-orbs'
 
 const hamburger = document.querySelector('.nav-hamburger')
 if (hamburger) {
@@ -39,3 +40,4 @@ initStickyToc()
 initMasonry()
 initCategoryMenu()
 initLiquidFill()
+initLiquidOrbs()
