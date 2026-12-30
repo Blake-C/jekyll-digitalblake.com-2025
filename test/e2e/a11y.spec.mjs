@@ -35,6 +35,21 @@ async function settleCodeToolbar(page) {
 		.toBe('1')
 }
 
+/**
+ * The modal counts as visible from the first frame of its fade-in, and axe
+ * reads the partial opacity as low contrast.
+ */
+async function settleNavModal(page) {
+	await page.locator('#nav-modal').evaluate(modal =>
+		Promise.all(
+			modal
+				.getAnimations({ subtree: true })
+				.filter(animation => animation.animationName?.startsWith('nav-modal-'))
+				.map(animation => animation.finished),
+		),
+	)
+}
+
 const summarise = violations => violations.map(v => `${v.id} (${v.impact}) on ${v.nodes.length}: ${v.help}`)
 
 for (const [name, url] of Object.entries(PAGES)) {
@@ -66,6 +81,7 @@ test('the open nav modal has no WCAG 2.1 AA violations', async ({ page }) => {
 	await page.goto('/')
 	await page.locator('.nav-hamburger').click()
 	await expect(page.locator('#nav-modal')).toBeVisible()
+	await settleNavModal(page)
 
 	const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze()
 	expect(summarise(violations)).toEqual([])
