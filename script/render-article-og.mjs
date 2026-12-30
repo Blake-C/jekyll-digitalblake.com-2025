@@ -30,6 +30,11 @@ const MIN_CONTRAST = 4.5
 
 const ARTICLES = [
 	{
+		source: 'assets/uploads/2026/12/hardening-your-toolchain-against-supply-chain-attacks.webp',
+		out: 'assets/uploads/2026/12/hardening-your-toolchain-against-supply-chain-attacks-og.webp',
+		title: 'Hardening Your Toolchain Against Supply Chain Attacks',
+	},
+	{
 		source: 'assets/uploads/2026/07/testing-web-accessibility-tools-automation-and-ai.webp',
 		out: 'assets/uploads/2026/07/testing-web-accessibility-tools-automation-and-ai-og.webp',
 		title: 'Testing for WCAG Conformance: Tools, Manual Review, and AI',
