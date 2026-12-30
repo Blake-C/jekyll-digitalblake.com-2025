@@ -78,7 +78,7 @@ I realized I had several utilities that macOS provided me for free that I had in
 | `rename`             | My own file renaming script, run with `/usr/bin/perl` |
 | `pandoc`             | PDFKit, the macOS PDF framework, for reading PDF text |
 
-When going through this process myself, and this process truly never really ends, I went from 32 top-level packages on my host machine to 13, and 125 Homebrew formulae to 69, replacing several with my own scripts. There will always be some level of acceptance of risk. There are several tools that I need globally on my machine, ones I won't list out here, but that ought to have host-level access because of the thing that they do. But having that as a limited set, understanding what they do and what they have access to, and watching out for their history is where the end result of this becomes more powerful, as you can be more focused on those rather than having to look at everything all at once.
+When going through this process myself, and this process truly never really ends, I went from 32 top-level packages on my host machine to 6, and 125 Homebrew formulae to 11, replacing several with my own scripts and moving others into containers. There will always be some level of acceptance of risk. There are several tools that I need globally on my machine, ones I won't list out here, but that ought to have host-level access because of the thing that they do. But having that as a limited set, understanding what they do and what they have access to, and watching out for their history is where the end result of this becomes more powerful, as you can be more focused on those rather than having to look at everything all at once.
 
 ## Waiting periods and pinning
 
@@ -201,13 +201,15 @@ There's a different script that I run when I update my host machine that updates
 
 It works the same on my end, but it restricts Vim itself plus all the plugins I use, so just in case any of them get compromised, they don't have access to the host machine. They would have access to the project that I'm hovering on top of, but that's a far less severe incident than it having access to my SSH keys, my browser cookies, or my passwords.
 
+I did the same with FFmpeg and ImageMagick, which share one container. Both open files that other people made, and a crafted file can use a bug in either one to run code. Their container has no network access, and it only gets copies of the files I name in the command. Removing FFmpeg and ImageMagick from Homebrew also removed the packages that only they needed, such as `x264`, `libvpx`, and `libheif`.
+
 ### Per-tool containerization
 
 Another option when using Docker containers is a more systematized option where you might not do a bulk set of tools but one specific tool. For example, I use SwiftLint to lint my code. SwiftLint is a supply chain threat on my machine, so I want to make sure that when I use it, it only has access to the project that it is being run on and nothing else, and gets shut off and put away when it's done.
 
 I have a single Docker container that's separate from my other tools that runs SwiftLint, and then the projects that need it can call it and then shut down and destroy the container when it's no longer needed. Just like with my Vim option, I have the ability to update it when I update my host system via a script I run locally.
 
-The only annoying part of this process that I've found so far is making sure that all the projects that need this linting tool know how to use it. Beyond that, it works exactly the same.
+The only annoying part of this process that I've found so far is making sure that all the projects that need the linting tool know how to use it. Beyond that, it works exactly the same.
 
 ## Isolating off your host machine
 
