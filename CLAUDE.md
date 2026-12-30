@@ -305,6 +305,8 @@ Auth: a Google Cloud service account whose `client_email` is added as a user on 
 
 **Workflow for Claude:** run the sync, read `tmp/search-console/report.md` (issues first), then propose edits for the flagged issues and apply them only on the user's approval. Typical fix targets: post front matter (`description`, `image`, canonical), the robots/canonical/meta logic in `_includes/head.html`, titles and internal linking for low-CTR queries, and sitemap/`robots.txt` problems.
 
+**The sync inspects only the URLs in the sitemap.** A Search Console notice about any other URL does not show up in the report. In December 2026 a "Duplicate without user-selected canonical" notice was for `Blake-Cerecero-Resume.pdf?v=2` and `?v=13`, which are not in the sitemap. A Cloudflare rule now sends the canonical header for that PDF, and its settings are in the `## Deployment` section of `README.md`. Keep the `?v=` number on `resume_url` in `_config.yml` and raise it when the PDF changes, since the file is served with a one-year cache. Renaming or moving the PDF also means updating the Cloudflare rule.
+
 ### Pre-commit hooks
 
 Husky runs lint-staged on commit:

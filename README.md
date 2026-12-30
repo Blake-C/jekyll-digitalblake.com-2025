@@ -217,6 +217,29 @@ Pushing to `main` triggers a GitHub Actions workflow that builds the site, runs 
 
 [https://digitalblake.com](https://digitalblake.com)
 
+### Resume PDF canonical header (Cloudflare)
+
+The canonical URL for the resume PDF is set in the Cloudflare dashboard, so nothing in this repo creates it. `resume_url` in `_config.yml` ends in a version number, such as `?v=13`, which goes up each time the PDF changes because the file is served with a one-year cache. Google treats each version as a separate URL, and in December 2026 Search Console reported `?v=2` and `?v=13` as "Duplicate without user-selected canonical".
+
+A PDF cannot hold a `<link rel="canonical">` tag, so Google supports [sending the canonical as an HTTP header](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) instead. GitHub Pages does not let a site set its own headers, so a [Response Header Transform Rule](https://developers.cloudflare.com/rules/transform/response-header-modification/create-dashboard/) in Cloudflare adds it. The rule was deployed on 2026-12-30 and is under **Rules** > **Overview** for digitalblake.com:
+
+| Setting     | Value                                                                                         |
+| ----------- | --------------------------------------------------------------------------------------------- |
+| Match       | `http.request.uri.path eq "/assets/uploads/resume/Blake-Cerecero-Resume.pdf"`                 |
+| Operation   | Set static                                                                                    |
+| Header name | `Link`                                                                                        |
+| Value       | `<https://digitalblake.com/assets/uploads/resume/Blake-Cerecero-Resume.pdf>; rel="canonical"` |
+
+The match reads only the path, so a new version number needs no change to the rule. If the PDF is renamed or moved, update the path in both the match and the value.
+
+To check the header on the live site:
+
+```bash
+curl -sI "https://digitalblake.com/assets/uploads/resume/Blake-Cerecero-Resume.pdf?v=13" | grep -i '^link'
+```
+
+The versioned URLs should move to "Alternate page with proper canonical tag" in Search Console after Google recrawls them. They stay out of the index, and the plain URL is the one that is indexed.
+
 ## Configs
 
 | File              | Purpose                                                            |
