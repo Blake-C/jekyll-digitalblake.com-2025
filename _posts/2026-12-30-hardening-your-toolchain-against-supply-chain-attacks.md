@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 'Hardening Your Toolchain Against Supply Chain Attacks'
-description: 'How to protect your machine from supply chain attacks with a bill of materials, waiting periods, pinned versions, Docker containers, VMs, and sandboxing.'
+description: 'How to protect your machine from supply chain attacks with a Software Bill of Materials (SBOM), waiting periods, pinned versions, Docker containers, VMs, and sandboxing.'
 date: 2026-12-30 15:05:00 CST -0600
 categories: ['Articles']
 tags: ['security', 'supply-chain', 'docker', 'macos', 'homebrew', 'npm', 'virtual-machines']
@@ -26,16 +26,16 @@ In this article, we're going to focus on some practices that you can implement t
 
 ## Know what is installed
 
-Before you start any of this sort of work, you want to take stock of the packages you have installed on your host machine. Typically, this is called a bill of materials (BOM). Essentially, what it would do is look at whatever top-level packages you have installed and then all the sub-level packages and document that in a single file so that you know what's installed and what potential threat vectors you have on your machine.
+Before you start any of this sort of work, you want to take stock of the packages you have installed on your host machine. Typically, this is called a Software Bill of Materials (SBOM). Essentially, it would look at whatever top-level packages you have installed and then all the sub-level packages, also called transitive dependencies, and document that in a single file so that you know what's installed and what potential threat vectors you have on your machine.
 
 That way, when you go to your IT department or when a compromise does happen, you can check quickly and take action. After you've run through these steps to limit access, mitigate, and remove things you don't need, you can then have a list, a history of what used to be installed and what is currently installed.
 
-That way, if something is found to have been compromised in the past, you still have some sort of history of what was there. AI tools should make it a lot easier to go through and create this documentation, figure out when things were installed and when things were removed, and have yourself a script that can update that bill of materials as you go through your development lifecycle.
+That way, if something is found to have been compromised in the past, you still have a history of what was there. AI tools should make it a lot easier to go through and create this documentation, figure out when things were installed and when things were removed, and have yourself a script that can update the SBOM as you go through your development lifecycle.
 
 Here's a stub for what this should look like:
 
 ```markdown
-# Bill of materials
+# Software Bill of Materials (SBOM)
 
 Last updated: YYYY-MM-DD
 
@@ -62,7 +62,7 @@ Last updated: YYYY-MM-DD
 
 ## Reduce dependencies
 
-By far, the best advice anyone can give this year to vendors and developers is to just completely reduce the number of packages you need entirely. So if you don't need something, get rid of it. If you don't use it a lot, get rid of it.
+By far, the best advice anyone can give this year to vendors and developers is to just completely reduce the number of packages you need entirely. So if you don't need something, get rid of it. If you don't use it a lot, get rid of it. For myself, after going through this process, I reduced my top-level packages installed via Homebrew by 81%.
 
 If it's something that's simple, recreate it yourself and get rid of the supply chain attack vector. Do not rely on packages that provide little value without providing a good justification for it.
 
@@ -84,7 +84,7 @@ When going through this process myself, and this process truly never really ends
 
 Another aspect of your threat model is when you actually run the updates. Using npm, one of the best things you can do is set a waiting period so that no packages get updated without first waiting some "X" number of minutes. For some devs, this can be a number of days.
 
-For others, it can be a number of hours. For me, I wait a couple of days so that if any compromised packages do get discovered, I can be notified of it before I update. If you look at the history of these compromises, you can see that they occurred and got caught within a number of hours. Waiting just 3 days before updating your packages could protect you from a compromise. Think about how much time you need, and how quickly you'd want a security fix.
+For others, it can be a number of hours. For me, I wait 4 days so that if any compromised packages do get discovered, I can be notified of it before I update. If you look at the history of these compromises, you can see that many were identified within a number of hours. Waiting just 3 days before updating your packages could protect you from a compromise. Think about how much time you need, and how quickly you'd want a security fix.
 
 These settings all wait 4 days. pnpm counts in minutes, in `pnpm-workspace.yaml`:
 
@@ -130,7 +130,7 @@ brew upgrade "$package"
 
 This checks only the package you name, but `brew upgrade` can also upgrade its dependencies.
 
-Most package managers also include a pinning feature, so if you need to pin a package to a particular version, either because there's a compromised version or you just want to stick on a major release before updating to the next one by doing your due diligence and researching that new version first, then you should use that feature. You can also pin to a SHA so you know that the exact version you have installed hasn't been compromised in some sort of man-in-the-middle attack. The SHA doesn't protect you if the package has already been compromised on the provider's end.
+Most package managers also include a pinning feature, so if you need to pin a package to a particular version, either because there's a compromised version or you just want to stick on a major release before updating to the next one by doing your due diligence and researching that new version first, then you should use that feature. You can also pin to a SHA so you know that the exact version you have installed hasn't been compromised in some sort of man-in-the-middle attack. You can also pin GitHub Actions to a commit SHA, which protects you if someone moves a version tag, like in the Trivy attack. The SHA doesn't protect you if the package has already been compromised on the provider's end.
 
 This pins a package in Homebrew, and `brew unpin` lets it upgrade again:
 
@@ -143,6 +143,8 @@ This checks a downloaded file against the SHA-256 published for it, and fails if
 ```bash
 echo "<expected-sha256>  tool.tar.gz" | shasum -a 256 --check
 ```
+
+Beyond just adding a wait period when it comes to npm specifically, there are other security hardening mechanisms that you want to check off. You can see [my article on Shai Hulud](/2026/05/15/supply-chain-attacks-got-smarter/) on what those are. For that particular incident, blocking post-install scripts is probably one of the most important, but there are other options you need to look into.
 
 ## Containerizing
 
@@ -197,7 +199,9 @@ alias vim='docker compose -f ~/vim/compose.yaml run --rm vim'
 - `cap_drop` and `no-new-privileges` remove the extra Linux permissions a container gets by default and stop a process from gaining more.
 - The volumes ending in `:ro` make the git hooks and config read-only, while the rest of the project stays writable.
 
-There's a different script that I run when I update my host machine that updates Vim and its plugins in the container. The end result is that whenever I run Vim in my host machine shell, what it's effectively doing is taking whatever directory I'm on top of, putting the git root inside a container, and then executing Vim inside.
+It's important to point out that whatever directory you run this from ends up being accessible in the container. So if you want to protect your SSH keys, don't place this on top of your user directory or any directory that has access to sensitive keys or files.
+
+There's a different script that I run when I update my host machine that updates Vim and its plugins in the container. The end result is that whenever I run Vim in my host machine shell, what it's effectively doing is taking whatever directory I'm on top of, mounting that directory in the container, and then executing Vim inside.
 
 It works the same on my end, but it restricts Vim itself plus all the plugins I use, so just in case any of them get compromised, they don't have access to the host machine. They would have access to the project that I'm hovering on top of, but that's a far less severe incident than it having access to my SSH keys, my browser cookies, or my passwords.
 
@@ -222,7 +226,7 @@ There are several options for running a virtual machine:
 - [VirtualBox](https://www.virtualbox.org/), an open source option backed by Oracle.
 - [UTM](https://getutm.app/), an open source option for macOS.
 
-Don't allow keys or credentials to be stored inside the VM. They'll get stored on the host machine. You go through your development lifecycle inside the virtual machine. All of your testing and developing happens inside of it, and only when you're done developing do you run a security tool against your supply chain inside the VM. Once you're happy with the results and there are no supply chain vectors, you can then use the host machine to `git fetch` from the VM copy. The caveat is that any tools that test against supply chain vectors only know what they know, so if a tool has been compromised but not reported, they might not find it.
+Don't allow keys or credentials to be stored inside the VM. They'll get stored on the host machine. You go through your development lifecycle inside the virtual machine. All of your testing and developing happens inside of it, and only when you're done developing do you run a security tool against your supply chain inside the VM. Once you're happy with the results and the scan doesn't find any known issues, you can then use the host machine to `git fetch` from the VM copy. The caveat is that any tools that test against supply chain vectors only know what they know, so if a tool has been compromised but not reported, they might not find it.
 
 Homebrew and npm both have a check built in. This one checks the Homebrew formulae you have installed:
 
@@ -258,7 +262,7 @@ Here are some options, depending on your operating system:
 - **[Flatpak](https://docs.flatpak.org/en/latest/sandbox-permissions.html) on Linux:** By default, apps have no network access and can't read your personal files. Each app lists the extra access it needs.
 - **[Claude Code's Bash sandbox](https://code.claude.com/docs/en/sandboxing) on macOS and Linux:** Running `/sandbox` limits where the agent's shell commands can write and which sites they can connect to. Those commands can still read most of your files by default, and Anthropic says it isn't a security boundary.
 
-This way, if a particular application has been compromised by its supply chain, the impact would be less severe. There would still be an impact, but it would be reduced. This is something that can be done on a per-application basis, but it shouldn't be relied upon to protect your SSH keys, passwords, or browser cookies, as its scope being limited to applications wouldn't do much for your development toolchain.
+This way, if a particular application has been compromised by its supply chain, the impact would be less severe. There would still be an impact, but it would be reduced. This is something that can be done on a per-application basis, but it shouldn't be relied upon to protect your SSH keys, passwords, or browser cookies, as its scope being limited to applications wouldn't do much for your development toolchain, with the exception of Claude Code's Bash sandbox. For Claude, or any AI tool for that matter, you shouldn't rely on its sandbox alone if you truly want to make sure that it doesn't have access to your sensitive information. I would suggest going the VM route.
 
 But if you have applications that you develop yourself and want to then isolate within a sandbox, you can do so by, in my instance, creating a Swift application that is isolated and only does its one job. I did this for my notifier application that replaces a third-party utility that I used to install via Homebrew. My own application is sandboxed in my own environment and no longer relies on third-party code.
 
